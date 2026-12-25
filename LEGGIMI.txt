@@ -1,0 +1,12 @@
+CUCINAMAINT AI - VERSIONE DEMO
+=============================
+
+1. PROVA IMMEDIATA (Sul computer)
+   - Estrai questo file ZIP in una cartella.
+   - Fai doppio clic su "index.html" per aprirlo nel browser (Chrome, Edge, Safari, Firefox).
+   - Tutte le modifiche che fai (nuove attrezzature, spunte checklist) vengono salvate nel browser tramite localStorage.
+
+2. CONDIVISIONE CON GLI ALTRI (Online / Smartphone)
+   - Trascina la cartella estratta su Netlify Drop (https://app.netlify.com/drop) oppure caricala su GitHub Pages / Cloudflare Pages.
+   - Otterrai un link HTTPS da inviare via WhatsApp o email.
+   - Su Android (Chrome) comparirà il pulsante "Installa App"; su iPhone/iPad usa Safari -> Condividi -> Aggiungi a Home.
