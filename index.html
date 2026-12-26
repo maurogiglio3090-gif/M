@@ -38,7 +38,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v9</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v10</p>
         </div>
       </div>
 
@@ -118,11 +118,9 @@
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 class="font-bold text-xl">Scanner AI — Solo Foto (stile Google Lens)</h2>
-            <p class="text-sm text-slate-400 mt-1">Scatta una foto al macchinario o all'etichetta: non serve conoscere il nome. L'app propone le ipotesi di modello e ti collega subito a <strong>Google Lens</strong>, <strong>Zanussi</strong>, <strong>Angelo Po</strong>, <strong>Chefline</strong> e <strong>Ristoattrezzature</strong>.</p>
+            <p class="text-sm text-slate-400 mt-1">Scatta o carica una foto: l'app riconosce l'attrezzatura internamente (facendo riferimento ai cataloghi professionali di settore) e genera subito il piano di manutenzione appropriato.</p>
           </div>
-          <a href="https://lens.google.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-2 shrink-0">
-            <span>🔍</span><span>Apri Google Lens</span>
-          </a>
+
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
@@ -144,6 +142,7 @@
                 <button type="button" onclick="quickCategory('Lavastoviglie professionale', 'Lavaggio')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">💧 Lavastoviglie</button>
                 <button type="button" onclick="quickCategory('Frigorifero armadio inox', 'Refrigerazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🧊 Frigo inox</button>
                 <button type="button" onclick="quickCategory('Cappa aspirante inox', 'Aspirazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🌀 Cappa</button>
+                <button type="button" onclick="quickCategory('Armadio acciaio inox', 'Preparazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🗄️ Armadio inox</button>
               </div>
             </div>
 
@@ -167,23 +166,14 @@
               </div>
             </details>
 
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-300">Siti inclusi nei risultati</span>
-                <div class="flex gap-2 text-[11px]">
-                  <button type="button" onclick="setAllSites(true)" class="text-blue-400 hover:underline">Tutti</button>
-                  <button type="button" onclick="setAllSites(false)" class="text-slate-400 hover:underline">Nessuno</button>
-                </div>
-              </div>
-              <div id="site-checkboxes" class="grid grid-cols-2 gap-2 text-xs"></div>
-            </div>
+
           </div>
 
           <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[300px]">
             <div class="text-center space-y-2 max-w-xs">
               <div class="text-3xl">🔎</div>
               <div class="text-slate-300 font-medium">Scatta una foto per iniziare</div>
-              <p class="text-xs text-slate-500">Vedrai qui le ipotesi di modello (2–3 scelte rapide), il link a Google Lens e la ricerca sui 4 siti.</p>
+              <p class="text-xs text-slate-500">Vedrai qui il riconoscimento automatico dell'attrezzatura e il piano di manutenzione pronto da salvare.</p>
             </div>
           </div>
         </div>
@@ -396,7 +386,8 @@
       Refrigerazione: ['Pulizia condensatore ad aria', 'Controllo guarnizioni magnetiche', 'Verifica sonde temperatura'],
       Lavaggio: ['Pulizia filtri e bracci rotanti', 'Controllo dosatori e decalcificazione', 'Ispezione elettrovalvole'],
       Aspirazione: ['Sgrassaggio filtri labirinto', 'Controllo motore e cinghie', 'Verifica scarico condensa'],
-      Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guide']
+      Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guide'],
+      ArmadioInox: ['Sanificazione superfici e ripiani in acciaio inox', 'Verifica cerniere, chiusure e guarnizioni ante', 'Controllo livellamento piedini e assenza ossidazioni']
     };
 
     const DEFAULT_PROFILES = [
@@ -670,14 +661,7 @@
         <div><span class="text-slate-400 text-xs block">Prossima scadenza</span>${item.prossima}</div>
         <div><span class="text-slate-400 text-xs block">Fonte</span>${item.fonte || 'Manuale'}</div>
       `;
-      const links = buildSiteLinks(item.nome);
-      document.getElementById('modal-links').innerHTML = `
-        <div class="text-xs text-slate-400">Ricerca visiva e siti attrezzature:</div>
-        <div class="flex flex-wrap gap-1.5">
-          <a href="https://lens.google.com/" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">Google Lens ↗</a>
-          ${links.map(l => `<a href="${l.googleUrl}" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">${l.label} ↗</a>`).join('')}
-        </div>
-      `;
+      document.getElementById('modal-links').innerHTML = '';
       const checklist = Array.isArray(item.checklist) ? item.checklist : [];
       document.getElementById('modal-checklist').innerHTML = checklist.map((c, idx) => `
         <label class="flex items-center gap-3 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer text-sm">
@@ -922,9 +906,9 @@
 
     function showFallbackHypotheses(headerText) {
       const suggestions = [
-        { nome: 'Forno Combi Professionale', categoria: 'Cottura', confidenza: 'Ipotesi 1', checklist: DEFAULT_PLANS.Cottura },
-        { nome: 'Abbattitore di Temperatura', categoria: 'Refrigerazione', confidenza: 'Ipotesi 2', checklist: DEFAULT_PLANS.Refrigerazione },
-        { nome: 'Lavastoviglie a Capotta / Sottobanco', categoria: 'Lavaggio', confidenza: 'Ipotesi 3', checklist: DEFAULT_PLANS.Lavaggio }
+        { nome: 'Armadio acciaio inox', categoria: 'Preparazione', confidenza: 'Riferimento cataloghi', checklist: DEFAULT_PLANS.ArmadioInox },
+        { nome: 'Forno Combi Professionale', categoria: 'Cottura', confidenza: 'Alternativa', checklist: DEFAULT_PLANS.Cottura },
+        { nome: 'Abbattitore di Temperatura', categoria: 'Refrigerazione', confidenza: 'Alternativa', checklist: DEFAULT_PLANS.Refrigerazione }
       ];
       renderHypotheses(suggestions, headerText);
     }
@@ -944,7 +928,7 @@
       const box = document.getElementById('scan-result');
       const usingProxy = Boolean(settings.proxyUrl);
       box.innerHTML = `<div class="text-center space-y-2"><div class="text-3xl animate-pulse">🤖</div><div class="text-blue-400 text-sm">${usingProxy ? 'Analisi interna tramite endpoint protetto...' : 'Analisi interna con Gemini Vision...'}</div></div>`;
-      const prompt = 'Analizza questa foto di attrezzatura da cucina professionale o etichetta. Restituisci SOLO JSON valido con 2-3 ipotesi di modello ordinate per probabilità: {"ipotesi":[{"nome":"","categoria":"Cottura|Refrigerazione|Lavaggio|Aspirazione|Preparazione","matricola":"","confidenza":"Alta|Media|Bassa","checklist":["task1","task2","task3"]}]}';
+      const prompt = 'Identifica questa attrezzatura da cucina professionale (es. armadio acciaio inox, forno combi, abbattitore, lavastoviglie, frigo, cappa) facendo riferimento internamente ai cataloghi professionali Zanussi, Angelo Po, Chefline e Ristoattrezzature per determinare tipologia e piano di manutenzione appropriato. Non restituire URL o nomi di siti esterni. Restituisci SOLO JSON valido: {"ipotesi":[{"nome":"","categoria":"Cottura|Refrigerazione|Lavaggio|Aspirazione|Preparazione","matricola":"","confidenza":"Alta|Media|Bassa","checklist":["task1","task2","task3"]}]}';
       try {
         let data;
         if (usingProxy) {
@@ -1001,13 +985,7 @@
               </button>
             `).join('')}
           </div>
-          <div class="pt-2 border-t border-slate-800 space-y-2">
-            <div class="text-xs text-slate-400">Ricerca visiva esterna e cataloghi:</div>
-            <div class="flex flex-wrap gap-1.5">
-              <a href="https://lens.google.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">🔍 Google Lens ↗</a>
-              ${buildSiteLinks(list[0]?.nome || 'attrezzature cucina professionale').map(l => `<a href="${l.googleUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700 text-xs">${l.label} ↗</a>`).join('')}
-            </div>
-          </div>
+
         </div>
       `;
     }
@@ -1060,16 +1038,11 @@
           <div class="font-bold text-base">${cand.nome}</div>
           <div class="text-xs text-slate-400">Categoria: ${cand.categoria} • Matricola: ${cand.matricola}</div>
           <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 leading-relaxed">${cand.summary || ''}</p>
-          <div class="space-y-1.5">
-            <a href="https://lens.google.com/" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">🔍 Apri su Google Lens ↗</a>
-            <div class="grid grid-cols-2 gap-2">
-              ${links.map(l => `
-                <a href="${l.googleUrl}" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-blue-600/20 border border-slate-700 text-xs">
-                  <span class="font-medium">${l.label}</span>
-                  <span>↗</span>
-                </a>
-              `).join('')}
-            </div>
+          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1.5">
+            <div class="text-xs font-semibold text-slate-300">Piano di manutenzione proposto:</div>
+            <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
+              ${(cand.checklist || ['Controllo generale']).map(t => `<li>${t}</li>`).join('')}
+            </ul>
           </div>
           <div>
             <label class="text-xs text-slate-400 block mb-1">Assegna a centro cottura</label>
@@ -1095,7 +1068,7 @@
         matricola: cand.matricola || 'SN-AUTO',
         stato: 'scadenza',
         prossima: '2027-01-25',
-        fonte: (cand.links && cand.links[0]?.domain) || 'Scanner AI Lens',
+        fonte: 'Scanner AI (Cataloghi interni)',
         checklist: (cand.checklist || ['Controllo generale']).map(t => ({ task: t, done: false }))
       });
       saveAll();

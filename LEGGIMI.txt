@@ -1,10 +1,8 @@
-CUCINAMAINT AI v9 — RICONOSCIMENTO INTERNO TRAMITE PROXY PROTETTO (SCAMAR)
+CUCINAMAINT AI v10 — RICONOSCIMENTO INTERNO SENZA LINK ESTERNI (SCAMAR)
 ==========================================================================
 
-Novità v9:
-1. Supporto endpoint proxy protetto (es. Cloudflare Worker / Vercel / Netlify Function) in Impostazioni:
-   - Nessuna chiave API esposta nel codice frontend.
-   - Gli addetti scattano la foto e ricevono le ipotesi di modello direttamente dentro l'app (zero passaggi esterni).
-2. Supporto token/header opzionale per proteggere il proxy.
-3. Fallback automatico su chiave Gemini diretta (solo test locale) o su categorie rapide + 4 cataloghi.
-4. Incluso worker-esempio.js pronto per il deploy su Cloudflare Workers.
+Novità v10:
+1. Rimossi i pulsanti e i link esterni a Google Lens, Zanussi, Angelo Po, Chefline e Ristoattrezzature dall'interfaccia.
+2. Il riconoscimento visivo usa quei cataloghi solo come riferimento interno nel prompt AI per identificare l'attrezzatura (es. "Armadio acciaio inox") e generare un piano di manutenzione appropriato.
+3. Anteprima del piano di manutenzione direttamente nella scheda di conferma prima del salvataggio nel database.
+4. Service Worker aggiornato a cucinamaint-v10-scamar-silent-catalog.

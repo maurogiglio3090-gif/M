@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v9-scamar-proxy-lens';
+const CACHE_NAME = 'cucinamaint-v10-scamar-silent-catalog';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
