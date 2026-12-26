@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v1';
+const CACHE_NAME = 'cucinamaint-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -22,6 +22,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+  if (url.origin !== location.origin) {
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

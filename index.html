@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CucinaMaint AI — Demo</title>
+  <title>CucinaMaint AI</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,32 +12,77 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
   <!-- Header -->
-  <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow">CM</div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight">CucinaMaint AI</h1>
-          <p class="text-xs text-slate-400">Gestione Manutenzione Centri Cottura • Demo</p>
+  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow shrink-0">CM</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
+            <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Milano Nord</span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">Profilo Centro Cottura & Manutenzione</p>
         </div>
       </div>
-      <nav class="flex gap-1 bg-slate-800/80 p-1 rounded-xl text-sm">
-        <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium">Dashboard</button>
-        <button onclick="showTab('scanner')" id="tab-scanner" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Scanner AI</button>
-        <button onclick="showTab('database')" id="tab-database" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Database</button>
-        <button onclick="showTab('alerts')" id="tab-alerts" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Alert <span id="alert-badge" class="ml-1 px-1.5 py-0.5 text-xs bg-red-600 rounded-full">0</span></button>
-      </nav>
+
+      <div class="flex items-center gap-2">
+        <nav class="hidden md:flex gap-1 bg-slate-800/80 p-1 rounded-xl text-sm">
+          <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium">Dashboard</button>
+          <button onclick="showTab('scanner')" id="tab-scanner" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Scanner AI</button>
+          <button onclick="showTab('database')" id="tab-database" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Database</button>
+          <button onclick="showTab('alerts')" id="tab-alerts" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Alert <span id="alert-badge" class="ml-1 px-1.5 py-0.5 text-xs bg-red-600 rounded-full">0</span></button>
+        </nav>
+
+        <!-- Menu Profilo & Impostazioni -->
+        <div class="relative" id="menu-wrapper">
+          <button onclick="toggleMenu()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium flex items-center gap-2">
+            <span>☰</span>
+            <span class="hidden sm:inline">Menu</span>
+          </button>
+          <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
+            <div class="px-3 py-2 border-b border-slate-800">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">Centro attivo</div>
+              <div id="menu-centro-name" class="font-semibold text-sm text-white truncate">Milano Nord</div>
+            </div>
+            <div class="md:hidden space-y-1 py-1 border-b border-slate-800">
+              <button onclick="showTab('dashboard'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Dashboard</button>
+              <button onclick="showTab('scanner'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Scanner AI</button>
+              <button onclick="showTab('database'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Database</button>
+              <button onclick="showTab('alerts'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Alert</button>
+            </div>
+            <button onclick="showTab('profile'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm flex items-center gap-2">
+              <span>🏢</span><span>Profilo Centro Cottura</span>
+            </button>
+            <button onclick="showTab('settings'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm flex items-center gap-2">
+              <span>⚙️</span><span>Impostazioni</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6">
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
     <!-- DASHBOARD -->
     <section id="view-dashboard" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-2xl px-4 py-3">
+        <div class="text-sm">
+          <span class="text-slate-400">Visualizzazione:</span>
+          <strong id="dashboard-scope-label" class="text-white ml-1">Tutti i centri</strong>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-xs text-slate-400 flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="scope-only-active" onchange="renderAll()" class="rounded accent-blue-600">
+            Solo centro attivo
+          </label>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpi-grid"></div>
 
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <h2 class="font-semibold text-base mb-4">Stato Centri Cottura</h2>
+          <h2 class="font-semibold text-base mb-4">Profili Centri Cottura</h2>
           <div id="centri-list" class="space-y-3"></div>
         </div>
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
@@ -49,31 +94,45 @@
 
     <!-- SCANNER AI -->
     <section id="view-scanner" class="hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-        <h2 class="font-bold text-xl mb-1">Scanner AI da Foto & Etichetta</h2>
-        <p class="text-sm text-slate-400 mb-5">Carica la foto dell'attrezzatura o della targhetta, oppure prova una simulazione rapida.</p>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div>
+          <h2 class="font-bold text-xl">Scanner AI & Ricerca in Rete</h2>
+          <p class="text-sm text-slate-400 mt-1">Inserisci modello/marca o carica una foto dell'etichetta: l'app cerca riscontri reali in rete (Wikipedia / DuckDuckGo) e, se configurata in Impostazioni, usa l'AI per leggere la foto.</p>
+        </div>
 
         <div class="grid md:grid-cols-2 gap-6">
           <div class="space-y-4">
-            <label class="block border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-2xl p-8 text-center cursor-pointer transition">
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
-              <div class="text-4xl mb-2">📷</div>
-              <div class="font-medium">Scatta o carica una foto</div>
-              <div class="text-xs text-slate-400 mt-1">JPG, PNG — compatibile con fotocamera mobile</div>
+            <label class="block border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-2xl p-6 text-center cursor-pointer transition">
+              <input type="file" id="photo-input" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
+              <div id="photo-preview-wrap" class="space-y-2">
+                <div class="text-4xl">📷</div>
+                <div class="font-medium">Scatta o carica una foto dell'etichetta</div>
+                <div class="text-xs text-slate-400">JPG, PNG — compatibile con fotocamera mobile</div>
+              </div>
             </label>
 
-            <div>
-              <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Simulazioni rapide (Demo):</p>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="simulateScan('rational')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Forno Rational iCombi</button>
-                <button onclick="simulateScan('irinox')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Abbattitore Irinox MF</button>
-                <button onclick="simulateScan('hobart')" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Lavastoviglie Hobart</button>
+            <div class="space-y-2">
+              <label class="text-xs text-slate-400 uppercase tracking-wider">Ricerca modello / marca in rete</label>
+              <div class="flex gap-2">
+                <input type="text" id="web-query" placeholder="Es. Rational iCombi Pro, Irinox MultiFresh, Hobart AMX" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
+                <button onclick="searchEquipmentOnline()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold shrink-0">Cerca online</button>
               </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="scan-matricola" placeholder="Matricola / Seriale (opz.)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+              <select id="scan-categoria" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+                <option value="Cottura">Cottura</option>
+                <option value="Refrigerazione">Refrigerazione</option>
+                <option value="Lavaggio">Lavaggio</option>
+                <option value="Aspirazione">Aspirazione</option>
+                <option value="Preparazione">Preparazione</option>
+              </select>
             </div>
           </div>
 
-          <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[240px]">
-            Nessuna analisi in corso. Scatta una foto o scegli una simulazione.
+          <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[260px]">
+            Inserisci un modello o carica una foto per avviare la ricerca in rete.
           </div>
         </div>
       </div>
@@ -101,6 +160,67 @@
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
         <h2 class="font-bold text-lg mb-4">Centro Alert & Notifiche Manutenzione</h2>
         <div id="alerts-full" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- PROFILO CENTRO COTTURA -->
+    <section id="view-profile" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-xl">Profilo Centro Cottura</h2>
+            <p class="text-sm text-slate-400">Ogni profilo corrisponde a un centro cottura con referente, recapiti e impostazioni locali.</p>
+          </div>
+          <select id="profile-selector" onchange="switchProfile(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-medium"></select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Nome Centro Cottura</label>
+            <input type="text" id="prof-name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Responsabile / Referente</label>
+            <input type="text" id="prof-manager" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Indirizzo / Città</label>
+            <input type="text" id="prof-address" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Telefono / Email</label>
+            <input type="text" id="prof-contact" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="saveProfile()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Profilo</button>
+          <button onclick="addNewProfile()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">+ Nuovo Centro Cottura</button>
+        </div>
+        <div id="profile-feedback" class="text-sm text-emerald-400"></div>
+      </div>
+    </section>
+
+    <!-- IMPOSTAZIONI -->
+    <section id="view-settings" class="hidden space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+        <div>
+          <h2 class="font-bold text-xl">Impostazioni Applicazione</h2>
+          <p class="text-sm text-slate-400">Configura la ricerca AI, l'esportazione dati e il ripristino demo.</p>
+        </div>
+
+        <div class="space-y-3 bg-slate-950 border border-slate-800 rounded-2xl p-4">
+          <div class="font-semibold text-sm">Analisi foto con Gemini API (opzionale)</div>
+          <p class="text-xs text-slate-400">Senza chiave API l'app usa già la ricerca web pubblica (Wikipedia / DuckDuckGo). Se inserisci una chiave Gemini, può analizzare direttamente l'immagine caricata.</p>
+          <input type="password" id="setting-gemini-key" placeholder="AIza..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+          <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Impostazioni</button>
+          <span id="settings-feedback" class="text-sm text-emerald-400 ml-2"></span>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button onclick="exportBackup()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Esporta JSON</button>
+          <button onclick="resetDemoData()" class="px-4 py-2 bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-xl text-sm">Ripristina dati demo</button>
+        </div>
       </div>
     </section>
   </main>
@@ -132,71 +252,61 @@
   </button>
 
   <script>
-    const CENTRI = ['Milano Nord', 'Roma Est', 'Bologna Fiera', 'Napoli Centro', 'Catanzaro Lido'];
-
-    const DEFAULT_DATA = [
-      {
-        id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10-1/1', categoria: 'Cottura',
-        centro: 'Milano Nord', matricola: 'RAT-2024-8812', stato: 'critico',
-        prossima: '2026-12-10',
-        checklist: [
-          { task: 'Pulizia pastiglie detergenti e brillantante', done: true },
-          { task: 'Decalcificazione generatore di vapore', done: false },
-          { task: 'Controllo guarnizione porta e cerniere', done: false }
-        ]
-      },
-      {
-        id: 'EQ-102', nome: 'Abbattitore Irinox MultiFresh Next', categoria: 'Refrigerazione',
-        centro: 'Roma Est', matricola: 'IRI-2023-4410', stato: 'scadenza',
-        prossima: '2026-12-28',
-        checklist: [
-          { task: 'Pulizia condensatore ad aria', done: true },
-          { task: 'Verifica sonda al cuore', done: false }
-        ]
-      },
-      {
-        id: 'EQ-103', nome: 'Lavastoviglie a capotta Hobart AMX', categoria: 'Lavaggio',
-        centro: 'Bologna Fiera', matricola: 'HOB-2022-9921', stato: 'ok',
-        prossima: '2027-01-20',
-        checklist: [
-          { task: 'Pulizia filtri vasca e bracci rotanti', done: true },
-          { task: 'Controllo dosatori brillantante', done: true }
-        ]
-      },
-      {
-        id: 'EQ-104', nome: 'Frigorifero Armadio 700L Liebherr', categoria: 'Refrigerazione',
-        centro: 'Napoli Centro', matricola: 'LIE-2024-1102', stato: 'ok',
-        prossima: '2027-02-05',
-        checklist: [
-          { task: 'Controllo guarnizioni magnetiche', done: true },
-          { task: 'Sanificazione evaporatore', done: true }
-        ]
-      },
-      {
-        id: 'EQ-105', nome: 'Cappa Asp. Inox con filtri labirinto', categoria: 'Aspirazione',
-        centro: 'Catanzaro Lido', matricola: 'CAP-2021-3349', stato: 'critico',
-        prossima: '2026-12-01',
-        checklist: [
-          { task: 'Sgrassaggio filtri in acciaio inox', done: false },
-          { task: 'Ispezione motore aspirazione', done: false }
-        ]
-      }
+    const DEFAULT_PROFILES = [
+      { id: 'MI-01', name: 'Milano Nord', manager: 'Marco Rossi', address: 'Via Stephenson 42, Milano', contact: 'milano@cucinamaint.it' },
+      { id: 'RM-02', name: 'Roma Est', manager: 'Giulia Conti', address: 'Via Prenestina 110, Roma', contact: 'roma@cucinamaint.it' },
+      { id: 'BO-03', name: 'Bologna Fiera', manager: 'Luca Ferretti', address: 'Viale Aldo Moro 18, Bologna', contact: 'bologna@cucinamaint.it' },
+      { id: 'NA-04', name: 'Napoli Centro', manager: 'Anna Esposito', address: 'Via Galileo Ferraris 80, Napoli', contact: 'napoli@cucinamaint.it' },
+      { id: 'CZ-05', name: 'Catanzaro Lido', manager: 'Antonio Greco', address: 'Viale Magna Graecia 210, Catanzaro', contact: 'catanzaro@cucinamaint.it' }
     ];
 
-    let items = JSON.parse(localStorage.getItem('cucinamaint_data') || 'null') || DEFAULT_DATA;
-    let activeItemId = null;
+    const DEFAULT_DATA = [
+      { id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10-1/1', categoria: 'Cottura', centro: 'Milano Nord', matricola: 'RAT-2024-8812', stato: 'critico', prossima: '2026-12-10', fonte: 'Preset demo', checklist: [{ task: 'Pulizia pastiglie detergenti', done: true }, { task: 'Decalcificazione vapore', done: false }] },
+      { id: 'EQ-102', nome: 'Abbattitore Irinox MultiFresh Next', categoria: 'Refrigerazione', centro: 'Roma Est', matricola: 'IRI-2023-4410', stato: 'scadenza', prossima: '2026-12-28', fonte: 'Preset demo', checklist: [{ task: 'Pulizia condensatore', done: true }, { task: 'Verifica sonda al cuore', done: false }] },
+      { id: 'EQ-103', nome: 'Lavastoviglie a capotta Hobart AMX', categoria: 'Lavaggio', centro: 'Bologna Fiera', matricola: 'HOB-2022-9921', stato: 'ok', prossima: '2027-01-20', fonte: 'Preset demo', checklist: [{ task: 'Pulizia filtri vasca', done: true }] },
+      { id: 'EQ-104', nome: 'Frigorifero Armadio 700L Liebherr', categoria: 'Refrigerazione', centro: 'Napoli Centro', matricola: 'LIE-2024-1102', stato: 'ok', prossima: '2027-02-05', fonte: 'Preset demo', checklist: [{ task: 'Controllo guarnizioni', done: true }] },
+      { id: 'EQ-105', nome: 'Cappa Asp. Inox con filtri labirinto', categoria: 'Aspirazione', centro: 'Catanzaro Lido', matricola: 'CAP-2021-3349', stato: 'critico', prossima: '2026-12-01', fonte: 'Preset demo', checklist: [{ task: 'Sgrassaggio filtri inox', done: false }] }
+    ];
 
-    function save() {
+    let profiles = JSON.parse(localStorage.getItem('cucinamaint_profiles') || 'null') || DEFAULT_PROFILES;
+    let activeProfileName = localStorage.getItem('cucinamaint_active_profile') || profiles[0].name;
+    let items = JSON.parse(localStorage.getItem('cucinamaint_data') || 'null') || DEFAULT_DATA;
+    let settings = JSON.parse(localStorage.getItem('cucinamaint_settings') || '{}');
+    let activeItemId = null;
+    let uploadedPhotoBase64 = null;
+    let uploadedPhotoMime = 'image/jpeg';
+
+    function saveAll() {
+      localStorage.setItem('cucinamaint_profiles', JSON.stringify(profiles));
+      localStorage.setItem('cucinamaint_active_profile', activeProfileName);
       localStorage.setItem('cucinamaint_data', JSON.stringify(items));
+      localStorage.setItem('cucinamaint_settings', JSON.stringify(settings));
     }
 
-    function recalcStatus(item) {
-      const allDone = item.checklist.every(c => c.done);
-      if (allDone) {
-        item.stato = 'ok';
-      } else if (item.stato === 'ok') {
-        item.stato = 'scadenza';
-      }
+    function toggleMenu() {
+      document.getElementById('dropdown-menu').classList.toggle('hidden');
+    }
+    function closeMenu() {
+      document.getElementById('dropdown-menu').classList.add('hidden');
+    }
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('menu-wrapper');
+      if (wrap && !wrap.contains(e.target)) closeMenu();
+    });
+
+    function showTab(tab) {
+      ['dashboard', 'scanner', 'database', 'alerts', 'profile', 'settings'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (btn) {
+          btn.className = t === tab
+            ? 'tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium'
+            : 'tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white';
+        }
+      });
+      if (tab === 'profile') loadProfileForm();
+      if (tab === 'settings') document.getElementById('setting-gemini-key').value = settings.geminiKey || '';
+      renderAll();
     }
 
     function badge(stato) {
@@ -205,24 +315,23 @@
       return '<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Regolare</span>';
     }
 
-    function showTab(tab) {
-      ['dashboard', 'scanner', 'database', 'alerts'].forEach(t => {
-        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('tab-' + t);
-        if (t === tab) {
-          btn.className = 'tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium';
-        } else {
-          btn.className = 'tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white';
-        }
-      });
-      renderAll();
+    function recalcStatus(item) {
+      if (item.checklist.every(c => c.done)) item.stato = 'ok';
+      else if (item.stato === 'ok') item.stato = 'scadenza';
     }
 
     function renderAll() {
-      const total = items.length;
-      const critici = items.filter(i => i.stato === 'critico').length;
-      const scadenza = items.filter(i => i.stato === 'scadenza').length;
-      const ok = items.filter(i => i.stato === 'ok').length;
+      document.getElementById('active-profile-pill').textContent = activeProfileName;
+      document.getElementById('menu-centro-name').textContent = activeProfileName;
+
+      const onlyActive = document.getElementById('scope-only-active').checked;
+      document.getElementById('dashboard-scope-label').textContent = onlyActive ? `Centro attivo: ${activeProfileName}` : 'Tutti i centri';
+
+      const scoped = onlyActive ? items.filter(i => i.centro === activeProfileName) : items;
+      const total = scoped.length;
+      const critici = scoped.filter(i => i.stato === 'critico').length;
+      const scadenza = scoped.filter(i => i.stato === 'scadenza').length;
+      const ok = scoped.filter(i => i.stato === 'ok').length;
 
       document.getElementById('alert-badge').textContent = critici + scadenza;
 
@@ -233,16 +342,25 @@
         <div class="bg-slate-900 border border-red-900/50 rounded-2xl p-4"><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div></div>
       `;
 
-      document.getElementById('centri-list').innerHTML = CENTRI.map(c => {
-        const list = items.filter(i => i.centro === c);
+      document.getElementById('centri-list').innerHTML = profiles.map(p => {
+        const list = items.filter(i => i.centro === p.name);
         const bad = list.filter(i => i.stato === 'critico').length;
-        return `<div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800">
-          <div><div class="font-medium text-sm">${c}</div><div class="text-xs text-slate-400">${list.length} attrezzature registrate</div></div>
-          ${bad > 0 ? `<span class="text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : '<span class="text-xs px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400">OK</span>'}
-        </div>`;
+        const isCurrent = p.name === activeProfileName;
+        return `
+          <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800'} gap-2">
+            <div>
+              <div class="font-medium text-sm flex items-center gap-2">${p.name} ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">Attivo</span>' : ''}</div>
+              <div class="text-xs text-slate-400">${p.manager} • ${list.length} attrezzature</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${bad > 0 ? `<span class="text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : '<span class="text-xs px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400">OK</span>'}
+              ${!isCurrent ? `<button onclick="switchProfile('${p.name.replace(/'/g, "\'")}')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600">Seleziona</button>` : ''}
+            </div>
+          </div>
+        `;
       }).join('');
 
-      const urgent = items.filter(i => i.stato !== 'ok').sort((a, b) => a.stato === 'critico' ? -1 : 1);
+      const urgent = scoped.filter(i => i.stato !== 'ok').sort((a, b) => a.stato === 'critico' ? -1 : 1);
       const alertHtml = urgent.length ? urgent.map(i => `
         <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800 gap-3">
           <div>
@@ -254,20 +372,15 @@
             <button onclick="openDetail('${i.id}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs">Apri</button>
           </div>
         </div>
-      `).join('') : '<p class="text-sm text-slate-400">Nessun alert attivo. Tutte le attrezzature sono regolari!</p>';
+      `).join('') : '<p class="text-sm text-slate-400">Nessun alert attivo.</p>';
 
       document.getElementById('dashboard-alerts').innerHTML = alertHtml;
       document.getElementById('alerts-full').innerHTML = alertHtml;
 
       const selectCentro = document.getElementById('filter-centro');
-      if (selectCentro.options.length === 1) {
-        CENTRI.forEach(c => {
-          const opt = document.createElement('option');
-          opt.value = c;
-          opt.textContent = c;
-          selectCentro.appendChild(opt);
-        });
-      }
+      const currentVal = selectCentro.value;
+      selectCentro.innerHTML = '<option value="">Tutti i centri</option>' + profiles.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
+      selectCentro.value = currentVal;
       renderDatabase();
     }
 
@@ -311,7 +424,7 @@
         <div><span class="text-slate-400 text-xs block">Categoria</span>${item.categoria}</div>
         <div><span class="text-slate-400 text-xs block">Stato</span>${badge(item.stato)}</div>
         <div><span class="text-slate-400 text-xs block">Prossima scadenza</span>${item.prossima}</div>
-        <div><span class="text-slate-400 text-xs block">Centro</span>${item.centro}</div>
+        <div><span class="text-slate-400 text-xs block">Fonte</span>${item.fonte || 'Manuale'}</div>
       `;
       document.getElementById('modal-checklist').innerHTML = item.checklist.map((c, idx) => `
         <label class="flex items-center gap-3 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer text-sm">
@@ -327,7 +440,7 @@
       if (!item) return;
       item.checklist[idx].done = !item.checklist[idx].done;
       recalcStatus(item);
-      save();
+      saveAll();
       openDetail(activeItemId);
       renderAll();
     }
@@ -336,55 +449,224 @@
       document.getElementById('detail-modal').classList.add('hidden');
     }
 
-    function simulateScan(type) {
-      const presets = {
-        rational: { nome: 'Forno Rational iCombi Classic 6-1/1', categoria: 'Cottura', matricola: 'RAT-2026-5501', checklist: ['Pulizia camera di cottura', 'Controllo scarico vapore', 'Decalcificazione mensile'] },
-        irinox: { nome: 'Abbattitore Irinox MF 45.1', categoria: 'Refrigerazione', matricola: 'IRI-2026-2290', checklist: ['Pulizia condensatore', 'Taratura sonda temperatura', 'Verifica guarnizione'] },
-        hobart: { nome: 'Lavastoviglie Hobart Ecomax', categoria: 'Lavaggio', matricola: 'HOB-2026-7714', checklist: ['Pulizia filtri e ugelli', 'Verifica pompa brillantante', 'Decalcificazione boiler'] }
-      };
-      const p = presets[type] || presets.rational;
-      const box = document.getElementById('scan-result');
-      box.innerHTML = '<div class="text-center"><div class="animate-spin text-3xl mb-2">⚙️</div><div class="text-sm text-blue-400">Analisi etichetta e ricerca piano online...</div></div>';
-
-      setTimeout(() => {
-        box.innerHTML = `
-          <div class="w-full space-y-3 text-left">
-            <div class="text-xs text-emerald-400 font-semibold uppercase">✓ Riconoscimento completato</div>
-            <div class="font-bold text-base">${p.nome}</div>
-            <div class="text-xs text-slate-400">Categoria: ${p.categoria} • Matricola letta: ${p.matricola}</div>
-            <select id="new-centro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              ${CENTRI.map(c => `<option value="${c}">${c}</option>`).join('')}
-            </select>
-            <div class="text-xs text-slate-300"><strong>Piano suggerito:</strong> ${p.checklist.join(' • ')}</div>
-            <button onclick='addScannedItem(${JSON.stringify(p)})' class="w-full py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva nel Database</button>
-          </div>
-        `;
-      }, 900);
+    // PROFILI
+    function loadProfileForm() {
+      const sel = document.getElementById('profile-selector');
+      sel.innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('');
+      const p = profiles.find(x => x.name === activeProfileName) || profiles[0];
+      document.getElementById('prof-name').value = p.name;
+      document.getElementById('prof-manager').value = p.manager;
+      document.getElementById('prof-address').value = p.address;
+      document.getElementById('prof-contact').value = p.contact;
+      document.getElementById('profile-feedback').textContent = '';
     }
 
+    function switchProfile(name) {
+      activeProfileName = name;
+      saveAll();
+      loadProfileForm();
+      renderAll();
+    }
+
+    function saveProfile() {
+      const idx = profiles.findIndex(x => x.name === activeProfileName);
+      if (idx === -1) return;
+      const oldName = profiles[idx].name;
+      const newName = document.getElementById('prof-name').value.trim() || oldName;
+      profiles[idx] = {
+        ...profiles[idx],
+        name: newName,
+        manager: document.getElementById('prof-manager').value.trim(),
+        address: document.getElementById('prof-address').value.trim(),
+        contact: document.getElementById('prof-contact').value.trim()
+      };
+      if (newName !== oldName) {
+        items.forEach(i => { if (i.centro === oldName) i.centro = newName; });
+        activeProfileName = newName;
+      }
+      saveAll();
+      loadProfileForm();
+      renderAll();
+      document.getElementById('profile-feedback').textContent = 'Profilo salvato.';
+    }
+
+    function addNewProfile() {
+      const name = prompt('Nome del nuovo centro cottura:');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (profiles.some(p => p.name.toLowerCase() === clean.toLowerCase())) return alert('Centro già esistente.');
+      profiles.push({ id: 'CC-' + (profiles.length + 1), name: clean, manager: 'Da assegnare', address: '', contact: '' });
+      activeProfileName = clean;
+      saveAll();
+      loadProfileForm();
+      renderAll();
+    }
+
+    // IMPOSTAZIONI
+    function saveSettings() {
+      settings.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+      saveAll();
+      document.getElementById('settings-feedback').textContent = 'Salvato!';
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ profiles, activeProfileName, items }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cucinamaint-backup.json';
+      a.click();
+    }
+
+    function resetDemoData() {
+      if (!confirm('Ripristinare profili e attrezzature demo?')) return;
+      profiles = DEFAULT_PROFILES;
+      activeProfileName = DEFAULT_PROFILES[0].name;
+      items = DEFAULT_DATA;
+      saveAll();
+      renderAll();
+    }
+
+    // SCANNER AI + RICERCA IN RETE
     function handlePhotoUpload(e) {
-      if (e.target.files && e.target.files[0]) {
-        simulateScan('rational');
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      uploadedPhotoMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedPhotoBase64 = reader.result.split(',')[1];
+        document.getElementById('photo-preview-wrap').innerHTML = `
+          <img src="${reader.result}" class="max-h-36 mx-auto rounded-xl object-contain">
+          <div class="text-xs text-emerald-400">Foto caricata: ${file.name}</div>
+        `;
+        if (settings.geminiKey) analyzePhotoWithGemini();
+        else if (document.getElementById('web-query').value.trim()) searchEquipmentOnline();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function analyzePhotoWithGemini() {
+      const box = document.getElementById('scan-result');
+      box.innerHTML = '<div class="text-center text-blue-400 text-sm">Analisi foto con Gemini AI in corso...</div>';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: 'Identifica questa attrezzatura da cucina professionale o la sua etichetta. Rispondi SOLO con JSON valido: {"nome":"","categoria":"","matricola":"","checklist":["task1","task2","task3"]}' },
+                { inline_data: { mime_type: uploadedPhotoMime, data: uploadedPhotoBase64 } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const match = text.match(/\{[\s\S]*\}/);
+        if (!match) throw new Error('Risposta AI non strutturata');
+        const parsed = JSON.parse(match[0]);
+        renderScanCandidate(parsed, 'Gemini Vision AI');
+      } catch (err) {
+        box.innerHTML = `<div class="text-red-400 text-sm">Errore Gemini: ${err.message}. Usa la ricerca testuale in rete.</div>`;
       }
     }
 
-    function addScannedItem(p) {
-      const centro = document.getElementById('new-centro').value;
+    async function searchEquipmentOnline() {
+      const query = document.getElementById('web-query').value.trim();
+      const matricola = document.getElementById('scan-matricola').value.trim() || 'SN-' + Math.floor(1000 + Math.random() * 9000);
+      const categoria = document.getElementById('scan-categoria').value;
+      if (!query) return alert('Inserisci il nome o modello dell'attrezzatura.');
+
+      const box = document.getElementById('scan-result');
+      box.innerHTML = '<div class="text-center text-blue-400 text-sm">Ricerca in rete (Wikipedia / DuckDuckGo)...</div>';
+
+      let summary = '';
+      let sourceUrl = '';
+      let title = query;
+
+      try {
+        const wikiRes = await fetch(`https://it.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+        if (wikiRes.ok) {
+          const w = await wikiRes.json();
+          if (w.extract) {
+            title = w.title || query;
+            summary = w.extract;
+            sourceUrl = w.content_urls?.desktop?.page || '';
+          }
+        }
+      } catch (_) {}
+
+      if (!summary) {
+        try {
+          const ddgRes = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1`);
+          if (ddgRes.ok) {
+            const d = await ddgRes.json();
+            summary = d.AbstractText || d.RelatedTopics?.[0]?.Text || '';
+            sourceUrl = d.AbstractURL || '';
+          }
+        } catch (_) {}
+      }
+
+      const defaultPlans = {
+        Cottura: ['Pulizia camera e guarnizioni', 'Decalcificazione / controllo bruciatori', 'Verifica taratura termostato'],
+        Refrigerazione: ['Pulizia condensatore ad aria', 'Controllo guarnizioni magnetiche', 'Verifica sonde temperatura'],
+        Lavaggio: ['Pulizia filtri e bracci rotanti', 'Controllo dosatori e decalcificazione', 'Ispezione elettrovalvole'],
+        Aspirazione: ['Sgrassaggio filtri labirinto', 'Controllo motore e cinghie', 'Verifica scarico condensa'],
+        Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guidati']
+      };
+
+      renderScanCandidate({
+        nome: title,
+        categoria,
+        matricola,
+        summary: summary || 'Nessun estratto enciclopedico trovato: verifica modello e salva il piano consigliato.',
+        sourceUrl,
+        checklist: defaultPlans[categoria] || defaultPlans.Cottura
+      }, sourceUrl ? 'Ricerca web (riscontro trovato)' : 'Ricerca web (piano per categoria)');
+    }
+
+    function renderScanCandidate(cand, fonte) {
+      const box = document.getElementById('scan-result');
+      const safeObj = JSON.stringify(cand).replace(/'/g, '&#39;');
+      box.innerHTML = `
+        <div class="w-full space-y-3 text-left">
+          <div class="text-xs text-emerald-400 font-semibold uppercase">✓ ${fonte}</div>
+          <div class="font-bold text-base">${cand.nome}</div>
+          <div class="text-xs text-slate-400">Categoria: ${cand.categoria} • Matricola: ${cand.matricola}</div>
+          <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 leading-relaxed">${cand.summary || ''}</p>
+          ${cand.sourceUrl ? `<a href="${cand.sourceUrl}" target="_blank" rel="noopener" class="inline-block text-xs text-blue-400 underline">Apri riscontro online ↗</a>` : ''}
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Assegna a centro cottura</label>
+            <select id="scan-target-centro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+              ${profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('')}
+            </select>
+          </div>
+          <button onclick='saveScannedCandidate(${safeObj})' class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva nel Database</button>
+        </div>
+      `;
+    }
+
+    function saveScannedCandidate(cand) {
+      const centro = document.getElementById('scan-target-centro').value;
       const id = 'EQ-' + (101 + items.length);
       items.unshift({
-        id, nome: p.nome, categoria: p.categoria, centro,
-        matricola: p.matricola, stato: 'scadenza', prossima: '2027-01-15',
-        checklist: p.checklist.map(t => ({ task: t, done: false }))
+        id,
+        nome: cand.nome,
+        categoria: cand.categoria || 'Cottura',
+        centro,
+        matricola: cand.matricola || 'SN-AUTO',
+        stato: 'scadenza',
+        prossima: '2027-01-25',
+        fonte: cand.sourceUrl || 'Scanner AI Web',
+        checklist: (cand.checklist || ['Controllo generale']).map(t => ({ task: t, done: false }))
       });
-      save();
+      saveAll();
       showTab('database');
     }
 
-    // PWA Service Worker & Install button
+    // PWA
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
     let deferredPrompt;
     const btnInstall = document.getElementById('btn-installa');

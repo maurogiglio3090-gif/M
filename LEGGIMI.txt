@@ -1,12 +1,12 @@
-CUCINAMAINT AI - VERSIONE DEMO
-=============================
+CUCINAMAINT AI v2 - AGGIORNAMENTO
+==================================
 
-1. PROVA IMMEDIATA (Sul computer)
-   - Estrai questo file ZIP in una cartella.
-   - Fai doppio clic su "index.html" per aprirlo nel browser (Chrome, Edge, Safari, Firefox).
-   - Tutte le modifiche che fai (nuove attrezzature, spunte checklist) vengono salvate nel browser tramite localStorage.
+Novità incluse:
+1. Menu a tendina con accesso a Profilo Centro Cottura e Impostazioni.
+2. Profili dedicati per ogni centro cottura (referente, indirizzo, telefono, filtro automatico).
+3. Scanner AI con ricerca reale in rete (Wikipedia / DuckDuckGo Instant Answer + supporto opzionale a chiave API Gemini per analisi foto/etichette avanzata).
 
-2. CONDIVISIONE CON GLI ALTRI (Online / Smartphone)
-   - Trascina la cartella estratta su Netlify Drop (https://app.netlify.com/drop) oppure caricala su GitHub Pages / Cloudflare Pages.
-   - Otterrai un link HTTPS da inviare via WhatsApp o email.
-   - Su Android (Chrome) comparirà il pulsante "Installa App"; su iPhone/iPad usa Safari -> Condividi -> Aggiungi a Home.
+Come aggiornare su GitHub (maurogiglio3090-gif/M):
+- Estrai lo ZIP.
+- Sostituisci index.html, manifest.json e sw.js nel repository.
+- Attendi 1-2 minuti e ricarica la pagina (o svuota la cache del browser).
