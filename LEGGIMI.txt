@@ -1,13 +1,18 @@
-CUCINAMAINT AI v7 — MODIFICA DATI + EXPORT CSV/PDF (SCAMAR)
-============================================================
+CUCINAMAINT AI v8 PULITO — SCAMAR
+==================================
 
-Novità incluse:
-1. Modifica completa di ogni attrezzatura (nome, categoria, centro cottura, matricola, scadenza, stato) dal Database o dal modale Dettaglio.
-2. Esportazione CSV compatibile con Excel (con separatore ; e UTF-8 BOM).
-3. Report stampabile / salvabile come PDF dal browser per il centro cottura o filtro attivo.
-4. Service Worker aggiornato a cucinamaint-v7-scamar-edit-export.
+Correzioni e miglioramenti principali:
+1. Avvio protetto con try/catch e gestione sicura di localStorage: le funzioni globali (showTab, renderAll, ecc.) sono sempre registrate e non bloccano più l'interfaccia.
+2. Rimosso il warning del meta tag mobile (aggiunto mobile-web-app-capable).
+3. Service Worker v8 (cucinamaint-v8-scamar-clean) con logica network-first e cache aggiornata.
+4. Pulsante "Svuota cache e ricarica" direttamente in Impostazioni per forzare l'aggiornamento su PC e smartphone.
+5. Tutte le funzioni complete:
+   - Brand SCAMAR + 4 profili centri cottura (Nord Italia, Centro Italia, Sud Italia, Calabria)
+   - Scanner AI Solo Foto (stile Google Lens) con ipotesi di modello + 4 siti (Zanussi, Angelo Po, Chefline, Ristoattrezzature)
+   - Database filtrabile con Modifica dati ed Elimina
+   - Esportazione CSV (Excel) e Stampa / PDF
 
-Come caricare su GitHub (maurogiglio3090-gif/M):
+Come aggiornare su GitHub (maurogiglio3090-gif/M):
 - Estrai lo ZIP.
-- Carica e sostituisci index.html, manifest.json, sw.js e LEGGIMI.txt nel repository.
+- Sostituisci index.html, manifest.json, sw.js e LEGGIMI.txt nel repository.
 - Attendi 1-2 minuti e ricarica la pagina (Ctrl + Shift + R su PC).

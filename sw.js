@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v7-scamar-edit-export';
+const CACHE_NAME = 'cucinamaint-v8-scamar-clean';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -28,6 +28,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(event.request)
+      .then((res) => {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
