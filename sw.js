@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v2';
+const CACHE_NAME = 'cucinamaint-v3-scamar';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -28,6 +28,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request).catch(() => caches.match(event.request))
   );
 });

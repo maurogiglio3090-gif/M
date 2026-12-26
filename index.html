@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CucinaMaint AI</title>
+  <title>CucinaMaint AI — SCAMAR</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0f172a">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,17 +11,34 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <!-- Header -->
+  <!-- Header SCAMAR -->
   <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow shrink-0">CM</div>
+        <!-- Logo SCAMAR SVG -->
+        <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-slate-800">
+          <svg viewBox="0 0 100 100" class="w-9 h-9 shrink-0" aria-label="SCAMAR">
+            <clipPath id="scamar-clip"><circle cx="50" cy="50" r="46"/></clipPath>
+            <g clip-path="url(#scamar-clip)">
+              <rect x="0" y="0" width="100" height="50" fill="#0055a4"/>
+              <rect x="0" y="50" width="100" height="50" fill="#009640"/>
+              <path d="M24 38 C36 20, 62 20, 68 42 L58 45 C53 31, 39 30, 29 41 Z" fill="#fff"/>
+              <path d="M12 42 C28 48, 44 62, 46 88 C28 80, 14 66, 12 42 Z" fill="#fff"/>
+              <path d="M88 46 C72 52, 56 66, 52 88 C70 82, 84 68, 88 46 Z" fill="#fff"/>
+              <path d="M22 54 C30 62, 36 70, 40 80" stroke="#009640" stroke-width="2.5" fill="none"/>
+              <path d="M78 56 C70 64, 64 72, 58 80" stroke="#009640" stroke-width="2.5" fill="none"/>
+            </g>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          </svg>
+          <span class="hidden sm:inline font-black text-xl tracking-tight leading-none select-none" style="background: linear-gradient(to bottom, #0072ce 47%, #ffffff 47%, #ffffff 53%, #00a859 53%); -webkit-background-clip: text; color: transparent;">scamar</span>
+        </div>
+
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
-            <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Milano Nord</span>
+            <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Profilo Centro Cottura & Manutenzione</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura</p>
         </div>
       </div>
 
@@ -42,7 +59,7 @@
           <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
             <div class="px-3 py-2 border-b border-slate-800">
               <div class="text-[11px] uppercase tracking-wider text-slate-400">Centro attivo</div>
-              <div id="menu-centro-name" class="font-semibold text-sm text-white truncate">Milano Nord</div>
+              <div id="menu-centro-name" class="font-semibold text-sm text-white truncate">Nord Italia</div>
             </div>
             <div class="md:hidden space-y-1 py-1 border-b border-slate-800">
               <button onclick="showTab('dashboard'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Dashboard</button>
@@ -70,7 +87,11 @@
           <span class="text-slate-400">Visualizzazione:</span>
           <strong id="dashboard-scope-label" class="text-white ml-1">Tutti i centri</strong>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-4">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-300">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-b from-blue-600 to-emerald-500"></span>
+            SCAMAR
+          </span>
           <label class="text-xs text-slate-400 flex items-center gap-2 cursor-pointer">
             <input type="checkbox" id="scope-only-active" onchange="renderAll()" class="rounded accent-blue-600">
             Solo centro attivo
@@ -169,7 +190,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-bold text-xl">Profilo Centro Cottura</h2>
-            <p class="text-sm text-slate-400">Ogni profilo corrisponde a un centro cottura con referente, recapiti e impostazioni locali.</p>
+            <p class="text-sm text-slate-400">Ogni profilo corrisponde a un area/centro cottura con referente, recapiti e impostazioni locali.</p>
           </div>
           <select id="profile-selector" onchange="switchProfile(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-medium"></select>
         </div>
@@ -219,7 +240,7 @@
 
         <div class="flex flex-wrap gap-3">
           <button onclick="exportBackup()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Esporta JSON</button>
-          <button onclick="resetDemoData()" class="px-4 py-2 bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-xl text-sm">Ripristina dati demo</button>
+          <button onclick="resetDemoData()" class="px-4 py-2 bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-xl text-sm">Ripristina dati demo SCAMAR</button>
         </div>
       </div>
     </section>
@@ -253,34 +274,41 @@
 
   <script>
     const DEFAULT_PROFILES = [
-      { id: 'MI-01', name: 'Milano Nord', manager: 'Marco Rossi', address: 'Via Stephenson 42, Milano', contact: 'milano@cucinamaint.it' },
-      { id: 'RM-02', name: 'Roma Est', manager: 'Giulia Conti', address: 'Via Prenestina 110, Roma', contact: 'roma@cucinamaint.it' },
-      { id: 'BO-03', name: 'Bologna Fiera', manager: 'Luca Ferretti', address: 'Viale Aldo Moro 18, Bologna', contact: 'bologna@cucinamaint.it' },
-      { id: 'NA-04', name: 'Napoli Centro', manager: 'Anna Esposito', address: 'Via Galileo Ferraris 80, Napoli', contact: 'napoli@cucinamaint.it' },
-      { id: 'CZ-05', name: 'Catanzaro Lido', manager: 'Antonio Greco', address: 'Viale Magna Graecia 210, Catanzaro', contact: 'catanzaro@cucinamaint.it' }
+      { id: 'ND-01', name: 'Nord Italia', manager: 'M. Rossi', address: 'Milano / Area Nord', contact: 'nord@scamar.it', color: 'from-slate-700 to-blue-900', abbr: 'NI' },
+      { id: 'CT-02', name: 'Centro Italia', manager: 'F. Bianchi', address: 'Roma / Area Centro', contact: 'centro@scamar.it', color: 'from-slate-700 to-emerald-900', abbr: 'CI' },
+      { id: 'SD-03', name: 'Sud Italia', manager: 'G. Esposito', address: 'Napoli / Area Sud', contact: 'sud@scamar.it', color: 'from-slate-700 to-amber-900', abbr: 'SI' },
+      { id: 'CL-04', name: 'Calabria', manager: 'A. Greco', address: 'Catanzaro / Area Calabria', contact: 'calabria@scamar.it', color: 'from-slate-700 to-cyan-900', abbr: 'CL' }
     ];
 
     const DEFAULT_DATA = [
-      { id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10-1/1', categoria: 'Cottura', centro: 'Milano Nord', matricola: 'RAT-2024-8812', stato: 'critico', prossima: '2026-12-10', fonte: 'Preset demo', checklist: [{ task: 'Pulizia pastiglie detergenti', done: true }, { task: 'Decalcificazione vapore', done: false }] },
-      { id: 'EQ-102', nome: 'Abbattitore Irinox MultiFresh Next', categoria: 'Refrigerazione', centro: 'Roma Est', matricola: 'IRI-2023-4410', stato: 'scadenza', prossima: '2026-12-28', fonte: 'Preset demo', checklist: [{ task: 'Pulizia condensatore', done: true }, { task: 'Verifica sonda al cuore', done: false }] },
-      { id: 'EQ-103', nome: 'Lavastoviglie a capotta Hobart AMX', categoria: 'Lavaggio', centro: 'Bologna Fiera', matricola: 'HOB-2022-9921', stato: 'ok', prossima: '2027-01-20', fonte: 'Preset demo', checklist: [{ task: 'Pulizia filtri vasca', done: true }] },
-      { id: 'EQ-104', nome: 'Frigorifero Armadio 700L Liebherr', categoria: 'Refrigerazione', centro: 'Napoli Centro', matricola: 'LIE-2024-1102', stato: 'ok', prossima: '2027-02-05', fonte: 'Preset demo', checklist: [{ task: 'Controllo guarnizioni', done: true }] },
-      { id: 'EQ-105', nome: 'Cappa Asp. Inox con filtri labirinto', categoria: 'Aspirazione', centro: 'Catanzaro Lido', matricola: 'CAP-2021-3349', stato: 'critico', prossima: '2026-12-01', fonte: 'Preset demo', checklist: [{ task: 'Sgrassaggio filtri inox', done: false }] }
+      { id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10-1/1', categoria: 'Cottura', centro: 'Nord Italia', matricola: 'RAT-2024-8812', stato: 'critico', prossima: '2026-12-10', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia pastiglie detergenti', done: true }, { task: 'Decalcificazione vapore', done: false }] },
+      { id: 'EQ-102', nome: 'Abbattitore Irinox MultiFresh Next', categoria: 'Refrigerazione', centro: 'Centro Italia', matricola: 'IRI-2023-4410', stato: 'scadenza', prossima: '2026-12-28', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia condensatore', done: true }, { task: 'Verifica sonda al cuore', done: false }] },
+      { id: 'EQ-103', nome: 'Lavastoviglie a capotta Hobart AMX', categoria: 'Lavaggio', centro: 'Nord Italia', matricola: 'HOB-2022-9921', stato: 'ok', prossima: '2027-01-20', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia filtri vasca', done: true }] },
+      { id: 'EQ-104', nome: 'Frigorifero Armadio 700L Liebherr', categoria: 'Refrigerazione', centro: 'Sud Italia', matricola: 'LIE-2024-1102', stato: 'ok', prossima: '2027-02-05', fonte: 'Preset SCAMAR', checklist: [{ task: 'Controllo guarnizioni', done: true }] },
+      { id: 'EQ-105', nome: 'Cappa Asp. Inox con filtri labirinto', categoria: 'Aspirazione', centro: 'Calabria', matricola: 'CAP-2021-3349', stato: 'critico', prossima: '2026-12-01', fonte: 'Preset SCAMAR', checklist: [{ task: 'Sgrassaggio filtri inox', done: false }] }
     ];
 
-    let profiles = JSON.parse(localStorage.getItem('cucinamaint_profiles') || 'null') || DEFAULT_PROFILES;
-    let activeProfileName = localStorage.getItem('cucinamaint_active_profile') || profiles[0].name;
-    let items = JSON.parse(localStorage.getItem('cucinamaint_data') || 'null') || DEFAULT_DATA;
+    let profiles = JSON.parse(localStorage.getItem('cucinamaint_profiles_v3') || 'null') || DEFAULT_PROFILES;
+    let activeProfileName = localStorage.getItem('cucinamaint_active_profile_v3') || profiles[0].name;
+    let items = JSON.parse(localStorage.getItem('cucinamaint_data_v3') || 'null') || DEFAULT_DATA;
     let settings = JSON.parse(localStorage.getItem('cucinamaint_settings') || '{}');
     let activeItemId = null;
     let uploadedPhotoBase64 = null;
     let uploadedPhotoMime = 'image/jpeg';
 
     function saveAll() {
-      localStorage.setItem('cucinamaint_profiles', JSON.stringify(profiles));
-      localStorage.setItem('cucinamaint_active_profile', activeProfileName);
-      localStorage.setItem('cucinamaint_data', JSON.stringify(items));
+      localStorage.setItem('cucinamaint_profiles_v3', JSON.stringify(profiles));
+      localStorage.setItem('cucinamaint_active_profile_v3', activeProfileName);
+      localStorage.setItem('cucinamaint_data_v3', JSON.stringify(items));
       localStorage.setItem('cucinamaint_settings', JSON.stringify(settings));
+    }
+
+    function catIcon(cat) {
+      if (cat === 'Cottura') return '🔥';
+      if (cat === 'Refrigerazione') return '❄️';
+      if (cat === 'Lavaggio') return '💧';
+      if (cat === 'Aspirazione') return '🌀';
+      return '⚙️';
     }
 
     function toggleMenu() {
@@ -336,25 +364,42 @@
       document.getElementById('alert-badge').textContent = critici + scadenza;
 
       document.getElementById('kpi-grid').innerHTML = `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div></div>
-        <div class="bg-slate-900 border border-emerald-900/50 rounded-2xl p-4"><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div></div>
-        <div class="bg-slate-900 border border-amber-900/50 rounded-2xl p-4"><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div></div>
-        <div class="bg-slate-900 border border-red-900/50 rounded-2xl p-4"><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-start justify-between">
+          <div><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div></div>
+          <span class="text-slate-400 text-lg">⚙️</span>
+        </div>
+        <div class="bg-slate-900 border border-emerald-900/50 rounded-2xl p-4 flex items-start justify-between">
+          <div><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div></div>
+          <span class="text-emerald-400 text-lg">✔</span>
+        </div>
+        <div class="bg-slate-900 border border-amber-900/50 rounded-2xl p-4 flex items-start justify-between">
+          <div><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div></div>
+          <span class="text-amber-400 text-lg">⏱</span>
+        </div>
+        <div class="bg-slate-900 border border-red-900/50 rounded-2xl p-4 flex items-start justify-between">
+          <div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div></div>
+          <span class="text-red-400 text-lg">⚠️</span>
+        </div>
       `;
 
-      document.getElementById('centri-list').innerHTML = profiles.map(p => {
+      document.getElementById('centri-list').innerHTML = profiles.map((p, idx) => {
         const list = items.filter(i => i.centro === p.name);
         const bad = list.filter(i => i.stato === 'critico').length;
         const isCurrent = p.name === activeProfileName;
         return `
-          <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800'} gap-2">
-            <div>
-              <div class="font-medium text-sm flex items-center gap-2">${p.name} ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">Attivo</span>' : ''}</div>
-              <div class="text-xs text-slate-400">${p.manager} • ${list.length} attrezzature</div>
+          <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800'} gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${p.color || 'from-slate-700 to-blue-900'} border border-slate-700 flex items-center justify-center font-bold text-xs text-white shrink-0">
+                ${p.abbr || p.name.slice(0,2).toUpperCase()}
+              </div>
+              <div class="min-w-0">
+                <div class="font-medium text-sm flex items-center gap-2 truncate">${p.name} ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">Attivo</span>' : ''}</div>
+                <div class="text-xs text-slate-400 truncate">Referente: ${p.manager} • ${list.length} attrezzature</div>
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              ${bad > 0 ? `<span class="text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : '<span class="text-xs px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400">OK</span>'}
-              ${!isCurrent ? `<button onclick="switchProfile('${p.name.replace(/'/g, "\'")}')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600">Seleziona</button>` : ''}
+            <div class="flex items-center gap-2 shrink-0">
+              ${bad > 0 ? `<span class="hidden sm:inline text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : ''}
+              ${!isCurrent ? `<button onclick="switchProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">Seleziona</button>` : `<button onclick="switchProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300">Seleziona</button>`}
             </div>
           </div>
         `;
@@ -363,9 +408,12 @@
       const urgent = scoped.filter(i => i.stato !== 'ok').sort((a, b) => a.stato === 'critico' ? -1 : 1);
       const alertHtml = urgent.length ? urgent.map(i => `
         <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800 gap-3">
-          <div>
-            <div class="font-medium text-sm">${i.nome}</div>
-            <div class="text-xs text-slate-400">${i.centro} • Scad. ${i.prossima}</div>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shrink-0">${catIcon(i.categoria)}</div>
+            <div class="min-w-0">
+              <div class="font-medium text-sm truncate">${i.nome}</div>
+              <div class="text-xs text-slate-400 truncate">${i.centro} • Scad. ${i.prossima}</div>
+            </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             ${badge(i.stato)}
@@ -400,7 +448,7 @@
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div>
             <div class="flex justify-between items-start gap-2 mb-2">
-              <span class="text-xs text-slate-400">${i.id} • ${i.categoria}</span>
+              <span class="text-xs text-slate-400">${catIcon(i.categoria)} ${i.id} • ${i.categoria}</span>
               ${badge(i.stato)}
             </div>
             <h3 class="font-semibold text-sm leading-snug">${i.nome}</h3>
@@ -421,7 +469,7 @@
       document.getElementById('modal-title').textContent = item.nome;
       document.getElementById('modal-sub').textContent = `${item.id} • ${item.centro} • Matr. ${item.matricola}`;
       document.getElementById('modal-meta').innerHTML = `
-        <div><span class="text-slate-400 text-xs block">Categoria</span>${item.categoria}</div>
+        <div><span class="text-slate-400 text-xs block">Categoria</span>${catIcon(item.categoria)} ${item.categoria}</div>
         <div><span class="text-slate-400 text-xs block">Stato</span>${badge(item.stato)}</div>
         <div><span class="text-slate-400 text-xs block">Prossima scadenza</span>${item.prossima}</div>
         <div><span class="text-slate-400 text-xs block">Fonte</span>${item.fonte || 'Manuale'}</div>
@@ -449,7 +497,10 @@
       document.getElementById('detail-modal').classList.add('hidden');
     }
 
-    // PROFILI
+    function switchProfileByIndex(idx) {
+      if (profiles[idx]) switchProfile(profiles[idx].name);
+    }
+
     function loadProfileForm() {
       const sel = document.getElementById('profile-selector');
       sel.innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('');
@@ -495,14 +546,13 @@
       if (!name || !name.trim()) return;
       const clean = name.trim();
       if (profiles.some(p => p.name.toLowerCase() === clean.toLowerCase())) return alert('Centro già esistente.');
-      profiles.push({ id: 'CC-' + (profiles.length + 1), name: clean, manager: 'Da assegnare', address: '', contact: '' });
+      profiles.push({ id: 'CC-' + (profiles.length + 1), name: clean, manager: 'Da assegnare', address: '', contact: '', color: 'from-slate-700 to-indigo-900', abbr: clean.slice(0,2).toUpperCase() });
       activeProfileName = clean;
       saveAll();
       loadProfileForm();
       renderAll();
     }
 
-    // IMPOSTAZIONI
     function saveSettings() {
       settings.geminiKey = document.getElementById('setting-gemini-key').value.trim();
       saveAll();
@@ -513,12 +563,12 @@
       const blob = new Blob([JSON.stringify({ profiles, activeProfileName, items }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'cucinamaint-backup.json';
+      a.download = 'cucinamaint-scamar-backup.json';
       a.click();
     }
 
     function resetDemoData() {
-      if (!confirm('Ripristinare profili e attrezzature demo?')) return;
+      if (!confirm('Ripristinare profili e attrezzature demo SCAMAR?')) return;
       profiles = DEFAULT_PROFILES;
       activeProfileName = DEFAULT_PROFILES[0].name;
       items = DEFAULT_DATA;
@@ -526,7 +576,6 @@
       renderAll();
     }
 
-    // SCANNER AI + RICERCA IN RETE
     function handlePhotoUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -575,7 +624,7 @@
       const query = document.getElementById('web-query').value.trim();
       const matricola = document.getElementById('scan-matricola').value.trim() || 'SN-' + Math.floor(1000 + Math.random() * 9000);
       const categoria = document.getElementById('scan-categoria').value;
-      if (!query) return alert('Inserisci il nome o modello dell'attrezzatura.');
+      if (!query) return alert('Inserisci il nome o modello dell\'attrezzatura.');
 
       const box = document.getElementById('scan-result');
       box.innerHTML = '<div class="text-center text-blue-400 text-sm">Ricerca in rete (Wikipedia / DuckDuckGo)...</div>';
@@ -625,9 +674,10 @@
       }, sourceUrl ? 'Ricerca web (riscontro trovato)' : 'Ricerca web (piano per categoria)');
     }
 
+    let lastCandidate = null;
     function renderScanCandidate(cand, fonte) {
+      lastCandidate = cand;
       const box = document.getElementById('scan-result');
-      const safeObj = JSON.stringify(cand).replace(/'/g, '&#39;');
       box.innerHTML = `
         <div class="w-full space-y-3 text-left">
           <div class="text-xs text-emerald-400 font-semibold uppercase">✓ ${fonte}</div>
@@ -641,12 +691,14 @@
               ${profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('')}
             </select>
           </div>
-          <button onclick='saveScannedCandidate(${safeObj})' class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva nel Database</button>
+          <button onclick="saveScannedCandidate()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva nel Database</button>
         </div>
       `;
     }
 
-    function saveScannedCandidate(cand) {
+    function saveScannedCandidate() {
+      const cand = lastCandidate;
+      if (!cand) return;
       const centro = document.getElementById('scan-target-centro').value;
       const id = 'EQ-' + (101 + items.length);
       items.unshift({
@@ -664,7 +716,6 @@
       showTab('database');
     }
 
-    // PWA
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
