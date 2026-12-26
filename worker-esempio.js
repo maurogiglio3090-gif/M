@@ -1,5 +1,5 @@
-// Esempio Cloudflare Worker (endpoint protetto per CucinaMaint AI v9)
-// Configura il secret GEMINI_API_KEY nel pannello Worker (non nel frontend).
+// Cloudflare Worker v11 — Endpoint protetto per CucinaMaint AI
+// Configura il secret GEMINI_API_KEY nel pannello Worker (mai nel frontend).
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -17,6 +17,9 @@ export default {
       const { mimeType = 'image/jpeg', imageBase64, prompt } = await request.json();
       if (!imageBase64) {
         return new Response(JSON.stringify({ error: 'Missing imageBase64' }), { status: 400, headers: corsHeaders });
+      }
+      if (!env.GEMINI_API_KEY) {
+        return new Response(JSON.stringify({ error: 'Missing GEMINI_API_KEY secret' }), { status: 500, headers: corsHeaders });
       }
       const geminiRes = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,

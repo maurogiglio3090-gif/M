@@ -1,8 +1,7 @@
-CUCINAMAINT AI v10 — RICONOSCIMENTO INTERNO SENZA LINK ESTERNI (SCAMAR)
-==========================================================================
+CUCINAMAINT AI v11 — DIAGNOSTICA RICERCA FOTO + TIMEOUT (SCAMAR)
+===================================================================
 
-Novità v10:
-1. Rimossi i pulsanti e i link esterni a Google Lens, Zanussi, Angelo Po, Chefline e Ristoattrezzature dall'interfaccia.
-2. Il riconoscimento visivo usa quei cataloghi solo come riferimento interno nel prompt AI per identificare l'attrezzatura (es. "Armadio acciaio inox") e generare un piano di manutenzione appropriato.
-3. Anteprima del piano di manutenzione direttamente nella scheda di conferma prima del salvataggio nel database.
-4. Service Worker aggiornato a cucinamaint-v10-scamar-silent-catalog.
+Novità v11:
+1. Timeout automatico (15s) su proxy e Gemini per evitare attese infinite.
+2. Messaggio di diagnostica chiaro in caso di errore HTTP, CORS o rete, con fallback immediato su ipotesi locali.
+3. Service Worker aggiornato a cucinamaint-v11-scamar-auto-vision.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v10-scamar-silent-catalog';
+const CACHE_NAME = 'cucinamaint-v11-scamar-auto-vision';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
