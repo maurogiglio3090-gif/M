@@ -111,36 +111,68 @@
       </div>
     </section>
 
-    <!-- SCANNER AI -->
+    <!-- SCANNER AI — FLUSSO SOLO FOTO STILE GOOGLE LENS -->
     <section id="view-scanner" class="hidden space-y-6">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-        <div>
-          <h2 class="font-bold text-xl">Scanner AI & Ricerca Siti Attrezzature</h2>
-          <p class="text-sm text-slate-400 mt-1">Cerca modello, marca o codice etichetta su <strong>Zanussi</strong>, <strong>Angelo Po</strong>, <strong>Chefline</strong> e <strong>Ristoattrezzature</strong>, oppure carica una foto per l'analisi AI.</p>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-xl">Scanner AI — Solo Foto (stile Google Lens)</h2>
+            <p class="text-sm text-slate-400 mt-1">Scatta una foto al macchinario o all'etichetta: non serve conoscere il nome. L'app propone le ipotesi di modello e ti collega subito a <strong>Google Lens</strong>, <strong>Zanussi</strong>, <strong>Angelo Po</strong>, <strong>Chefline</strong> e <strong>Ristoattrezzature</strong>.</p>
+          </div>
+          <a href="https://lens.google.com/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-2 shrink-0">
+            <span>🔍</span><span>Apri Google Lens</span>
+          </a>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
           <div class="space-y-4">
-            <label class="block border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-2xl p-6 text-center cursor-pointer transition">
+            <!-- Upload / Fotocamera Solo Foto -->
+            <label class="block border-2 border-dashed border-blue-500/50 hover:border-blue-400 bg-slate-950/60 rounded-2xl p-7 text-center cursor-pointer transition">
               <input type="file" id="photo-input" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
               <div id="photo-preview-wrap" class="space-y-2">
-                <div class="text-4xl">📷</div>
-                <div class="font-medium">Scatta o carica una foto dell'etichetta</div>
-                <div class="text-xs text-slate-400">JPG, PNG — compatibile con fotocamera mobile</div>
+                <div class="text-5xl">📸</div>
+                <div class="font-semibold text-base">Scatta o carica una foto</div>
+                <div class="text-xs text-slate-400">Nessun testo obbligatorio • compressione automatica per mobile</div>
               </div>
             </label>
 
-            <div class="space-y-2">
-              <label class="text-xs text-slate-400 uppercase tracking-wider">Modello / Marca / Codice</label>
-              <div class="flex gap-2">
-                <input type="text" id="web-query" placeholder="Es. Zanussi forno combi, Angelo Po abbattitore, Chefline..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm">
-                <button onclick="searchEquipmentOnline()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold shrink-0">Cerca sui siti</button>
+            <!-- Azioni rapide post-foto -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
+              <div class="text-xs font-semibold text-slate-300">Non sai il nome? Tocca una categoria rapida:</div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" onclick="quickCategory('Forno combi', 'Cottura')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🔥 Forno combi</button>
+                <button type="button" onclick="quickCategory('Abbattitore', 'Refrigerazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">❄️ Abbattitore</button>
+                <button type="button" onclick="quickCategory('Lavastoviglie professionale', 'Lavaggio')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">💧 Lavastoviglie</button>
+                <button type="button" onclick="quickCategory('Frigorifero armadio inox', 'Refrigerazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🧊 Frigo inox</button>
+                <button type="button" onclick="quickCategory('Cappa aspirante inox', 'Aspirazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🌀 Cappa</button>
               </div>
             </div>
 
+            <!-- Ricerca testuale opzionale -->
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
+              <summary class="text-xs font-semibold text-slate-300 cursor-pointer">Oppure cerca per nome / matricola (opzionale)</summary>
+              <div class="space-y-2.5 mt-3">
+                <div class="flex gap-2">
+                  <input type="text" id="web-query" placeholder="Es. Zanussi forno, Angelo Po, Chefline..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+                  <button onclick="searchEquipmentOnline()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-xs font-semibold shrink-0">Cerca</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <input type="text" id="scan-matricola" placeholder="Matricola (opz.)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+                  <select id="scan-categoria" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+                    <option value="Cottura">Cottura</option>
+                    <option value="Refrigerazione">Refrigerazione</option>
+                    <option value="Lavaggio">Lavaggio</option>
+                    <option value="Aspirazione">Aspirazione</option>
+                    <option value="Preparazione">Preparazione</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <!-- Siti selezionabili -->
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-300">Siti di ricerca inclusi</span>
+                <span class="text-xs font-semibold text-slate-300">Siti inclusi nei risultati</span>
                 <div class="flex gap-2 text-[11px]">
                   <button type="button" onclick="setAllSites(true)" class="text-blue-400 hover:underline">Tutti</button>
                   <button type="button" onclick="setAllSites(false)" class="text-slate-400 hover:underline">Nessuno</button>
@@ -148,21 +180,14 @@
               </div>
               <div id="site-checkboxes" class="grid grid-cols-2 gap-2 text-xs"></div>
             </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" id="scan-matricola" placeholder="Matricola / Seriale (opz.)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              <select id="scan-categoria" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-                <option value="Cottura">Cottura</option>
-                <option value="Refrigerazione">Refrigerazione</option>
-                <option value="Lavaggio">Lavaggio</option>
-                <option value="Aspirazione">Aspirazione</option>
-                <option value="Preparazione">Preparazione</option>
-              </select>
-            </div>
           </div>
 
-          <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[280px]">
-            Inserisci un modello o carica una foto per generare i riscontri sui siti selezionati.
+          <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[300px]">
+            <div class="text-center space-y-2 max-w-xs">
+              <div class="text-3xl">🔎</div>
+              <div class="text-slate-300 font-medium">Scatta una foto per iniziare</div>
+              <p class="text-xs text-slate-500">Vedrai qui le ipotesi di modello (2–3 scelte rapide), il link a Google Lens e la ricerca sui 4 siti.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -170,6 +195,13 @@
 
     <!-- DATABASE -->
     <section id="view-database" class="hidden space-y-5">
+      <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3">
+        <div class="text-xs text-slate-400 px-1">Esporta elenco filtrato:</div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportDatabaseCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-700 border border-slate-700 text-xs font-medium transition">📊 Esporta CSV</button>
+          <button onclick="printDatabaseReport()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-700 border border-slate-700 text-xs font-medium transition">🖨️ Stampa / PDF</button>
+        </div>
+      </div>
       <div class="flex flex-wrap gap-3 items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-4">
         <input type="text" id="filter-search" oninput="renderDatabase()" placeholder="Cerca modello, marca, matricola..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm flex-1 min-w-[200px]">
         <select id="filter-centro" onchange="renderDatabase()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
@@ -236,12 +268,12 @@
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
         <div>
           <h2 class="font-bold text-xl">Impostazioni Applicazione</h2>
-          <p class="text-sm text-slate-400">Configura la ricerca AI, l'esportazione dati e il ripristino demo.</p>
+          <p class="text-sm text-slate-400">Configura il riconoscimento automatico da foto, l'esportazione dati e il ripristino demo.</p>
         </div>
 
         <div class="space-y-3 bg-slate-950 border border-slate-800 rounded-2xl p-4">
-          <div class="font-semibold text-sm">Analisi foto con Gemini API (opzionale)</div>
-          <p class="text-xs text-slate-400">Senza chiave API lo Scanner genera comunque i link diretti ai siti Zanussi, Angelo Po, Chefline e Ristoattrezzature con piano manutenzione per categoria.</p>
+          <div class="font-semibold text-sm">Riconoscimento visivo automatico (Gemini API — opzionale)</div>
+          <p class="text-xs text-slate-400">Con una chiave Gemini l'app guarda la foto e ti propone 2–3 ipotesi di modello esatte. Senza chiave usa comunque Google Lens, le categorie rapide e i 4 siti.</p>
           <input type="password" id="setting-gemini-key" placeholder="AIza..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
           <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Impostazioni</button>
           <span id="settings-feedback" class="text-sm text-emerald-400 ml-2"></span>
@@ -266,13 +298,74 @@
         <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <div id="modal-meta" class="grid grid-cols-2 gap-2 text-sm bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
-      <div id="modal-links" class="space-y-1"></div>
+      <div id="modal-links" class="space-y-1.5"></div>
       <div>
         <h4 class="font-semibold text-sm mb-2">Piano di Manutenzione (spunta per completare)</h4>
         <div id="modal-checklist" class="space-y-2"></div>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
+      <div class="flex justify-between items-center gap-2 pt-2 border-t border-slate-800">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openEditModal(activeItemId)" class="px-4 py-2 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 rounded-xl text-sm font-medium transition">Modifica dati</button>
+          <button onclick="deleteEquipment(activeItemId)" class="px-4 py-2 bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 rounded-xl text-sm font-medium transition">Elimina attrezzatura</button>
+        </div>
         <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL MODIFICA ATTREZZATURA -->
+  <div id="edit-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-xl">Modifica Attrezzatura</h3>
+          <p id="edit-id-label" class="text-xs text-slate-400"></p>
+        </div>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Nome / Modello</label>
+          <input type="text" id="edit-nome" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Categoria</label>
+            <select id="edit-categoria" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+              <option value="Cottura">Cottura</option>
+              <option value="Refrigerazione">Refrigerazione</option>
+              <option value="Lavaggio">Lavaggio</option>
+              <option value="Aspirazione">Aspirazione</option>
+              <option value="Preparazione">Preparazione</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Centro Cottura</label>
+            <select id="edit-centro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Matricola</label>
+            <input type="text" id="edit-matricola" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Prossima scadenza</label>
+            <input type="date" id="edit-prossima" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Stato</label>
+          <select id="edit-stato" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
+            <option value="ok">Regolare</option>
+            <option value="scadenza">In scadenza</option>
+            <option value="critico">Scaduto / Alert</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button onclick="closeEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
+        <button onclick="saveEditedEquipment()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva modifiche</button>
       </div>
     </div>
   </div>
@@ -288,6 +381,14 @@
       { id: 'chefline', label: 'Chefline', domain: 'chefline.it', enabled: true },
       { id: 'ristoattrezzature', label: 'Ristoattrezzature', domain: 'ristoattrezzature.it', enabled: true }
     ];
+
+    const DEFAULT_PLANS = {
+      Cottura: ['Pulizia camera e guarnizioni', 'Decalcificazione / controllo bruciatori', 'Verifica taratura termostato'],
+      Refrigerazione: ['Pulizia condensatore ad aria', 'Controllo guarnizioni magnetiche', 'Verifica sonde temperatura'],
+      Lavaggio: ['Pulizia filtri e bracci rotanti', 'Controllo dosatori e decalcificazione', 'Ispezione elettrovalvole'],
+      Aspirazione: ['Sgrassaggio filtri labirinto', 'Controllo motore e cinghie', 'Verifica scarico condensa'],
+      Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guide']
+    };
 
     const DEFAULT_PROFILES = [
       { id: 'ND-01', name: 'Nord Italia', manager: 'M. Rossi', address: 'Milano / Area Nord', contact: 'nord@scamar.it', color: 'from-slate-700 to-blue-900', abbr: 'NI' },
@@ -313,6 +414,7 @@
     let uploadedPhotoBase64 = null;
     let uploadedPhotoMime = 'image/jpeg';
     let lastCandidate = null;
+    let currentHypotheses = [];
 
     function saveAll() {
       localStorage.setItem('cucinamaint_profiles_v3', JSON.stringify(profiles));
@@ -331,16 +433,8 @@
       `).join('');
     }
 
-    function toggleSite(id, checked) {
-      siteSelection[id] = checked;
-      saveAll();
-    }
-
-    function setAllSites(val) {
-      EQUIPMENT_SITES.forEach(s => { siteSelection[s.id] = val; });
-      saveAll();
-      renderSiteCheckboxes();
-    }
+    function toggleSite(id, checked) { siteSelection[id] = checked; saveAll(); }
+    function setAllSites(val) { EQUIPMENT_SITES.forEach(s => { siteSelection[s.id] = val; }); saveAll(); renderSiteCheckboxes(); }
 
     function buildSiteLinks(query) {
       const activeSites = EQUIPMENT_SITES.filter(s => siteSelection[s.id]);
@@ -348,8 +442,7 @@
       return targets.map(s => ({
         label: s.label,
         domain: s.domain,
-        googleUrl: `https://www.google.com/search?q=${encodeURIComponent(`site:${s.domain} ${query}`)}`,
-        ddgUrl: `https://duckduckgo.com/?q=${encodeURIComponent(`site:${s.domain} ${query}`)}`
+        googleUrl: `https://www.google.com/search?q=${encodeURIComponent(`site:${s.domain} ${query}`)}`
       }));
     }
 
@@ -377,7 +470,99 @@
       if (tab === 'scanner') renderSiteCheckboxes();
       if (tab === 'profile') loadProfileForm();
       if (tab === 'settings') document.getElementById('setting-gemini-key').value = settings.geminiKey || '';
+  
+    let editingItemId = null;
+
+    function openEditModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      editingItemId = id;
+      document.getElementById('edit-id-label').textContent = `ID: ${item.id}`;
+      document.getElementById('edit-nome').value = item.nome;
+      document.getElementById('edit-categoria').value = item.categoria || 'Cottura';
+      document.getElementById('edit-centro').innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === item.centro ? 'selected' : ''}>${p.name}</option>`).join('');
+      document.getElementById('edit-matricola').value = item.matricola || '';
+      document.getElementById('edit-prossima').value = item.prossima || '';
+      document.getElementById('edit-stato').value = item.stato || 'ok';
+      closeModal();
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      editingItemId = null;
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveEditedEquipment() {
+      if (!editingItemId) return;
+      const idx = items.findIndex(i => i.id === editingItemId);
+      if (idx === -1) return;
+      const nome = document.getElementById('edit-nome').value.trim();
+      if (!nome) return alert('Inserisci il nome dell'attrezzatura.');
+      items[idx] = {
+        ...items[idx],
+        nome,
+        categoria: document.getElementById('edit-categoria').value,
+        centro: document.getElementById('edit-centro').value,
+        matricola: document.getElementById('edit-matricola').value.trim() || items[idx].matricola,
+        prossima: document.getElementById('edit-prossima').value || items[idx].prossima,
+        stato: document.getElementById('edit-stato').value
+      };
+      saveAll();
+      closeEditModal();
       renderAll();
+    }
+
+    function getFilteredDatabaseItems() {
+      const q = (document.getElementById('filter-search').value || '').toLowerCase();
+      const c = document.getElementById('filter-centro').value;
+      const s = document.getElementById('filter-stato').value;
+      return items.filter(i => {
+        if (c && i.centro !== c) return false;
+        if (s && i.stato !== s) return false;
+        if (q && !(i.nome + i.matricola + i.categoria + i.centro).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function exportDatabaseCSV() {
+      const rows = getFilteredDatabaseItems();
+      const header = ['ID', 'Nome', 'Categoria', 'Centro', 'Matricola', 'Stato', 'Prossima Scadenza', 'Checklist Completate'];
+      const lines = [header.join(';')];
+      rows.forEach(i => {
+        const doneCount = (i.checklist || []).filter(t => t.done).length;
+        const totalCount = (i.checklist || []).length;
+        const vals = [
+          i.id, i.nome, i.categoria, i.centro, i.matricola, i.stato, i.prossima, `${doneCount}/${totalCount}`
+        ].map(v => `"${String(v || '').replace(/"/g, '""')}"`);
+        lines.push(vals.join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cucinamaint-scamar-database.csv';
+      a.click();
+    }
+
+    function printDatabaseReport() {
+      const rows = getFilteredDatabaseItems();
+      const centroFiltro = document.getElementById('filter-centro').value || 'Tutti i centri';
+      const w = window.open('', '_blank');
+      if (!w) return alert('Consenti i popup per aprire il report stampabile/PDF.');
+      const html = `
+        <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Report SCAMAR</title>
+        <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}h1{margin:0 0 6px}p{color:#475569;margin:0 0 18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9}</style>
+        </head><body>
+        <h1>CucinaMaint AI — Report Manutenzione SCAMAR</h1>
+        <p>Filtro centro: <strong>${centroFiltro}</strong> • Totale voci: <strong>${rows.length}</strong></p>
+        <table><thead><tr><th>ID</th><th>Attrezzatura</th><th>Centro</th><th>Matricola</th><th>Stato</th><th>Scadenza</th></tr></thead><tbody>
+        ${rows.map(i => `<tr><td>${i.id}</td><td>${i.nome}</td><td>${i.centro}</td><td>${i.matricola}</td><td>${i.stato}</td><td>${i.prossima}</td></tr>`).join('')}
+        </tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`;
+      w.document.write(html);
+      w.document.close();
+    }
+
+    renderAll();
     }
 
     function badge(stato) {
@@ -485,7 +670,11 @@
           </div>
           <div class="flex justify-between items-center pt-2 border-t border-slate-800">
             <span class="text-xs text-slate-400">Scad: ${i.prossima}</span>
-            <button onclick="openDetail('${i.id}')" class="px-3 py-1 bg-slate-800 hover:bg-blue-600 rounded-lg text-xs transition">Scheda & Piano</button>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openDetail('${i.id}')" class="px-3 py-1 bg-slate-800 hover:bg-blue-600 rounded-lg text-xs transition">Scheda & Piano</button>
+              <button onclick="openEditModal('${i.id}')" title="Modifica attrezzatura" class="px-2.5 py-1 bg-slate-800 hover:bg-amber-600 text-amber-200 hover:text-white border border-slate-700 rounded-lg text-xs transition">Modifica</button>
+              <button onclick="deleteEquipment('${i.id}')" title="Elimina attrezzatura" class="px-2.5 py-1 bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 rounded-lg text-xs transition">Elimina</button>
+            </div>
           </div>
         </div>
       `).join('') || '<p class="text-sm text-slate-400 col-span-full">Nessuna attrezzatura trovata.</p>';
@@ -505,8 +694,9 @@
       `;
       const links = buildSiteLinks(item.nome);
       document.getElementById('modal-links').innerHTML = `
-        <div class="text-xs text-slate-400 mb-1">Ricerca rapida sui siti attrezzature:</div>
+        <div class="text-xs text-slate-400">Ricerca visiva e siti attrezzature:</div>
         <div class="flex flex-wrap gap-1.5">
+          <a href="https://lens.google.com/" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">Google Lens ↗</a>
           ${links.map(l => `<a href="${l.googleUrl}" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">${l.label} ↗</a>`).join('')}
         </div>
       `;
@@ -530,6 +720,19 @@
     }
 
     function closeModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+
+    function deleteEquipment(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      if (!confirm(`Vuoi eliminare definitivamente "${item.nome}" (${item.centro}) dal database?`)) return;
+      items = items.filter(i => i.id !== id);
+      if (activeItemId === id) {
+        activeItemId = null;
+        closeModal();
+      }
+      saveAll();
+      renderAll();
+    }
     function switchProfileByIndex(idx) { if (profiles[idx]) switchProfile(profiles[idx].name); }
 
     function loadProfileForm() {
@@ -543,12 +746,7 @@
       document.getElementById('profile-feedback').textContent = '';
     }
 
-    function switchProfile(name) {
-      activeProfileName = name;
-      saveAll();
-      loadProfileForm();
-      renderAll();
-    }
+    function switchProfile(name) { activeProfileName = name; saveAll(); loadProfileForm(); renderAll(); }
 
     function saveProfile() {
       const idx = profiles.findIndex(x => x.name === activeProfileName);
@@ -607,26 +805,59 @@
       renderAll();
     }
 
-    function handlePhotoUpload(e) {
+    // COMPRESSIONE IMMAGINE + FLUSSO SOLO FOTO
+    function compressImage(file, maxW = 1024, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      uploadedPhotoMime = file.type || 'image/jpeg';
-      const reader = new FileReader();
-      reader.onload = () => {
-        uploadedPhotoBase64 = reader.result.split(',')[1];
-        document.getElementById('photo-preview-wrap').innerHTML = `
-          <img src="${reader.result}" class="max-h-36 mx-auto rounded-xl object-contain">
-          <div class="text-xs text-emerald-400">Foto caricata: ${file.name}</div>
-        `;
-        if (settings.geminiKey) analyzePhotoWithGemini();
-        else if (document.getElementById('web-query').value.trim()) searchEquipmentOnline();
-      };
-      reader.readAsDataURL(file);
+      const { dataUrl, base64 } = await compressImage(file);
+      uploadedPhotoBase64 = base64;
+      uploadedPhotoMime = 'image/jpeg';
+
+      document.getElementById('photo-preview-wrap').innerHTML = `
+        <img src="${dataUrl}" class="max-h-40 mx-auto rounded-xl object-contain border border-slate-700">
+        <div class="text-xs text-emerald-400">Foto pronta (ottimizzata)</div>
+      `;
+
+      if (settings.geminiKey) {
+        analyzePhotoWithGemini();
+      } else {
+        showFallbackHypotheses('Foto caricata — scegli un\'ipotesi o apri Google Lens');
+      }
+    }
+
+    function showFallbackHypotheses(headerText) {
+      const suggestions = [
+        { nome: 'Forno Combi Professionale', categoria: 'Cottura', confidenza: 'Ipotesi 1', checklist: DEFAULT_PLANS.Cottura },
+        { nome: 'Abbattitore di Temperatura', categoria: 'Refrigerazione', confidenza: 'Ipotesi 2', checklist: DEFAULT_PLANS.Refrigerazione },
+        { nome: 'Lavastoviglie a Capotta / Sottobanco', categoria: 'Lavaggio', confidenza: 'Ipotesi 3', checklist: DEFAULT_PLANS.Lavaggio }
+      ];
+      renderHypotheses(suggestions, headerText);
     }
 
     async function analyzePhotoWithGemini() {
       const box = document.getElementById('scan-result');
-      box.innerHTML = '<div class="text-center text-blue-400 text-sm">Analisi foto con Gemini AI in corso...</div>';
+      box.innerHTML = '<div class="text-center space-y-2"><div class="text-3xl animate-pulse">🤖</div><div class="text-blue-400 text-sm">Analisi foto stile Google Lens in corso...</div></div>';
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
           method: 'POST',
@@ -634,7 +865,7 @@
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: 'Identifica questa attrezzatura da cucina professionale o la sua etichetta. Rispondi SOLO con JSON valido: {"nome":"","categoria":"","matricola":"","checklist":["task1","task2","task3"]}' },
+                { text: 'Analizza questa foto di attrezzatura da cucina professionale o etichetta. Restituisci SOLO JSON valido con 2-3 ipotesi di modello ordinate per probabilità: {"ipotesi":[{"nome":"","categoria":"Cottura|Refrigerazione|Lavaggio|Aspirazione|Preparazione","matricola":"","confidenza":"Alta|Media|Bassa","checklist":["task1","task2","task3"]}]}' },
                 { inline_data: { mime_type: uploadedPhotoMime, data: uploadedPhotoBase64 } }
               ]
             }]
@@ -643,37 +874,82 @@
         const data = await res.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
         const match = text.match(/\{[\s\S]*\}/);
-        if (!match) throw new Error('Risposta AI non strutturata');
+        if (!match) throw new Error('Risposta AI non leggibile');
         const parsed = JSON.parse(match[0]);
-        renderScanCandidate(parsed, 'Gemini Vision AI + Siti Attrezzature');
+        const list = Array.isArray(parsed.ipotesi) && parsed.ipotesi.length ? parsed.ipotesi : [];
+        if (!list.length) throw new Error('Nessuna ipotesi restituita');
+        renderHypotheses(list, 'Ipotesi rilevate da Gemini Vision AI');
       } catch (err) {
-        box.innerHTML = `<div class="text-red-400 text-sm">Errore Gemini: ${err.message}. Usa "Cerca sui siti".</div>`;
+        showFallbackHypotheses(`Analisi AI non disponibile (${err.message}) — usa Lens o scegli una categoria`);
       }
+    }
+
+    function renderHypotheses(list, title) {
+      currentHypotheses = list;
+      const box = document.getElementById('scan-result');
+      box.innerHTML = `
+        <div class="w-full space-y-3 text-left">
+          <div class="text-xs text-blue-400 font-semibold uppercase">${title}</div>
+          <div class="space-y-2">
+            ${list.map((h, idx) => `
+              <button onclick="selectHypothesis(${idx})" class="w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-500 transition flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm truncate">${catIcon(h.categoria)} ${h.nome}</div>
+                  <div class="text-xs text-slate-400">${h.categoria}${h.matricola ? ' • Matr. ' + h.matricola : ''}</div>
+                </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">${h.confidenza || 'Scegli'}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="pt-2 border-t border-slate-800 space-y-2">
+            <div class="text-xs text-slate-400">Ricerca visiva esterna e cataloghi:</div>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="https://lens.google.com/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">🔍 Google Lens ↗</a>
+              ${buildSiteLinks(list[0]?.nome || 'attrezzature cucina professionale').map(l => `<a href="${l.googleUrl}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700 text-xs">${l.label} ↗</a>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectHypothesis(idx) {
+      const h = currentHypotheses[idx];
+      if (!h) return;
+      renderScanCandidate({
+        nome: h.nome,
+        categoria: h.categoria || 'Cottura',
+        matricola: h.matricola || ('SN-' + Math.floor(1000 + Math.random() * 9000)),
+        summary: `Ipotesi confermata. Verifica il modello sui 4 siti qui sotto e assegna il centro cottura prima di salvare.`,
+        links: buildSiteLinks(h.nome),
+        checklist: h.checklist || DEFAULT_PLANS[h.categoria] || DEFAULT_PLANS.Cottura
+      }, 'Ipotesi selezionata');
+    }
+
+    function quickCategory(label, cat) {
+      renderScanCandidate({
+        nome: label,
+        categoria: cat,
+        matricola: 'SN-' + Math.floor(1000 + Math.random() * 9000),
+        summary: `Ricerca rapida per "${label}" su Google Lens e sui 4 siti selezionati.`,
+        links: buildSiteLinks(label),
+        checklist: DEFAULT_PLANS[cat] || DEFAULT_PLANS.Cottura
+      }, 'Categoria rapida');
     }
 
     function searchEquipmentOnline() {
       const query = document.getElementById('web-query').value.trim();
       const matricola = document.getElementById('scan-matricola').value.trim() || 'SN-' + Math.floor(1000 + Math.random() * 9000);
       const categoria = document.getElementById('scan-categoria').value;
-      if (!query) return alert('Inserisci il nome, marca o modello dell\'attrezzatura.');
+      if (!query) return alert('Inserisci un nome, marca o codice.');
 
-      const defaultPlans = {
-        Cottura: ['Pulizia camera e guarnizioni', 'Decalcificazione / controllo bruciatori', 'Verifica taratura termostato'],
-        Refrigerazione: ['Pulizia condensatore ad aria', 'Controllo guarnizioni magnetiche', 'Verifica sonde temperatura'],
-        Lavaggio: ['Pulizia filtri e bracci rotanti', 'Controllo dosatori e decalcificazione', 'Ispezione elettrovalvole'],
-        Aspirazione: ['Sgrassaggio filtri labirinto', 'Controllo motore e cinghie', 'Verifica scarico condensa'],
-        Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guide']
-      };
-
-      const links = buildSiteLinks(query);
       renderScanCandidate({
         nome: query,
         categoria,
         matricola,
-        summary: `Riscontri mirati pronti su: ${links.map(l => l.label).join(', ')}. Apri una scheda per verificare codice e specifiche tecniche, poi salva il piano di manutenzione.`,
-        links,
-        checklist: defaultPlans[categoria] || defaultPlans.Cottura
-      }, 'Ricerca mirata siti attrezzature');
+        summary: `Riscontri mirati pronti sui siti selezionati per "${query}".`,
+        links: buildSiteLinks(query),
+        checklist: DEFAULT_PLANS[categoria] || DEFAULT_PLANS.Cottura
+      }, 'Ricerca mirata sui 4 siti');
     }
 
     function renderScanCandidate(cand, fonte) {
@@ -687,7 +963,7 @@
           <div class="text-xs text-slate-400">Categoria: ${cand.categoria} • Matricola: ${cand.matricola}</div>
           <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 leading-relaxed">${cand.summary || ''}</p>
           <div class="space-y-1.5">
-            <div class="text-xs text-slate-400">Apri risultati sui siti:</div>
+            <a href="https://lens.google.com/" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">🔍 Apri su Google Lens ↗</a>
             <div class="grid grid-cols-2 gap-2">
               ${links.map(l => `
                 <a href="${l.googleUrl}" target="_blank" rel="noopener" class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-blue-600/20 border border-slate-700 text-xs">
@@ -721,7 +997,7 @@
         matricola: cand.matricola || 'SN-AUTO',
         stato: 'scadenza',
         prossima: '2027-01-25',
-        fonte: (cand.links && cand.links[0]?.domain) || 'Scanner AI Siti',
+        fonte: (cand.links && cand.links[0]?.domain) || 'Scanner AI Lens',
         checklist: (cand.checklist || ['Controllo generale']).map(t => ({ task: t, done: false }))
       });
       saveAll();

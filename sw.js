@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v4-scamar-sites';
+const CACHE_NAME = 'cucinamaint-v7-scamar-edit-export';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

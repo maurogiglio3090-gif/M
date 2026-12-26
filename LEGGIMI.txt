@@ -1,12 +1,13 @@
-CUCINAMAINT AI v4 — RICERCA SITI ATTREZZATURE (SCAMAR)
-========================================================
+CUCINAMAINT AI v7 — MODIFICA DATI + EXPORT CSV/PDF (SCAMAR)
+============================================================
 
-Novità:
-- Ricerca in rete mirata sui siti di attrezzature professionali:
-  * Zanussi Professional (zanussi-professional.com)
-  * Angelo Po (angelopo.com)
-  * Chefline (chefline.it)
-  * Ristoattrezzature (ristoattrezzature.it)
-- Selezione siti attivabili/disattivabili direttamente in Scanner AI.
-- Link diretti di ricerca site: (Google e DuckDuckGo) per aprire le schede prodotto reali senza blocchi CORS del browser.
-- Supporto opzionale a chiave Gemini API in Impostazioni per estrarre scheda e piano manutenzione in automatico.
+Novità incluse:
+1. Modifica completa di ogni attrezzatura (nome, categoria, centro cottura, matricola, scadenza, stato) dal Database o dal modale Dettaglio.
+2. Esportazione CSV compatibile con Excel (con separatore ; e UTF-8 BOM).
+3. Report stampabile / salvabile come PDF dal browser per il centro cottura o filtro attivo.
+4. Service Worker aggiornato a cucinamaint-v7-scamar-edit-export.
+
+Come caricare su GitHub (maurogiglio3090-gif/M):
+- Estrai lo ZIP.
+- Carica e sostituisci index.html, manifest.json, sw.js e LEGGIMI.txt nel repository.
+- Attendi 1-2 minuti e ricarica la pagina (Ctrl + Shift + R su PC).
