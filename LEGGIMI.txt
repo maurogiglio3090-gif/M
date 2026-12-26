@@ -1,13 +1,12 @@
-CUCINAMAINT AI v3 — EDIZIONE SCAMAR
-===================================
+CUCINAMAINT AI v4 — RICERCA SITI ATTREZZATURE (SCAMAR)
+========================================================
 
-Novità di questa versione:
-1. Branding SCAMAR integrato nell'header (logo + wordmark) e nella barra secondaria.
-2. Nuovi profili centri cottura: Nord Italia, Centro Italia, Sud Italia, Calabria.
-3. KPI con icone dedicate e miniature attrezzature negli Alert Urgenti e nel Database.
-4. Service worker v3 (network-first) per ridurre i problemi di cache su GitHub Pages.
-
-Come aggiornare su GitHub (maurogiglio3090-gif/M):
-- Estrai lo ZIP.
-- Carica e sostituisci index.html, manifest.json, sw.js e LEGGIMI.txt nel repository.
-- Attendi 1-2 minuti e ricarica la pagina (Ctrl+Shift+R su PC).
+Novità:
+- Ricerca in rete mirata sui siti di attrezzature professionali:
+  * Zanussi Professional (zanussi-professional.com)
+  * Angelo Po (angelopo.com)
+  * Chefline (chefline.it)
+  * Ristoattrezzature (ristoattrezzature.it)
+- Selezione siti attivabili/disattivabili direttamente in Scanner AI.
+- Link diretti di ricerca site: (Google e DuckDuckGo) per aprire le schede prodotto reali senza blocchi CORS del browser.
+- Supporto opzionale a chiave Gemini API in Impostazioni per estrarre scheda e piano manutenzione in automatico.
