@@ -1,7 +1,9 @@
-CUCINAMAINT AI v11 — DIAGNOSTICA RICERCA FOTO + TIMEOUT (SCAMAR)
-===================================================================
+CUCINAMAINT AI v12 — MODELLO GEMINI CONFIGURABILE + FALLBACK 404 (SCAMAR)
+=========================================================================
 
-Novità v11:
-1. Timeout automatico (15s) su proxy e Gemini per evitare attese infinite.
-2. Messaggio di diagnostica chiaro in caso di errore HTTP, CORS o rete, con fallback immediato su ipotesi locali.
-3. Service Worker aggiornato a cucinamaint-v11-scamar-auto-vision.
+Novità v12:
+1. Campo "Modello Gemini" configurabile in Impostazioni (con suggerimenti rapidi).
+2. Fallback automatico su HTTP 404: se il modello impostato non è disponibile per la chiave, l'app (e il Worker) provano in automatico:
+   gemini-2.5-flash -> gemini-2.0-flash -> gemini-1.5-flash-latest -> gemini-1.5-flash.
+3. Mostra il nome del modello effettivamente usato nel titolo dei risultati.
+4. Service Worker aggiornato a cucinamaint-v12-scamar-model-fallback.

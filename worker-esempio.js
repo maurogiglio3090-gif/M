@@ -1,4 +1,4 @@
-// Cloudflare Worker v11 — Endpoint protetto per CucinaMaint AI
+// Cloudflare Worker v12 — Endpoint protetto con fallback automatico su 404
 // Configura il secret GEMINI_API_KEY nel pannello Worker (mai nel frontend).
 export default {
   async fetch(request, env) {
@@ -14,31 +14,49 @@ export default {
       return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: corsHeaders });
     }
     try {
-      const { mimeType = 'image/jpeg', imageBase64, prompt } = await request.json();
+      const { mimeType = 'image/jpeg', imageBase64, prompt, model = 'gemini-2.5-flash' } = await request.json();
       if (!imageBase64) {
         return new Response(JSON.stringify({ error: 'Missing imageBase64' }), { status: 400, headers: corsHeaders });
       }
       if (!env.GEMINI_API_KEY) {
         return new Response(JSON.stringify({ error: 'Missing GEMINI_API_KEY secret' }), { status: 500, headers: corsHeaders });
       }
-      const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt || 'Identifica l attrezzatura da cucina e restituisci JSON {"ipotesi":[...]}' },
-                { inline_data: { mime_type: mimeType, data: imageBase64 } }
-              ]
-            }]
-          })
+      const candidates = [...new Set([model, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash'])];
+      let lastStatus = 500;
+      let lastData = { error: 'Nessun modello disponibile' };
+      for (const modelName of candidates) {
+        const geminiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt || 'Identifica l attrezzatura da cucina e restituisci JSON {"ipotesi":[...]}' },
+                  { inline_data: { mime_type: mimeType, data: imageBase64 } }
+                ]
+              }]
+            })
+          }
+        );
+        lastStatus = geminiRes.status;
+        lastData = await geminiRes.json();
+        if (geminiRes.ok) {
+          return new Response(JSON.stringify({ ...lastData, usedModel: modelName }), {
+            status: 200,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+          });
         }
-      );
-      const data = await geminiRes.json();
-      return new Response(JSON.stringify(data), {
-        status: geminiRes.status,
+        if (geminiRes.status !== 404) {
+          return new Response(JSON.stringify(lastData), {
+            status: geminiRes.status,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+          });
+        }
+      }
+      return new Response(JSON.stringify(lastData), {
+        status: lastStatus,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     } catch (err) {

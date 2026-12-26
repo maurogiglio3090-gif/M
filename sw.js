@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v11-scamar-auto-vision';
+const CACHE_NAME = 'cucinamaint-v12-scamar-model-fallback';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
