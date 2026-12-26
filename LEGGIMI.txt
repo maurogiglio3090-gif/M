@@ -1,18 +1,10 @@
-CUCINAMAINT AI v8 PULITO — SCAMAR
-==================================
+CUCINAMAINT AI v9 — RICONOSCIMENTO INTERNO TRAMITE PROXY PROTETTO (SCAMAR)
+==========================================================================
 
-Correzioni e miglioramenti principali:
-1. Avvio protetto con try/catch e gestione sicura di localStorage: le funzioni globali (showTab, renderAll, ecc.) sono sempre registrate e non bloccano più l'interfaccia.
-2. Rimosso il warning del meta tag mobile (aggiunto mobile-web-app-capable).
-3. Service Worker v8 (cucinamaint-v8-scamar-clean) con logica network-first e cache aggiornata.
-4. Pulsante "Svuota cache e ricarica" direttamente in Impostazioni per forzare l'aggiornamento su PC e smartphone.
-5. Tutte le funzioni complete:
-   - Brand SCAMAR + 4 profili centri cottura (Nord Italia, Centro Italia, Sud Italia, Calabria)
-   - Scanner AI Solo Foto (stile Google Lens) con ipotesi di modello + 4 siti (Zanussi, Angelo Po, Chefline, Ristoattrezzature)
-   - Database filtrabile con Modifica dati ed Elimina
-   - Esportazione CSV (Excel) e Stampa / PDF
-
-Come aggiornare su GitHub (maurogiglio3090-gif/M):
-- Estrai lo ZIP.
-- Sostituisci index.html, manifest.json, sw.js e LEGGIMI.txt nel repository.
-- Attendi 1-2 minuti e ricarica la pagina (Ctrl + Shift + R su PC).
+Novità v9:
+1. Supporto endpoint proxy protetto (es. Cloudflare Worker / Vercel / Netlify Function) in Impostazioni:
+   - Nessuna chiave API esposta nel codice frontend.
+   - Gli addetti scattano la foto e ricevono le ipotesi di modello direttamente dentro l'app (zero passaggi esterni).
+2. Supporto token/header opzionale per proteggere il proxy.
+3. Fallback automatico su chiave Gemini diretta (solo test locale) o su categorie rapide + 4 cataloghi.
+4. Incluso worker-esempio.js pronto per il deploy su Cloudflare Workers.
