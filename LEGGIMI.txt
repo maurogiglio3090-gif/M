@@ -1,12 +1,6 @@
-CUCINAMAINT AI v17 — NUOVO CENTRO, KPI CLICCABILI, EXCEL IN PROFILO E SCIA (SCAMAR)
-====================================================================================
+CUCINAMAINT AI v17.1 — FIX SYNTAXERROR SCIA (SCAMAR)
+=====================================================
 
-Novità v17:
-1. Pulsante "+ Nuovo Centro Cottura" direttamente nella barra superiore della Dashboard.
-2. Tasti KPI della Dashboard cliccabili (Totale Attrezzature, Regolari, In scadenza, Alert Critici): aprono il Database filtrato automaticamente per lo stato scelto (rispettando anche il toggle "Solo centro attivo").
-3. Pulsante "Carica Attrezzatura da Excel" presente anche dentro il Profilo Centro Cottura.
-4. Nuova sezione SCIA nel Profilo Centro Cottura:
-   - Flag "SCIA Presente / SCIA Non presente".
-   - Caricamento file SCIA (PDF fino a 2,5 MB o immagine compressa) con anteprima e rimozione.
-   - Campo "Motivazione / Note SCIA" con controllo obbligatorio al salvataggio se la SCIA è segnata come non presente.
-5. Service Worker aggiornato a cucinamaint-v17-scamar-scia-kpi.
+Correzione v17.1:
+- Risolto SyntaxError ("missing ) after argument list" alla riga 1675) causato da un apice singolo non escapato in handleSciaUpload().
+- Service Worker aggiornato a cucinamaint-v17-1-scamar-fixed per forzare l'aggiornamento su GitHub Pages.

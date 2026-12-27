@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.1</p>
         </div>
       </div>
 
@@ -1672,7 +1672,7 @@
       try {
         if (file.type === 'application/pdf') {
           if (file.size > 2.5 * 1024 * 1024) {
-            return alert('Il PDF supera 2,5 MB: carica una versione più leggera o un'immagine JPG/PNG.');
+            return alert("Il PDF supera 2,5 MB: carica una versione più leggera o un'immagine JPG/PNG.");
           }
           const reader = new FileReader();
           reader.onload = () => {
