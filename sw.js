@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v15-scamar-smart-import';
+const CACHE_NAME = 'cucinamaint-v16-scamar-delete-centers';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

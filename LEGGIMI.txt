@@ -1,8 +1,9 @@
-CUCINAMAINT AI v15 — IMPORTAZIONE TESTO COMPLETO + PIANO MIRATO (SCAMAR)
-=========================================================================
+CUCINAMAINT AI v16 — ELIMINAZIONE MASSIVA CENTRI + ACCESSO DIRETTO PROFILO (SCAMAR)
+===================================================================================
 
-Novità v15:
-1. Importazione Excel/CSV corretta: ignora eventuali colonne numeriche iniziali (N°, Pos., Qty) e importa TUTTO il testo descrittivo dell'attrezzatura.
-2. Generazione automatica del piano di manutenzione specifico in base al testo letto (es. affettatrice, forno combi, abbattitore, frigorifero, lavastoviglie, cappa, armadio acciaio inox, friggitrice, cuocipasta, impastatrice/mixer).
-3. Nel dettaglio di ogni scheda è presente il pulsante "Cerca piano manutenzione in rete per questa attrezzatura" per consultare subito il manuale/scheda online.
-4. Service Worker aggiornato a cucinamaint-v15-scamar-smart-import.
+Novità v16:
+1. Nel Database è presente il pulsante "Elimina centri":
+   - Permette di selezionare uno, più o tutti i centri cottura ("Seleziona tutti i centri") ed eliminarli insieme alle attrezzature associate.
+   - Se vengono eliminati tutti i centri, viene ricreato automaticamente un profilo vuoto "Centro Principale" per mantenere l'app utilizzabile.
+2. Nella Dashboard, cliccando direttamente su qualsiasi scheda in "Profili Centri Cottura" si apre subito la pagina del profilo del centro scelto (con referente, recapiti e planimetria).
+3. Service Worker aggiornato a cucinamaint-v16-scamar-delete-centers.

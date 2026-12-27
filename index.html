@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v15</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v16</p>
         </div>
       </div>
 
@@ -188,6 +188,7 @@
           <span class="text-xs text-slate-400 px-1">Azioni rapide:</span>
           <button onclick="openImportModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">📥 Importa Excel / CSV</button>
           <button onclick="showTab('profile')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-700 border border-slate-700 text-xs font-medium transition">🗺️ Planimetria Centro</button>
+          <button onclick="openDeleteCentersModal()" class="px-3 py-1.5 rounded-xl bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 text-xs font-medium transition">🗑️ Elimina centri</button>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportDatabaseCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-700 border border-slate-700 text-xs font-medium transition">📊 Esporta CSV</button>
@@ -446,6 +447,34 @@
     </div>
   </div>
 
+    <!-- MODAL ELIMINA CENTRI -->
+  <div id="delete-centers-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-xl">Elimina Centri Cottura</h3>
+          <p class="text-xs text-slate-400">Seleziona i centri da eliminare (oppure selezionali tutti). Verranno rimosse anche le attrezzature associate.</p>
+        </div>
+        <button onclick="closeDeleteCentersModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs">
+        <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-200">
+          <input type="checkbox" id="select-all-centers-cb" onchange="toggleSelectAllCenters(this.checked)" class="w-4 h-4 accent-red-600 rounded">
+          Seleziona tutti i centri
+        </label>
+        <span id="selected-centers-count" class="text-slate-400">0 selezionati</span>
+      </div>
+
+      <div id="delete-centers-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button onclick="closeDeleteCentersModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
+        <button onclick="confirmDeleteSelectedCenters()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-sm font-semibold">Elimina selezionati</button>
+      </div>
+    </div>
+  </div>
+
   <button id="btn-installa" style="display:none; position:fixed; bottom:20px; right:20px; z-index:9999; padding:12px 18px; background:#2563eb; color:#fff; border:none; border-radius:12px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.4); cursor:pointer;">
     Installa App
   </button>
@@ -639,7 +668,7 @@
             const bad = list.filter(i => i.stato === 'critico').length;
             const isCurrent = p.name === activeProfileName;
             return `
-              <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800'} gap-3">
+              <div onclick="openCenterProfileByIndex(${idx})" title="Apri profilo ${p.name}" class="flex items-center justify-between p-3 bg-slate-950 hover:bg-slate-900 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800 hover:border-blue-500/50'} gap-3 cursor-pointer transition">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${p.color || 'from-slate-700 to-blue-900'} border border-slate-700 flex items-center justify-center font-bold text-xs text-white shrink-0">${p.abbr || p.name.slice(0,2).toUpperCase()}</div>
                   <div class="min-w-0">
@@ -652,7 +681,7 @@
                   ${p.planimetria && p.planimetriaType !== 'application/pdf' ? `<img src="${p.planimetria}" alt="Planimetria ${p.name}" onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri planimetria" class="w-10 h-10 rounded-lg object-cover border border-slate-600 cursor-pointer hover:border-blue-400 hidden sm:block">` : ''}
                   ${p.planimetria && p.planimetriaType === 'application/pdf' ? `<button onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri PDF planimetria" class="text-[11px] px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hidden sm:inline">PDF</button>` : ''}
                   ${bad > 0 ? `<span class="hidden sm:inline text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : ''}
-                  <button onclick="switchProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg ${isCurrent ? 'bg-slate-800/50 text-slate-300' : 'bg-slate-800 hover:bg-blue-600'} border border-slate-700">Seleziona</button>
+                  <button onclick="event.stopPropagation(); openCenterProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg ${isCurrent ? 'bg-slate-800/50 text-slate-300' : 'bg-slate-800 hover:bg-blue-600'} border border-slate-700">Seleziona</button>
                 </div>
               </div>
             `;
@@ -1432,6 +1461,84 @@
       delete profiles[idx].planimetriaName;
       saveAll();
       renderPlanimetria();
+    }
+
+
+    function openCenterProfileByIndex(idx) {
+      if (!profiles[idx]) return;
+      activeProfileName = profiles[idx].name;
+      saveAll();
+      showTab('profile');
+    }
+
+    function openDeleteCentersModal() {
+      const listEl = document.getElementById('delete-centers-list');
+      if (!listEl) return;
+      const selectAllCb = document.getElementById('select-all-centers-cb');
+      if (selectAllCb) selectAllCb.checked = false;
+
+      if (!profiles.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Nessun centro disponibile.</p>';
+      } else {
+        listEl.innerHTML = profiles.map((p, idx) => {
+          const count = items.filter(i => i.centro === p.name).length;
+          return `
+            <label class="flex items-center justify-between gap-3 p-3 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-red-500/50 text-sm">
+              <div class="flex items-center gap-3 min-w-0">
+                <input type="checkbox" class="del-center-cb w-4 h-4 accent-red-600 rounded" data-index="${idx}" onchange="updateSelectedCentersCount()">
+                <div class="min-w-0">
+                  <div class="font-medium truncate">${p.name}</div>
+                  <div class="text-xs text-slate-400 truncate">${count} attrezzature associate</div>
+                </div>
+              </div>
+              ${p.name === activeProfileName ? '<span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">Attivo</span>' : ''}
+            </label>
+          `;
+        }).join('');
+      }
+      updateSelectedCentersCount();
+      document.getElementById('delete-centers-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteCentersModal() {
+      const el = document.getElementById('delete-centers-modal');
+      if (el) el.classList.add('hidden');
+    }
+
+    function toggleSelectAllCenters(checked) {
+      document.querySelectorAll('.del-center-cb').forEach(cb => { cb.checked = checked; });
+      updateSelectedCentersCount();
+    }
+
+    function updateSelectedCentersCount() {
+      const all = document.querySelectorAll('.del-center-cb');
+      const checked = document.querySelectorAll('.del-center-cb:checked');
+      const countEl = document.getElementById('selected-centers-count');
+      if (countEl) countEl.textContent = `${checked.length} selezionati`;
+      const selectAllCb = document.getElementById('select-all-centers-cb');
+      if (selectAllCb) selectAllCb.checked = all.length > 0 && checked.length === all.length;
+    }
+
+    function confirmDeleteSelectedCenters() {
+      const checked = Array.from(document.querySelectorAll('.del-center-cb:checked'));
+      if (!checked.length) return alert('Seleziona almeno un centro cottura da eliminare.');
+      const namesToDelete = checked.map(cb => profiles[Number(cb.dataset.index)]?.name).filter(Boolean);
+      const countEquip = items.filter(i => namesToDelete.includes(i.centro)).length;
+      if (!confirm(`Vuoi eliminare definitivamente ${namesToDelete.length} centro/i (${namesToDelete.join(', ')}) e le relative ${countEquip} attrezzature?`)) return;
+
+      profiles = profiles.filter(p => !namesToDelete.includes(p.name));
+      items = items.filter(i => !namesToDelete.includes(i.centro));
+
+      if (!profiles.length) {
+        profiles = [{ id: 'CC-1', name: 'Centro Principale', manager: 'Da assegnare', address: '', contact: '', color: 'from-slate-700 to-blue-900', abbr: 'CP' }];
+      }
+      if (!profiles.some(p => p.name === activeProfileName)) {
+        activeProfileName = profiles[0].name;
+      }
+
+      saveAll();
+      closeDeleteCentersModal();
+      renderAll();
     }
 
     // Avvio sicuro
