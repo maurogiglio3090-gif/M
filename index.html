@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.1</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.2</p>
         </div>
       </div>
 
@@ -584,7 +584,10 @@
         localStorage.setItem('cucinamaint_data_v8', JSON.stringify(items));
         localStorage.setItem('cucinamaint_settings_v8', JSON.stringify(settings));
         localStorage.setItem('cucinamaint_sites_v8', JSON.stringify(siteSelection));
-      } catch (_) {}
+      } catch (err) {
+        console.warn('Errore salvataggio localStorage:', err);
+        alert('Attenzione: spazio browser esaurito (probabilmente per planimetria o SCIA pesanti). I dati restano visibili nella sessione, ma per salvarli rimuovi i file più grandi.');
+      }
     }
 
     function catIcon(cat) {
@@ -1424,7 +1427,7 @@
         const prossima = dateMatch ? dateMatch[1] : '2027-02-28';
 
         items.unshift({
-          id: 'EQ-' + (101 + items.length + added),
+          id: 'EQ-' + Date.now().toString().slice(-6) + '-' + (added + 1),
           nome,
           categoria,
           centro,
@@ -1439,9 +1442,16 @@
 
       if (!added) return alert('Nessuna attrezzatura valida trovata nelle righe inserite.');
       saveAll();
-      renderAll();
       closeImportModal();
       showTab('database');
+      const elSearch = document.getElementById('filter-search');
+      const elCentro = document.getElementById('filter-centro');
+      const elStato = document.getElementById('filter-stato');
+      if (elSearch) elSearch.value = '';
+      if (elStato) elStato.value = '';
+      if (elCentro) elCentro.value = centro;
+      renderAll();
+      alert(`Importate ${added} attrezzature in "${centro}" con piano di manutenzione generato.`);
     }
 
     function renderPlanimetria() {
@@ -1596,16 +1606,13 @@
     function openDatabaseFiltered(statoFilter) {
       showTab('database');
       const onlyActive = document.getElementById('scope-only-active')?.checked;
-      const dbCentro = document.getElementById('db-centro');
-      if (dbCentro) {
-        dbCentro.value = onlyActive ? activeProfileName : '';
-      }
-      const dbStato = document.getElementById('db-stato');
-      if (dbStato) {
-        dbStato.value = statoFilter || '';
-      }
-      const dbSearch = document.getElementById('db-search');
-      if (dbSearch) dbSearch.value = '';
+      const mappedStato = statoFilter === 'scaduto' ? 'critico' : (statoFilter || '');
+      const elCentro = document.getElementById('filter-centro');
+      if (elCentro) elCentro.value = onlyActive ? activeProfileName : '';
+      const elStato = document.getElementById('filter-stato');
+      if (elStato) elStato.value = mappedStato;
+      const elSearch = document.getElementById('filter-search');
+      if (elSearch) elSearch.value = '';
       renderDatabase();
     }
 

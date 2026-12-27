@@ -1,6 +1,8 @@
-CUCINAMAINT AI v17.1 — FIX SYNTAXERROR SCIA (SCAMAR)
-=====================================================
+CUCINAMAINT AI v17.2 — FIX IMPORTAZIONE DATABASE & FILTRI KPI (SCAMAR)
+==========================================================================
 
-Correzione v17.1:
-- Risolto SyntaxError ("missing ) after argument list" alla riga 1675) causato da un apice singolo non escapato in handleSciaUpload().
-- Service Worker aggiornato a cucinamaint-v17-1-scamar-fixed per forzare l'aggiornamento su GitHub Pages.
+Correzione v17.2:
+1. Allineati gli ID dei filtri in openDatabaseFiltered() (filter-centro, filter-stato, filter-search) e corretto il mapping di 'scaduto' -> 'critico' sui KPI della Dashboard.
+2. In processImportList() ora vengono generati ID univoci, impostato automaticamente il filtro sul centro importato, svuotati eventuali filtri residui e mostrata una conferma con il numero di attrezzature importate.
+3. Avviso esplicito se localStorage raggiunge il limite di spazio (es. PDF/planimetrie pesanti).
+4. Service Worker aggiornato a cucinamaint-v17-2-scamar-import-fix.

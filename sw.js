@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v17-1-scamar-fixed';
+const CACHE_NAME = 'cucinamaint-v17-2-scamar-import-fix';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
