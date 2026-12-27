@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v12-scamar-model-fallback';
+const CACHE_NAME = 'cucinamaint-v14-scamar-excel-planimetria';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

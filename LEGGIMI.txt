@@ -1,9 +1,11 @@
-CUCINAMAINT AI v12 — MODELLO GEMINI CONFIGURABILE + FALLBACK 404 (SCAMAR)
+CUCINAMAINT AI v14 — IMPORTAZIONE EXCEL + ANTEPRIMA PLANIMETRIA (SCAMAR)
 =========================================================================
 
-Novità v12:
-1. Campo "Modello Gemini" configurabile in Impostazioni (con suggerimenti rapidi).
-2. Fallback automatico su HTTP 404: se il modello impostato non è disponibile per la chiave, l'app (e il Worker) provano in automatico:
-   gemini-2.5-flash -> gemini-2.0-flash -> gemini-1.5-flash-latest -> gemini-1.5-flash.
-3. Mostra il nome del modello effettivamente usato nel titolo dei risultati.
-4. Service Worker aggiornato a cucinamaint-v12-scamar-model-fallback.
+Novità v14:
+1. Importazione diretta da file Excel (.xlsx / .xls) tramite SheetJS nel Database (pulsante "Importa Excel / CSV").
+   - Legge automaticamente il primo foglio della cartella di lavoro e converte le righe per l'importazione.
+   - Mantiene il supporto a CSV, TXT e copia-incolla manuale con generazione automatica del piano di manutenzione.
+2. Anteprima della Planimetria nei dati del centro:
+   - Nelle schede "Profili Centri Cottura" in Dashboard ora compare la miniatura cliccabile della planimetria (o il badge PDF) e lo stato "Planimetria caricata".
+   - Cliccando sulla miniatura si apre direttamente la scheda del centro con la planimetria ingrandita.
+3. Service Worker aggiornato a cucinamaint-v14-scamar-excel-planimetria.

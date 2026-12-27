@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
   <!-- Header SCAMAR -->
@@ -38,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v12</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v14</p>
         </div>
       </div>
 
@@ -183,7 +184,11 @@
     <!-- DATABASE -->
     <section id="view-database" class="hidden space-y-5">
       <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3">
-        <div class="text-xs text-slate-400 px-1">Esporta elenco filtrato:</div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs text-slate-400 px-1">Azioni rapide:</span>
+          <button onclick="openImportModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">📥 Importa Excel / CSV</button>
+          <button onclick="showTab('profile')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-700 border border-slate-700 text-xs font-medium transition">🗺️ Planimetria Centro</button>
+        </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportDatabaseCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-700 border border-slate-700 text-xs font-medium transition">📊 Esporta CSV</button>
           <button onclick="printDatabaseReport()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-700 border border-slate-700 text-xs font-medium transition">🖨️ Stampa / PDF</button>
@@ -247,6 +252,26 @@
           <button onclick="addNewProfile()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">+ Nuovo Centro Cottura</button>
         </div>
         <div id="profile-feedback" class="text-sm text-emerald-400"></div>
+
+        <!-- PLANIMETRIA DEL CENTRO COTTURA -->
+        <div class="pt-5 border-t border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg">Planimetria del Centro Cottura</h3>
+              <p class="text-xs text-slate-400">Carica l'immagine (JPG/PNG/WEBP) o il PDF della planimetria per il centro attivo. L'immagine viene salvata nel browser e associata al profilo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition">
+                📤 Carica Planimetria
+                <input type="file" id="planimetria-input" accept="image/*,.pdf" class="hidden" onchange="handlePlanimetriaUpload(event)">
+              </label>
+              <button type="button" onclick="removePlanimetria()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-700 text-red-300 hover:text-white border border-red-800/60 text-xs transition">Rimuovi</button>
+            </div>
+          </div>
+          <div id="planimetria-viewer" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 min-h-[200px] flex items-center justify-center text-slate-500 text-sm">
+            Nessuna planimetria caricata per questo centro cottura.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -376,6 +401,47 @@
       <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
         <button onclick="closeEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
         <button onclick="saveEditedEquipment()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva modifiche</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- MODAL IMPORTAZIONE ELENCO ATTREZZATURE -->
+  <div id="import-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-bold text-xl">Importa Elenco Attrezzature</h3>
+          <p class="text-xs text-slate-400">Carica un file <strong>Excel (.xlsx / .xls)</strong>, un <strong>CSV</strong> oppure incolla l'elenco. L'app legge le righe e genera automaticamente il piano di manutenzione.</p>
+        </div>
+        <button onclick="closeImportModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Centro cottura di destinazione</label>
+          <select id="import-centro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2"></select>
+        </div>
+        <div class="flex items-end">
+          <label class="w-full text-center px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-600 text-xs font-semibold cursor-pointer transition">
+            📊 Carica file Excel (.xlsx/.xls) o CSV
+            <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleImportFile(event)">
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs text-slate-400">Elenco (formato: <code>Nome;Categoria;Matricola;Scadenza</code> oppure solo <code>Nome</code>)</label>
+          <button type="button" onclick="loadSampleImport()" class="text-[11px] text-blue-400 hover:underline">Inserisci esempio</button>
+        </div>
+        <textarea id="import-textarea" rows="7" placeholder="Forno Combi Zanussi 10 teglie;Cottura;ZAN-001;2027-02-15&#10;Abbattitore Angelo Po 5 teglie;Refrigerazione;ANG-002;2027-01-30&#10;Armadio acciaio inox 2 ante&#10;Lavastoviglie a capotta" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono leading-relaxed"></textarea>
+      </div>
+
+      <div id="import-feedback" class="text-xs text-emerald-400"></div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <button onclick="closeImportModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
+        <button onclick="processImportList()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Importa e genera piani</button>
       </div>
     </div>
   </div>
@@ -579,9 +645,12 @@
                   <div class="min-w-0">
                     <div class="font-medium text-sm flex items-center gap-2 truncate">${p.name} ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">Attivo</span>' : ''}</div>
                     <div class="text-xs text-slate-400 truncate">Referente: ${p.manager} • ${list.length} attrezzature</div>
+                    ${p.planimetria ? `<div class="text-[11px] text-emerald-400 mt-0.5">🗺️ Planimetria caricata</div>` : ''}
                   </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
+                  ${p.planimetria && p.planimetriaType !== 'application/pdf' ? `<img src="${p.planimetria}" alt="Planimetria ${p.name}" onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri planimetria" class="w-10 h-10 rounded-lg object-cover border border-slate-600 cursor-pointer hover:border-blue-400 hidden sm:block">` : ''}
+                  ${p.planimetria && p.planimetriaType === 'application/pdf' ? `<button onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri PDF planimetria" class="text-[11px] px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hidden sm:inline">PDF</button>` : ''}
                   ${bad > 0 ? `<span class="hidden sm:inline text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : ''}
                   <button onclick="switchProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg ${isCurrent ? 'bg-slate-800/50 text-slate-300' : 'bg-slate-800 hover:bg-blue-600'} border border-slate-700">Seleziona</button>
                 </div>
@@ -802,6 +871,7 @@
       document.getElementById('prof-address').value = p.address || '';
       document.getElementById('prof-contact').value = p.contact || '';
       document.getElementById('profile-feedback').textContent = '';
+      renderPlanimetria();
     }
 
     function switchProfile(name) { activeProfileName = name; saveAll(); loadProfileForm(); renderAll(); }
@@ -1139,6 +1209,199 @@
         if (outcome === 'accepted') btnInstall.style.display = 'none';
         deferredPrompt = null;
       });
+    }
+
+
+    function inferCategoryFromName(name) {
+      const n = String(name || '').toLowerCase();
+      if (/forno|combi|cuoci|friggitr|piastra|fornello|cucina|brace|griglia/.test(n)) return 'Cottura';
+      if (/frigo|abbattit|congelat|freezer|cella|tavolo refrig|ghiaccio/.test(n)) return 'Refrigerazione';
+      if (/lavastov|lavabicch|lavapiatti|lavapentole/.test(n)) return 'Lavaggio';
+      if (/cappa|aspiraz|estrattor/.test(n)) return 'Aspirazione';
+      if (/armadio/.test(n) && /inox|acciaio/.test(n)) return 'ArmadioInox';
+      return 'Preparazione';
+    }
+
+    function openImportModal() {
+      const sel = document.getElementById('import-centro');
+      if (sel) {
+        sel.innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('');
+      }
+      const fb = document.getElementById('import-feedback');
+      if (fb) fb.textContent = '';
+      document.getElementById('import-modal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      const el = document.getElementById('import-modal');
+      if (el) el.classList.add('hidden');
+    }
+
+    function loadSampleImport() {
+      document.getElementById('import-textarea').value = [
+        'Forno Combi 10 teglie;Cottura;FOR-101;2027-02-15',
+        'Abbattitore rapido 5 teglie;Refrigerazione;ABB-202;2027-01-30',
+        'Lavastoviglie a capotta;Lavaggio;LAV-303;2027-03-10',
+        'Armadio acciaio inox 2 ante;Preparazione;ARM-404;2027-04-01',
+        'Cappa aspirante con filtri labirinto;Aspirazione;CAP-505;2027-01-20'
+      ].join('\n');
+    }
+
+    function handleImportFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const nameLower = file.name.toLowerCase();
+      const isExcel = nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls');
+      const fb = document.getElementById('import-feedback');
+
+      if (isExcel) {
+        if (typeof XLSX === 'undefined') {
+          alert('Libreria Excel non ancora caricata. Ricarica la pagina o usa il formato CSV.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+            const csvLines = rows
+              .filter(r => Array.isArray(r) && r.some(cell => String(cell).trim() !== ''))
+              .map(r => r.map(cell => String(cell).trim()).join(';'));
+            document.getElementById('import-textarea').value = csvLines.join('\n');
+            if (fb) fb.textContent = `Excel "${file.name}" letto (${csvLines.length} righe dal foglio "${workbook.SheetNames[0]}"). Premi "Importa e genera piani".`;
+          } catch (err) {
+            alert('Errore lettura file Excel: ' + (err?.message || err));
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('import-textarea').value = String(reader.result || '');
+          if (fb) fb.textContent = `File caricato: ${file.name}. Premi "Importa e genera piani".`;
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+    }
+
+    function processImportList() {
+      const raw = (document.getElementById('import-textarea')?.value || '').trim();
+      if (!raw) return alert('Inserisci o carica almeno una riga.');
+      const centro = document.getElementById('import-centro')?.value || activeProfileName;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+
+      lines.forEach((line, idx) => {
+        // Salta eventuale riga di intestazione CSV
+        if (idx === 0 && /^(nome|attrezzatura|modello|id)[;,	]/i.test(line)) return;
+        const sep = line.includes(';') ? ';' : (line.includes('\t') ? '\t' : ',');
+        const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g, ''));
+        const nome = parts[0];
+        if (!nome) return;
+
+        const rawCat = parts[1] || '';
+        const inferred = inferCategoryFromName(nome);
+        let categoria = rawCat && ['Cottura', 'Refrigerazione', 'Lavaggio', 'Aspirazione', 'Preparazione'].includes(rawCat)
+          ? rawCat
+          : (inferred === 'ArmadioInox' ? 'Preparazione' : inferred);
+
+        const planKey = (inferred === 'ArmadioInox' && !rawCat) ? 'ArmadioInox' : categoria;
+        const planTasks = DEFAULT_PLANS[planKey] || DEFAULT_PLANS.Preparazione;
+
+        const matricola = parts[2] || ('IMP-' + Math.floor(1000 + Math.random() * 9000));
+        const prossima = parts[3] && /^\d{4}-\d{2}-\d{2}$/.test(parts[3]) ? parts[3] : '2027-02-28';
+
+        items.unshift({
+          id: 'EQ-' + (101 + items.length + added),
+          nome,
+          categoria,
+          centro,
+          matricola,
+          stato: 'scadenza',
+          prossima,
+          fonte: 'Importazione elenco',
+          checklist: planTasks.map(t => ({ task: t, done: false }))
+        });
+        added++;
+      });
+
+      if (!added) return alert('Nessuna attrezzatura valida trovata nelle righe inserite.');
+      saveAll();
+      renderAll();
+      closeImportModal();
+      showTab('database');
+    }
+
+    function renderPlanimetria() {
+      const box = document.getElementById('planimetria-viewer');
+      if (!box) return;
+      const p = profiles.find(x => x.name === activeProfileName);
+      if (!p || !p.planimetria) {
+        box.innerHTML = '<div class="text-center text-slate-500 text-xs">Nessuna planimetria caricata per <strong>' + activeProfileName + '</strong>.</div>';
+        return;
+      }
+      if (p.planimetriaType === 'application/pdf') {
+        box.innerHTML = `
+          <div class="w-full space-y-2 text-center">
+            <div class="text-xs text-emerald-400">PDF caricato: ${p.planimetriaName || 'planimetria.pdf'}</div>
+            <iframe src="${p.planimetria}" class="w-full h-96 rounded-xl border border-slate-700 bg-white"></iframe>
+            <a href="${p.planimetria}" download="${p.planimetriaName || 'planimetria.pdf'}" class="inline-block text-xs text-blue-400 hover:underline">Scarica PDF</a>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="w-full space-y-2 text-center">
+            <div class="text-xs text-emerald-400">Planimetria attiva: ${p.planimetriaName || 'planimetria.jpg'}</div>
+            <img src="${p.planimetria}" alt="Planimetria ${activeProfileName}" class="max-h-[460px] mx-auto rounded-xl border border-slate-700 object-contain">
+          </div>
+        `;
+      }
+    }
+
+    async function handlePlanimetriaUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const idx = profiles.findIndex(x => x.name === activeProfileName);
+      if (idx === -1) return;
+
+      try {
+        if (file.type === 'application/pdf') {
+          if (file.size > 2.5 * 1024 * 1024) {
+            return alert('Il PDF supera 2,5 MB: per il salvataggio locale nel browser carica una versione più leggera o convertilo in JPG/PNG.');
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            profiles[idx].planimetria = reader.result;
+            profiles[idx].planimetriaType = 'application/pdf';
+            profiles[idx].planimetriaName = file.name;
+            saveAll();
+            renderPlanimetria();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          const { dataUrl } = await compressImage(file, 1400, 0.8);
+          profiles[idx].planimetria = dataUrl;
+          profiles[idx].planimetriaType = 'image/jpeg';
+          profiles[idx].planimetriaName = file.name;
+          saveAll();
+          renderPlanimetria();
+        }
+      } catch (err) {
+        alert('Errore nel caricamento della planimetria: ' + (err?.message || 'spazio browser esaurito'));
+      }
+    }
+
+    function removePlanimetria() {
+      const idx = profiles.findIndex(x => x.name === activeProfileName);
+      if (idx === -1 || !profiles[idx].planimetria) return;
+      if (!confirm(`Rimuovere la planimetria di "${activeProfileName}"?`)) return;
+      delete profiles[idx].planimetria;
+      delete profiles[idx].planimetriaType;
+      delete profiles[idx].planimetriaName;
+      saveAll();
+      renderPlanimetria();
     }
 
     // Avvio sicuro
