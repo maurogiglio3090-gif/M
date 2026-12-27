@@ -1,9 +1,12 @@
-CUCINAMAINT AI v16 — ELIMINAZIONE MASSIVA CENTRI + ACCESSO DIRETTO PROFILO (SCAMAR)
-===================================================================================
+CUCINAMAINT AI v17 — NUOVO CENTRO, KPI CLICCABILI, EXCEL IN PROFILO E SCIA (SCAMAR)
+====================================================================================
 
-Novità v16:
-1. Nel Database è presente il pulsante "Elimina centri":
-   - Permette di selezionare uno, più o tutti i centri cottura ("Seleziona tutti i centri") ed eliminarli insieme alle attrezzature associate.
-   - Se vengono eliminati tutti i centri, viene ricreato automaticamente un profilo vuoto "Centro Principale" per mantenere l'app utilizzabile.
-2. Nella Dashboard, cliccando direttamente su qualsiasi scheda in "Profili Centri Cottura" si apre subito la pagina del profilo del centro scelto (con referente, recapiti e planimetria).
-3. Service Worker aggiornato a cucinamaint-v16-scamar-delete-centers.
+Novità v17:
+1. Pulsante "+ Nuovo Centro Cottura" direttamente nella barra superiore della Dashboard.
+2. Tasti KPI della Dashboard cliccabili (Totale Attrezzature, Regolari, In scadenza, Alert Critici): aprono il Database filtrato automaticamente per lo stato scelto (rispettando anche il toggle "Solo centro attivo").
+3. Pulsante "Carica Attrezzatura da Excel" presente anche dentro il Profilo Centro Cottura.
+4. Nuova sezione SCIA nel Profilo Centro Cottura:
+   - Flag "SCIA Presente / SCIA Non presente".
+   - Caricamento file SCIA (PDF fino a 2,5 MB o immagine compressa) con anteprima e rimozione.
+   - Campo "Motivazione / Note SCIA" con controllo obbligatorio al salvataggio se la SCIA è segnata come non presente.
+5. Service Worker aggiornato a cucinamaint-v17-scamar-scia-kpi.

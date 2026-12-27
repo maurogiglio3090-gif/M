@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v16-scamar-delete-centers';
+const CACHE_NAME = 'cucinamaint-v17-scamar-scia-kpi';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

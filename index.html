@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v16</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17</p>
         </div>
       </div>
 
@@ -87,7 +87,10 @@
           <span class="text-slate-400">Visualizzazione:</span>
           <strong id="dashboard-scope-label" class="text-white ml-1">Tutti i centri</strong>
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="addNewProfileAndOpen()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <span>+</span><span>Nuovo Centro Cottura</span>
+          </button>
           <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-300">
             <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-b from-blue-600 to-emerald-500"></span>
             SCAMAR
@@ -250,9 +253,42 @@
 
         <div class="flex flex-wrap gap-3">
           <button onclick="saveProfile()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Profilo</button>
+          <button onclick="openImportModal()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition">📥 Carica Attrezzatura da Excel</button>
           <button onclick="addNewProfile()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">+ Nuovo Centro Cottura</button>
         </div>
         <div id="profile-feedback" class="text-sm text-emerald-400"></div>
+
+        <!-- SCIA DEL CENTRO COTTURA -->
+        <div class="pt-5 border-t border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-lg">SCIA del Centro Cottura</h3>
+              <p class="text-xs text-slate-400">Indica se la SCIA è presente, carica il documento (PDF o immagine) e, se non presente, specifica la motivazione nelle note.</p>
+            </div>
+            <label class="flex items-center gap-2.5 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" id="prof-scia-presente" onchange="toggleSciaUI()" class="w-4 h-4 accent-emerald-500 rounded">
+              <span id="prof-scia-status-label" class="text-emerald-400">SCIA Presente</span>
+            </label>
+          </div>
+
+          <div id="scia-upload-box" class="space-y-3">
+            <div class="flex flex-wrap gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition">
+                📤 Carica SCIA (PDF / Immagine)
+                <input type="file" id="scia-file-input" accept="image/*,.pdf" class="hidden" onchange="handleSciaUpload(event)">
+              </label>
+              <button type="button" onclick="removeSciaFile()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-700 text-red-300 hover:text-white border border-red-800/60 text-xs transition">Rimuovi SCIA</button>
+            </div>
+            <div id="scia-viewer" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 min-h-[120px] flex items-center justify-center text-slate-500 text-sm">
+              Nessun file SCIA caricato per questo centro cottura.
+            </div>
+          </div>
+
+          <div id="scia-notes-box" class="space-y-1.5">
+            <label for="prof-scia-note" class="text-xs font-medium text-amber-300 block">Motivazione / Note SCIA (obbligatoria se SCIA non presente)</label>
+            <textarea id="prof-scia-note" rows="3" placeholder="Es. In attesa di rinnovo / voltura comunale, pratica protocollata il..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+          </div>
+        </div>
 
         <!-- PLANIMETRIA DEL CENTRO COTTURA -->
         <div class="pt-5 border-t border-slate-800 space-y-4">
@@ -654,10 +690,10 @@
         const kpiGrid = document.getElementById('kpi-grid');
         if (kpiGrid) {
           kpiGrid.innerHTML = `
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-start justify-between"><div><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div></div><span class="text-slate-400 text-lg">⚙️</span></div>
-            <div class="bg-slate-900 border border-emerald-900/50 rounded-2xl p-4 flex items-start justify-between"><div><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div></div><span class="text-emerald-400 text-lg">✔</span></div>
-            <div class="bg-slate-900 border border-amber-900/50 rounded-2xl p-4 flex items-start justify-between"><div><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div></div><span class="text-amber-400 text-lg">⏱</span></div>
-            <div class="bg-slate-900 border border-red-900/50 rounded-2xl p-4 flex items-start justify-between"><div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div></div><span class="text-red-400 text-lg">⚠️</span></div>
+            <button type="button" onclick="openDatabaseFiltered('')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-blue-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div><div class="text-[11px] text-blue-400 mt-1">Apri tutte →</div></div><span class="text-slate-400 text-lg">⚙️</span></button>
+            <button type="button" onclick="openDatabaseFiltered('ok')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-emerald-900/50 hover:border-emerald-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div><div class="text-[11px] text-emerald-400/80 mt-1">Filtra regolari →</div></div><span class="text-emerald-400 text-lg">✅</span></button>
+            <button type="button" onclick="openDatabaseFiltered('scadenza')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-amber-900/50 hover:border-amber-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div><div class="text-[11px] text-amber-400/80 mt-1">Filtra in scadenza →</div></div><span class="text-amber-400 text-lg">⏱️</span></button>
+            <button type="button" onclick="openDatabaseFiltered('scaduto')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-red-900/50 hover:border-red-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${scaduto}</div><div class="text-[11px] text-red-400/80 mt-1">Filtra alert critici →</div></div><span class="text-red-400 text-lg">⚠️</span></button>
           `;
         }
 
@@ -904,6 +940,12 @@
       document.getElementById('prof-address').value = p.address || '';
       document.getElementById('prof-contact').value = p.contact || '';
       document.getElementById('profile-feedback').textContent = '';
+      const sciaCb = document.getElementById('prof-scia-presente');
+      if (sciaCb) sciaCb.checked = p.sciaPresente !== false;
+      const sciaNote = document.getElementById('prof-scia-note');
+      if (sciaNote) sciaNote.value = p.sciaNote || '';
+      toggleSciaUI();
+      renderScia();
       renderPlanimetria();
     }
 
@@ -914,12 +956,21 @@
       if (idx === -1) return;
       const oldName = profiles[idx].name;
       const newName = document.getElementById('prof-name').value.trim() || oldName;
+      const sciaPresente = document.getElementById('prof-scia-presente')?.checked !== false;
+      const sciaNote = (document.getElementById('prof-scia-note')?.value || '').trim();
+      if (!sciaPresente && !sciaNote) {
+        alert('Hai indicato che la SCIA non è presente: inserisci la motivazione nelle note SCIA prima di salvare.');
+        document.getElementById('prof-scia-note')?.focus();
+        return;
+      }
       profiles[idx] = {
         ...profiles[idx],
         name: newName,
         manager: document.getElementById('prof-manager').value.trim(),
         address: document.getElementById('prof-address').value.trim(),
-        contact: document.getElementById('prof-contact').value.trim()
+        contact: document.getElementById('prof-contact').value.trim(),
+        sciaPresente,
+        sciaNote
       };
       if (newName !== oldName) {
         items.forEach(i => { if (i.centro === oldName) i.centro = newName; });
@@ -1539,6 +1590,129 @@
       saveAll();
       closeDeleteCentersModal();
       renderAll();
+    }
+
+
+    function openDatabaseFiltered(statoFilter) {
+      showTab('database');
+      const onlyActive = document.getElementById('scope-only-active')?.checked;
+      const dbCentro = document.getElementById('db-centro');
+      if (dbCentro) {
+        dbCentro.value = onlyActive ? activeProfileName : '';
+      }
+      const dbStato = document.getElementById('db-stato');
+      if (dbStato) {
+        dbStato.value = statoFilter || '';
+      }
+      const dbSearch = document.getElementById('db-search');
+      if (dbSearch) dbSearch.value = '';
+      renderDatabase();
+    }
+
+    function addNewProfileAndOpen() {
+      const prev = activeProfileName;
+      addNewProfile();
+      if (activeProfileName !== prev) {
+        showTab('profile');
+      }
+    }
+
+    function toggleSciaUI() {
+      const cb = document.getElementById('prof-scia-presente');
+      const lbl = document.getElementById('prof-scia-status-label');
+      const uploadBox = document.getElementById('scia-upload-box');
+      const noteEl = document.getElementById('prof-scia-note');
+      const presente = cb ? cb.checked : true;
+      if (lbl) {
+        lbl.textContent = presente ? 'SCIA Presente' : 'SCIA Non presente';
+        lbl.className = presente ? 'text-emerald-400' : 'text-amber-400';
+      }
+      if (uploadBox) {
+        uploadBox.classList.toggle('opacity-50', !presente);
+      }
+      if (noteEl) {
+        noteEl.placeholder = presente
+          ? 'Note opzionali sulla SCIA (es. numero protocollo, data presentazione...)'
+          : 'OBBLIGATORIO: indica la motivazione per cui la SCIA non è presente...';
+      }
+    }
+
+    function renderScia() {
+      const box = document.getElementById('scia-viewer');
+      if (!box) return;
+      const p = profiles.find(x => x.name === activeProfileName);
+      if (!p || !p.sciaFile) {
+        box.innerHTML = '<div class="text-center text-slate-500 text-xs">Nessun file SCIA caricato per <strong>' + activeProfileName + '</strong>.</div>';
+        return;
+      }
+      if (p.sciaFileType === 'application/pdf') {
+        box.innerHTML = `
+          <div class="w-full space-y-2 text-center">
+            <div class="text-xs text-emerald-400">SCIA PDF caricata: ${p.sciaFileName || 'scia.pdf'}</div>
+            <iframe src="${p.sciaFile}" class="w-full h-80 rounded-xl border border-slate-700 bg-white"></iframe>
+            <a href="${p.sciaFile}" download="${p.sciaFileName || 'scia.pdf'}" class="inline-block text-xs text-blue-400 hover:underline">Scarica SCIA PDF</a>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="w-full space-y-2 text-center">
+            <div class="text-xs text-emerald-400">SCIA caricata: ${p.sciaFileName || 'scia.jpg'}</div>
+            <img src="${p.sciaFile}" alt="SCIA ${activeProfileName}" class="max-h-[380px] mx-auto rounded-xl border border-slate-700 object-contain">
+          </div>
+        `;
+      }
+    }
+
+    async function handleSciaUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const idx = profiles.findIndex(x => x.name === activeProfileName);
+      if (idx === -1) return;
+
+      try {
+        if (file.type === 'application/pdf') {
+          if (file.size > 2.5 * 1024 * 1024) {
+            return alert('Il PDF supera 2,5 MB: carica una versione più leggera o un'immagine JPG/PNG.');
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            profiles[idx].sciaFile = reader.result;
+            profiles[idx].sciaFileType = 'application/pdf';
+            profiles[idx].sciaFileName = file.name;
+            profiles[idx].sciaPresente = true;
+            const cb = document.getElementById('prof-scia-presente');
+            if (cb) cb.checked = true;
+            toggleSciaUI();
+            saveAll();
+            renderScia();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          const { dataUrl } = await compressImage(file, 1400, 0.8);
+          profiles[idx].sciaFile = dataUrl;
+          profiles[idx].sciaFileType = 'image/jpeg';
+          profiles[idx].sciaFileName = file.name;
+          profiles[idx].sciaPresente = true;
+          const cb = document.getElementById('prof-scia-presente');
+          if (cb) cb.checked = true;
+          toggleSciaUI();
+          saveAll();
+          renderScia();
+        }
+      } catch (err) {
+        alert('Errore nel caricamento della SCIA: ' + (err?.message || 'spazio browser esaurito'));
+      }
+    }
+
+    function removeSciaFile() {
+      const idx = profiles.findIndex(x => x.name === activeProfileName);
+      if (idx === -1 || !profiles[idx].sciaFile) return;
+      if (!confirm(`Rimuovere il file SCIA di "${activeProfileName}"?`)) return;
+      delete profiles[idx].sciaFile;
+      delete profiles[idx].sciaFileType;
+      delete profiles[idx].sciaFileName;
+      saveAll();
+      renderScia();
     }
 
     // Avvio sicuro
