@@ -1,11 +1,8 @@
-CUCINAMAINT AI v14 — IMPORTAZIONE EXCEL + ANTEPRIMA PLANIMETRIA (SCAMAR)
+CUCINAMAINT AI v15 — IMPORTAZIONE TESTO COMPLETO + PIANO MIRATO (SCAMAR)
 =========================================================================
 
-Novità v14:
-1. Importazione diretta da file Excel (.xlsx / .xls) tramite SheetJS nel Database (pulsante "Importa Excel / CSV").
-   - Legge automaticamente il primo foglio della cartella di lavoro e converte le righe per l'importazione.
-   - Mantiene il supporto a CSV, TXT e copia-incolla manuale con generazione automatica del piano di manutenzione.
-2. Anteprima della Planimetria nei dati del centro:
-   - Nelle schede "Profili Centri Cottura" in Dashboard ora compare la miniatura cliccabile della planimetria (o il badge PDF) e lo stato "Planimetria caricata".
-   - Cliccando sulla miniatura si apre direttamente la scheda del centro con la planimetria ingrandita.
-3. Service Worker aggiornato a cucinamaint-v14-scamar-excel-planimetria.
+Novità v15:
+1. Importazione Excel/CSV corretta: ignora eventuali colonne numeriche iniziali (N°, Pos., Qty) e importa TUTTO il testo descrittivo dell'attrezzatura.
+2. Generazione automatica del piano di manutenzione specifico in base al testo letto (es. affettatrice, forno combi, abbattitore, frigorifero, lavastoviglie, cappa, armadio acciaio inox, friggitrice, cuocipasta, impastatrice/mixer).
+3. Nel dettaglio di ogni scheda è presente il pulsante "Cerca piano manutenzione in rete per questa attrezzatura" per consultare subito il manuale/scheda online.
+4. Service Worker aggiornato a cucinamaint-v15-scamar-smart-import.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cucinamaint-v14-scamar-excel-planimetria';
+const CACHE_NAME = 'cucinamaint-v15-scamar-smart-import';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

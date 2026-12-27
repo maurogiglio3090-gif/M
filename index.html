@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v14</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v15</p>
         </div>
       </div>
 
@@ -743,7 +743,11 @@
         <div><span class="text-slate-400 text-xs block">Prossima scadenza</span>${item.prossima}</div>
         <div><span class="text-slate-400 text-xs block">Fonte</span>${item.fonte || 'Manuale'}</div>
       `;
-      document.getElementById('modal-links').innerHTML = '';
+      document.getElementById('modal-links').innerHTML = `
+        <a href="https://www.google.com/search?q=${encodeURIComponent('piano manutenzione ' + item.nome + ' attrezzatura cucina professionale')}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition">
+          🌐 Cerca piano manutenzione in rete per questa attrezzatura ↗
+        </a>
+      `;
       const checklist = Array.isArray(item.checklist) ? item.checklist : [];
       document.getElementById('modal-checklist').innerHTML = checklist.map((c, idx) => `
         <label class="flex items-center gap-3 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer text-sm">
@@ -1286,6 +1290,26 @@
       }
     }
 
+    function isJustNumberOrCode(str) {
+      const s = String(str || '').trim();
+      return !s || /^\d+([.,]\d+)?$/.test(s) || /^(id|cod|n\.?|nr\.?|pos\.?)$/i.test(s) || s.length < 3;
+    }
+
+    function getSmartMaintenancePlan(fullText, fallbackCat) {
+      const t = String(fullText || '').toLowerCase();
+      if (/affettatric/.test(t)) return ['Pulizia e sanificazione lama e vela', 'Affilatura periodica lama', 'Controllo affilatoio e interruttore di sicurezza', 'Lubrificazione carrello scorrevole'];
+      if (/forno|combi/.test(t)) return ['Lavaggio automatico/manuale camera di cottura', 'Decalcificazione generatore di vapore', 'Pulizia e controllo guarnizione porta', 'Verifica sonde e taratura termostato'];
+      if (/abbattitor/.test(t)) return ['Pulizia condensatore ad aria', 'Sanificazione camera interna e sonda al cuore', 'Controllo guarnizioni magnetiche', 'Verifica cicli di abbattimento positivo/negativo'];
+      if (/frigo|congelat|freezer|cella|tavolo refrig/.test(t)) return ['Pulizia griglia e condensatore', 'Controllo temperatura e taratura sonde', 'Verifica integrità guarnizioni porta', 'Pulizia scarico condensa'];
+      if (/lavastov|lavabicch|lavapiatti|lavapentole/.test(t)) return ['Pulizia filtri vasca e bracci rotanti', 'Controllo dosatori detergente/brillantante', 'Decalcificazione resistenze e ugelli', 'Ispezione valvola di scarico'];
+      if (/cappa|aspiraz|estrattor/.test(t)) return ['Sgrassaggio e lavaggio filtri a labirinto', 'Pulizia canalizzazione e plenum', 'Controllo cinghie e motore aspirazione', 'Verifica scarico condensa grassi'];
+      if (/armadio/.test(t) && /inox|acciaio/.test(t)) return ['Sanificazione ripiani e pareti interne/esterne inox', 'Controllo cerniere, serrature e chiusure ante', 'Verifica livellamento piedini e assenza ossidazioni'];
+      if (/friggitr/.test(t)) return ['Sostituzione e filtraggio olio', 'Pulizia vasche e resistenze/bruciatori', 'Verifica termostato di sicurezza', 'Controllo coperchi e cestelli'];
+      if (/cuocipasta|bollitore|pentola/.test(t)) return ['Decalcificazione vasca e scarico', 'Controllo rubinetto carico/scarico acqua', 'Verifica resistenze o bruciatori gas', 'Pulizia cestelli inox'];
+      if (/impastatric|planetari|mixer|cutter|tritacarne/.test(t)) return ['Smontaggio e sanificazione parti a contatto', 'Controllo microinterruttori di sicurezza', 'Verifica usura lame/fruste/ingranaggi', 'Controllo cavo e pulsantiera'];
+      return DEFAULT_PLANS[fallbackCat] || DEFAULT_PLANS.Preparazione;
+    }
+
     function processImportList() {
       const raw = (document.getElementById('import-textarea')?.value || '').trim();
       if (!raw) return alert('Inserisci o carica almeno una riga.');
@@ -1294,24 +1318,30 @@
       let added = 0;
 
       lines.forEach((line, idx) => {
-        // Salta eventuale riga di intestazione CSV
-        if (idx === 0 && /^(nome|attrezzatura|modello|id)[;,	]/i.test(line)) return;
         const sep = line.includes(';') ? ';' : (line.includes('\t') ? '\t' : ',');
-        const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g, ''));
-        const nome = parts[0];
-        if (!nome) return;
+        const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g, '')).filter(Boolean);
+        if (!parts.length) return;
 
-        const rawCat = parts[1] || '';
-        const inferred = inferCategoryFromName(nome);
-        let categoria = rawCat && ['Cottura', 'Refrigerazione', 'Lavaggio', 'Aspirazione', 'Preparazione'].includes(rawCat)
-          ? rawCat
-          : (inferred === 'ArmadioInox' ? 'Preparazione' : inferred);
+        // Salta righe di intestazione
+        if (idx === 0 && parts.some(p => /^(nome|descrizione|attrezzatura|modello|articolo|voce)$/i.test(p))) return;
 
-        const planKey = (inferred === 'ArmadioInox' && !rawCat) ? 'ArmadioInox' : categoria;
-        const planTasks = DEFAULT_PLANS[planKey] || DEFAULT_PLANS.Preparazione;
+        // Rimuove eventuali colonne iniziali che sono solo numeri (es. N°, Qty, Pos.)
+        let meaningfulParts = parts.filter(p => !isJustNumberOrCode(p));
+        if (!meaningfulParts.length) meaningfulParts = parts;
 
-        const matricola = parts[2] || ('IMP-' + Math.floor(1000 + Math.random() * 9000));
-        const prossima = parts[3] && /^\d{4}-\d{2}-\d{2}$/.test(parts[3]) ? parts[3] : '2027-02-28';
+        // Prende TUTTO il testo descrittivo della riga (non solo il numero!)
+        const fullText = meaningfulParts.join(' — ');
+        const nome = fullText;
+
+        const inferred = inferCategoryFromName(fullText);
+        const categoria = inferred === 'ArmadioInox' ? 'Preparazione' : inferred;
+        const planTasks = getSmartMaintenancePlan(fullText, categoria);
+
+        // Se la prima cella era un codice/numero lo usiamo come riferimento matricola/ID
+        const firstPart = parts[0];
+        const matricola = (/^\d+$/.test(firstPart) ? 'POS-' + firstPart : (parts.find(p => /^[A-Z0-9\-]{5,}$/i.test(p) && p !== nome) || ('IMP-' + Math.floor(1000 + Math.random() * 9000))));
+        const dateMatch = line.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+        const prossima = dateMatch ? dateMatch[1] : '2027-02-28';
 
         items.unshift({
           id: 'EQ-' + (101 + items.length + added),
