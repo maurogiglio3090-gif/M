@@ -39,7 +39,7 @@
             <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
             <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.3</p>
+          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.4</p>
         </div>
       </div>
 
@@ -696,7 +696,7 @@
             <button type="button" onclick="openDatabaseFiltered('')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-blue-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div><div class="text-[11px] text-blue-400 mt-1">Apri tutte →</div></div><span class="text-slate-400 text-lg">⚙️</span></button>
             <button type="button" onclick="openDatabaseFiltered('ok')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-emerald-900/50 hover:border-emerald-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div><div class="text-[11px] text-emerald-400/80 mt-1">Filtra regolari →</div></div><span class="text-emerald-400 text-lg">✅</span></button>
             <button type="button" onclick="openDatabaseFiltered('scadenza')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-amber-900/50 hover:border-amber-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div><div class="text-[11px] text-amber-400/80 mt-1">Filtra in scadenza →</div></div><span class="text-amber-400 text-lg">⏱️</span></button>
-            <button type="button" onclick="openDatabaseFiltered('scaduto')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-red-900/50 hover:border-red-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${scaduto}</div><div class="text-[11px] text-red-400/80 mt-1">Filtra alert critici →</div></div><span class="text-red-400 text-lg">⚠️</span></button>
+            <button type="button" onclick="openDatabaseFiltered('scaduto')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-red-900/50 hover:border-red-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div><div class="text-[11px] text-red-400/80 mt-1">Filtra alert critici →</div></div><span class="text-red-400 text-lg">⚠️</span></button>
           `;
         }
 

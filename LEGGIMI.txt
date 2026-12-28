@@ -1,6 +1,6 @@
-CUCINAMAINT AI v17.3 — SINCRONIZZAZIONE DATABASE & CENTRI (SCAMAR)
-====================================================================
+CUCINAMAINT AI v17.4 — FIX REFERENCEERROR KPI ALERT CRITICI (SCAMAR)
+=======================================================================
 
-Correzione v17.3:
-- Dopo l'eliminazione di uno o più centri, resetta automaticamente il filtro centro del Database se puntava a un centro rimosso e forza renderDatabase().
-- Service Worker aggiornato a cucinamaint-v17-3-scamar-db-sync.
+Correzione v17.4:
+- Risolto ReferenceError: scaduto is not defined in renderAll() (sostituito ${scaduto} con ${critici} nella card KPI Alert Critici).
+- Service Worker aggiornato a cucinamaint-v17-4-scamar-kpi-fix.
