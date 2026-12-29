@@ -1,1402 +1,1131 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CucinaMaint AI — SCAMAR</title>
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#00529B" />
+  <title>CucinaMaint AI — SCAMAR v18.1</title>
+  <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --scamar-blue: #00529B;
+      --scamar-green: #009944;
+      --scamar-bg: #f4f8fb;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f6fc 0%, #ffffff 55%, #eefaf3 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 640px) {
+      .scamar-header .max-w-7xl { padding: 0.6rem 0.75rem; gap: 0.5rem; }
+      main.max-w-7xl { padding: 0.85rem 0.75rem 2.5rem; }
+      .card { border-radius: 1rem; }
+      input, select, textarea { font-size: 16px !important; }
+    }
+    .scamar-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #00529B;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #dbe7f3;
+      box-shadow: 0 2px 10px rgba(0, 82, 155, 0.05);
+    }
+    .btn-primary {
+      background: #00529B;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #003e75; }
+    .btn-success {
+      background: #009944;
+      color: #fff;
+    }
+    .btn-success:hover { background: #007d37; }
+    .tab-active {
+      background: #00529B;
+      color: #fff !important;
+    }
+    .pill-ok { background: #e6f7ed; color: #007a36; border: 1px solid #b8e6ca; }
+    .pill-scad { background: #fff7e6; color: #b45309; border: 1px solid #fde2a3; }
+    .pill-crit { background: #fdecec; color: #b91c1c; border: 1px solid #f7c0c0; }
+    .freq-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .freq-g { background: #e0f2fe; color: #0369a1; }
+    .freq-s { background: #dcfce7; color: #15803d; }
+    .freq-m { background: #fef3c7; color: #b45309; }
+    .freq-t { background: #f3e8ff; color: #7e22ce; }
+    .freq-sem { background: #ffe4e6; color: #be123c; }
+    .freq-a { background: #e2e8f0; color: #334155; }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <!-- Header SCAMAR -->
-  <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-30 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="flex items-center gap-2 shrink-0 pr-3 border-r border-slate-800">
-          <svg viewBox="0 0 100 100" class="w-9 h-9 shrink-0" aria-label="SCAMAR">
-            <clipPath id="scamar-clip"><circle cx="50" cy="50" r="46"/></clipPath>
-            <g clip-path="url(#scamar-clip)">
-              <rect x="0" y="0" width="100" height="50" fill="#0055a4"/>
-              <rect x="0" y="50" width="100" height="50" fill="#009640"/>
-              <path d="M24 38 C36 20, 62 20, 68 42 L58 45 C53 31, 39 30, 29 41 Z" fill="#fff"/>
-              <path d="M12 42 C28 48, 44 62, 46 88 C28 80, 14 66, 12 42 Z" fill="#fff"/>
-              <path d="M88 46 C72 52, 56 66, 52 88 C70 82, 84 68, 88 46 Z" fill="#fff"/>
-              <path d="M22 54 C30 62, 36 70, 40 80" stroke="#009640" stroke-width="2.5" fill="none"/>
-              <path d="M78 56 C70 64, 64 72, 58 80" stroke="#009640" stroke-width="2.5" fill="none"/>
-            </g>
-            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
-          </svg>
-          <span class="hidden sm:inline font-black text-xl tracking-tight leading-none select-none" style="background: linear-gradient(to bottom, #0072ce 47%, #ffffff 47%, #ffffff 53%, #00a859 53%); -webkit-background-clip: text; color: transparent;">scamar</span>
-        </div>
+<body class="font-sans antialiased">
 
-        <div class="min-w-0">
+  <!-- HEADER -->
+  <header class="scamar-header sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Logo SCAMAR con fallback SVG -->
+        <div class="flex items-center">
+          <img src="scamar-logo.png" alt="SCAMAR" class="h-9 w-auto object-contain"
+               onerror="this.style.display='none'; document.getElementById('scamar-svg-fallback').style.display='flex';" />
+          <div id="scamar-svg-fallback" style="display:none;" class="items-center gap-2">
+            <svg width="36" height="36" viewBox="0 0 100 100" aria-label="SCAMAR">
+              <circle cx="50" cy="50" r="48" fill="#00529B"/>
+              <path d="M2,50 A48,48 0 0,0 98,50 Z" fill="#009944"/>
+              <path d="M24,42 Q50,24 72,44 Q52,33 24,42 Z" fill="#ffffff"/>
+              <path d="M22,42 Q32,74 50,84 Q42,60 22,42 Z" fill="#ffffff"/>
+              <path d="M78,42 Q68,74 50,84 Q58,60 78,42 Z" fill="#ffffff"/>
+            </svg>
+            <span class="text-xl font-black tracking-tight" style="color:#00529B;">sca<span style="color:#009944;">mar</span></span>
+          </div>
+        </div>
+        <div class="border-l border-slate-200 pl-3">
           <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg leading-tight truncate">CucinaMaint AI</h1>
-            <span id="active-profile-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 truncate">Nord Italia</span>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-none">CucinaMaint AI</h1>
+            <span id="active-center-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">Milano</span>
           </div>
-          <p class="text-xs text-slate-400 truncate">Gestione Manutenzione Centri Cottura • v17.4</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Gestione Manutenzione Centri Cottura • v18.1</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <nav class="hidden md:flex gap-1 bg-slate-800/80 p-1 rounded-xl text-sm">
-          <button onclick="showTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium">Dashboard</button>
-          <button onclick="showTab('scanner')" id="tab-scanner" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Scanner AI</button>
-          <button onclick="showTab('database')" id="tab-database" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Database</button>
-          <button onclick="showTab('alerts')" id="tab-alerts" class="tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white">Alert <span id="alert-badge" class="ml-1 px-1.5 py-0.5 text-xs bg-red-600 rounded-full">0</span></button>
-        </nav>
-
-        <div class="relative" id="menu-wrapper">
-          <button onclick="toggleMenu()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium flex items-center gap-2">
-            <span>☰</span>
-            <span class="hidden sm:inline">Menu</span>
-          </button>
-          <div id="dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
-            <div class="px-3 py-2 border-b border-slate-800">
-              <div class="text-[11px] uppercase tracking-wider text-slate-400">Centro attivo</div>
-              <div id="menu-centro-name" class="font-semibold text-sm text-white truncate">Nord Italia</div>
-            </div>
-            <div class="md:hidden space-y-1 py-1 border-b border-slate-800">
-              <button onclick="showTab('dashboard'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Dashboard</button>
-              <button onclick="showTab('scanner'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Scanner AI</button>
-              <button onclick="showTab('database'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Database</button>
-              <button onclick="showTab('alerts'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm">Alert</button>
-            </div>
-            <button onclick="showTab('profile'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm flex items-center gap-2">
-              <span>🏢</span><span>Profilo Centro Cottura</span>
-            </button>
-            <button onclick="showTab('settings'); closeMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-800 text-sm flex items-center gap-2">
-              <span>⚙️</span><span>Impostazioni</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <nav class="w-full md:w-auto flex items-center gap-1.5 text-xs sm:text-sm overflow-x-auto no-scrollbar pb-0.5">
+        <button id="tab-dashboard" onclick="showTab('dashboard')" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold transition tab-active">Dashboard</button>
+        <button id="tab-database" onclick="showTab('database')" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 transition">Database</button>
+        <button id="tab-profile" onclick="showTab('profile')" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 transition">Profilo</button>
+        <button id="tab-alerts" onclick="showTab('alerts')" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 transition">Alert <span id="alert-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-red-600 text-white font-bold">0</span></button>
+        <button id="tab-settings" onclick="showTab('settings')" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg font-semibold text-slate-700 hover:bg-blue-50 transition">Impostazioni</button>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
-    <!-- DASHBOARD -->
-    <section id="view-dashboard" class="space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-2xl px-4 py-3">
-        <div class="text-sm">
-          <span class="text-slate-400">Visualizzazione:</span>
-          <strong id="dashboard-scope-label" class="text-white ml-1">Tutti i centri</strong>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <button type="button" onclick="addNewProfileAndOpen()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
-            <span>+</span><span>Nuovo Centro Cottura</span>
-          </button>
-          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-b from-blue-600 to-emerald-500"></span>
-            SCAMAR
-          </span>
-          <label class="text-xs text-slate-400 flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" id="scope-only-active" onchange="renderAll()" class="rounded accent-blue-600">
-            Solo centro attivo
-          </label>
-        </div>
-      </div>
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="kpi-grid"></div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <h2 class="font-semibold text-base mb-4">Profili Centri Cottura</h2>
-          <div id="centri-list" class="space-y-3"></div>
-        </div>
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-          <h2 class="font-semibold text-base mb-4">Alert Urgenti</h2>
-          <div id="dashboard-alerts" class="space-y-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCANNER AI — FLUSSO SOLO FOTO STILE GOOGLE LENS -->
-    <section id="view-scanner" class="hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 class="font-bold text-xl">Scanner AI — Solo Foto (stile Google Lens)</h2>
-            <p class="text-sm text-slate-400 mt-1">Scatta o carica una foto: l'app analizza subito l'immagine (con endpoint proxy, chiave Gemini o analisi locale di fallback) e genera il piano di manutenzione appropriato senza blocchi.</p>
-          </div>
-
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="space-y-4">
-            <label class="block border-2 border-dashed border-blue-500/50 hover:border-blue-400 bg-slate-950/60 rounded-2xl p-7 text-center cursor-pointer transition">
-              <input type="file" id="photo-input" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event)">
-              <div id="photo-preview-wrap" class="space-y-2">
-                <div class="text-5xl">📸</div>
-                <div class="font-semibold text-base">Scatta o carica una foto</div>
-                <div class="text-xs text-slate-400">Nessun testo obbligatorio • compressione automatica per mobile</div>
-              </div>
-            </label>
-
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2">
-              <div class="text-xs font-semibold text-slate-300">Non sai il nome? Tocca una categoria rapida:</div>
-              <div class="flex flex-wrap gap-1.5 text-xs">
-                <button type="button" onclick="quickCategory('Forno combi', 'Cottura')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🔥 Forno combi</button>
-                <button type="button" onclick="quickCategory('Abbattitore', 'Refrigerazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">❄️ Abbattitore</button>
-                <button type="button" onclick="quickCategory('Lavastoviglie professionale', 'Lavaggio')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">💧 Lavastoviglie</button>
-                <button type="button" onclick="quickCategory('Frigorifero armadio inox', 'Refrigerazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🧊 Frigo inox</button>
-                <button type="button" onclick="quickCategory('Cappa aspirante inox', 'Aspirazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🌀 Cappa</button>
-                <button type="button" onclick="quickCategory('Armadio acciaio inox', 'Preparazione')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-600 border border-slate-700">🗄️ Armadio inox</button>
-              </div>
-            </div>
-
-            <details class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-              <summary class="text-xs font-semibold text-slate-300 cursor-pointer">Oppure cerca per nome / matricola (opzionale)</summary>
-              <div class="space-y-2.5 mt-3">
-                <div class="flex gap-2">
-                  <input type="text" id="web-query" placeholder="Es. Zanussi forno, Angelo Po, Chefline..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-                  <button type="button" onclick="searchEquipmentOnline()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-xs font-semibold shrink-0">Cerca</button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" id="scan-matricola" placeholder="Matricola (opz.)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
-                  <select id="scan-categoria" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs">
-                    <option value="Cottura">Cottura</option>
-                    <option value="Refrigerazione">Refrigerazione</option>
-                    <option value="Lavaggio">Lavaggio</option>
-                    <option value="Aspirazione">Aspirazione</option>
-                    <option value="Preparazione">Preparazione</option>
-                  </select>
-                </div>
-              </div>
-            </details>
-
-
-          </div>
-
-          <div id="scan-result" class="bg-slate-950 border border-slate-800 rounded-2xl p-5 flex items-center justify-center text-slate-500 text-sm min-h-[300px]">
-            <div class="text-center space-y-2 max-w-xs">
-              <div class="text-3xl">🔎</div>
-              <div class="text-slate-300 font-medium">Scatta una foto per iniziare</div>
-              <p class="text-xs text-slate-500">Vedrai qui il riconoscimento automatico dell'attrezzatura e il piano di manutenzione pronto da salvare.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- DATABASE -->
-    <section id="view-database" class="hidden space-y-5">
-      <div class="flex flex-wrap gap-2 items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-3">
-        <div class="flex flex-wrap gap-2 items-center">
-          <span class="text-xs text-slate-400 px-1">Azioni rapide:</span>
-          <button onclick="openImportModal()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition">📥 Importa Excel / CSV</button>
-          <button onclick="showTab('profile')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-indigo-700 border border-slate-700 text-xs font-medium transition">🗺️ Planimetria Centro</button>
-          <button onclick="openDeleteCentersModal()" class="px-3 py-1.5 rounded-xl bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 text-xs font-medium transition">🗑️ Elimina centri</button>
+    <!-- VIEW: DASHBOARD -->
+    <section id="view-dashboard" class="space-y-5">
+      <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Macro-Aree &amp; Centri Cottura</h2>
+          <p class="text-xs text-slate-500">Clicca un mini-KPI per aprire il Database già filtrato per stato, macro-area o centro.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="exportDatabaseCSV()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-emerald-700 border border-slate-700 text-xs font-medium transition">📊 Esporta CSV</button>
-          <button onclick="printDatabaseReport()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-blue-700 border border-slate-700 text-xs font-medium transition">🖨️ Stampa / PDF</button>
+          <button onclick="toggleAllMacroAreas(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">Espandi tutto</button>
+          <button onclick="toggleAllMacroAreas(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">Comprimi tutto</button>
+          <button onclick="openNewCenterModal()" class="btn-success px-3 py-1.5 rounded-lg text-xs font-semibold">+ Nuovo Centro</button>
+          <button onclick="openDeleteCentersModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Elimina centri</button>
         </div>
       </div>
-      <div class="flex flex-wrap gap-3 items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl p-4">
-        <input type="text" id="filter-search" oninput="renderDatabase()" placeholder="Cerca modello, marca, matricola..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm flex-1 min-w-[200px]">
-        <select id="filter-centro" onchange="renderDatabase()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+
+      <div id="macro-areas-container" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW: DATABASE -->
+    <section id="view-database" class="hidden space-y-4">
+      <div class="card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Azioni rapide:</span>
+          <button onclick="openImportModal()" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Importa Excel / CSV</button>
+          <button onclick="showTab('profile')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Planimetria &amp; SCIA</button>
+          <button onclick="openDeleteCentersModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Elimina centri</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">Esporta CSV</button>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50">Stampa / PDF</button>
+        </div>
+      </div>
+
+      <!-- Filtri -->
+      <div class="card rounded-2xl p-4 grid grid-cols-1 md:grid-cols-5 gap-3 no-print">
+        <input id="filter-search" oninput="renderDatabase()" type="text" placeholder="Cerca modello, marca, matricola, ID..."
+               class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="filter-macro" onchange="onFilterMacroChange()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <option value="">Tutte le Macro-Aree</option>
+        </select>
+        <select id="filter-centro" onchange="renderDatabase()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
           <option value="">Tutti i centri</option>
         </select>
-        <select id="filter-stato" onchange="renderDatabase()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-          <option value="">Tutti gli stati</option>
-          <option value="ok">Regolare</option>
-          <option value="scadenza">In scadenza</option>
-          <option value="critico">Scaduto / Alert</option>
-        </select>
+        <div class="flex gap-2">
+          <select id="filter-stato" onchange="renderDatabase()" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="">Tutti gli stati</option>
+            <option value="ok">Regolari</option>
+            <option value="scadenza">In scadenza</option>
+            <option value="critico">Alert critici</option>
+          </select>
+          <button onclick="resetDatabaseFilters()" title="Reset filtri" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-slate-50">Reset</button>
+        </div>
       </div>
-      <div id="db-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div id="db-count-bar" class="text-xs text-slate-500 px-1"></div>
+
+      <!-- Tabella desktop -->
+      <div class="card rounded-2xl overflow-hidden hidden md:block">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-blue-50/70 text-blue-950 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Attrezzatura</th>
+                <th class="py-3 px-3">Macro-Area / Centro</th>
+                <th class="py-3 px-3">Stato</th>
+                <th class="py-3 px-3">Prossima Scad.</th>
+                <th class="py-3 px-3">Piano HACCP</th>
+                <th class="py-3 px-4 text-right no-print">Azioni</th>
+              </tr>
+            </thead>
+            <tbody id="db-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Card mobile -->
+      <div id="db-cards-mobile" class="grid grid-cols-1 gap-3 md:hidden"></div>
     </section>
 
-    <!-- ALERTS -->
-    <section id="view-alerts" class="hidden space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-        <h2 class="font-bold text-lg mb-4">Centro Alert & Notifiche Manutenzione</h2>
-        <div id="alerts-full" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- PROFILO CENTRO COTTURA -->
+    <!-- VIEW: PROFILO CENTRO -->
     <section id="view-profile" class="hidden space-y-5">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="card rounded-2xl p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
-            <h2 class="font-bold text-xl">Profilo Centro Cottura</h2>
-            <p class="text-sm text-slate-400">Ogni profilo corrisponde a un'area/centro cottura con referente, recapiti e impostazioni locali.</p>
+            <h2 class="text-lg font-bold text-slate-900">Profilo Centro Cottura</h2>
+            <p class="text-xs text-slate-500">Gestisci anagrafica, planimetria con anteprima e stato SCIA del centro selezionato.</p>
           </div>
-          <select id="profile-selector" onchange="switchProfile(this.value)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-medium"></select>
+          <select id="profile-selector" onchange="switchActiveCenter(this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold bg-white"></select>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Nome Centro Cottura</label>
-            <input type="text" id="prof-name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nome Centro Cottura</label>
+            <input id="prof-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Responsabile / Referente</label>
-            <input type="text" id="prof-manager" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Macro-Area</label>
+            <select id="prof-macro" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Indirizzo / Città</label>
-            <input type="text" id="prof-address" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Indirizzo / Sede</label>
+            <input id="prof-address" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Telefono / Email</label>
-            <input type="text" id="prof-contact" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Responsabile / Referente</label>
+            <input id="prof-manager" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-3">
-          <button onclick="saveProfile()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Profilo</button>
-          <button onclick="openImportModal()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition">📥 Carica Attrezzatura da Excel</button>
-          <button onclick="addNewProfile()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">+ Nuovo Centro Cottura</button>
-        </div>
-        <div id="profile-feedback" class="text-sm text-emerald-400"></div>
-
-        <!-- SCIA DEL CENTRO COTTURA -->
-        <div class="pt-5 border-t border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-bold text-lg">SCIA del Centro Cottura</h3>
-              <p class="text-xs text-slate-400">Indica se la SCIA è presente, carica il documento (PDF o immagine) e, se non presente, specifica la motivazione nelle note.</p>
-            </div>
-            <label class="flex items-center gap-2.5 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" id="prof-scia-presente" onchange="toggleSciaUI()" class="w-4 h-4 accent-emerald-500 rounded">
-              <span id="prof-scia-status-label" class="text-emerald-400">SCIA Presente</span>
+        <!-- SCIA -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-sm text-slate-800">
+              <input id="prof-scia-present" type="checkbox" onchange="toggleSciaFields()" class="w-4 h-4 accent-emerald-600" />
+              SCIA presente e attiva
             </label>
+            <span id="prof-scia-status" class="text-xs font-bold px-2 py-0.5 rounded-full"></span>
           </div>
-
-          <div id="scia-upload-box" class="space-y-3">
-            <div class="flex flex-wrap gap-2">
-              <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition">
-                📤 Carica SCIA (PDF / Immagine)
-                <input type="file" id="scia-file-input" accept="image/*,.pdf" class="hidden" onchange="handleSciaUpload(event)">
-              </label>
-              <button type="button" onclick="removeSciaFile()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-700 text-red-300 hover:text-white border border-red-800/60 text-xs transition">Rimuovi SCIA</button>
-            </div>
-            <div id="scia-viewer" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 min-h-[120px] flex items-center justify-center text-slate-500 text-sm">
-              Nessun file SCIA caricato per questo centro cottura.
-            </div>
+          <div id="scia-present-box" class="flex flex-wrap items-center gap-3">
+            <input id="prof-scia-file" type="file" accept=".pdf,image/*" onchange="handleSciaUpload(event)" class="text-xs" />
+            <span id="prof-scia-filename" class="text-xs text-slate-600"></span>
+            <button type="button" onclick="removeSciaFile()" class="text-xs text-red-600 hover:underline">Rimuovi allegato</button>
           </div>
-
-          <div id="scia-notes-box" class="space-y-1.5">
-            <label for="prof-scia-note" class="text-xs font-medium text-amber-300 block">Motivazione / Note SCIA (obbligatoria se SCIA non presente)</label>
-            <textarea id="prof-scia-note" rows="3" placeholder="Es. In attesa di rinnovo / voltura comunale, pratica protocollata il..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+          <div id="scia-missing-box" class="hidden">
+            <label class="block text-xs font-semibold text-red-700 mb-1">Motivazione assenza SCIA (obbligatoria)</label>
+            <textarea id="prof-scia-reason" rows="2" placeholder="Indica il motivo (es. in attesa di rilascio SUAP, deroga temporanea...)"
+                      class="w-full px-3 py-2 rounded-xl border border-red-300 text-sm bg-white"></textarea>
           </div>
         </div>
 
-        <!-- PLANIMETRIA DEL CENTRO COTTURA -->
-        <div class="pt-5 border-t border-slate-800 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Planimetria -->
+        <div class="rounded-xl border border-slate-200 bg-blue-50/40 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="font-bold text-lg">Planimetria del Centro Cottura</h3>
-              <p class="text-xs text-slate-400">Carica l'immagine (JPG/PNG/WEBP) o il PDF della planimetria per il centro attivo. L'immagine viene salvata nel browser e associata al profilo.</p>
+              <h3 class="text-sm font-bold text-slate-900">Planimetria Centro Cottura</h3>
+              <p class="text-xs text-slate-500">Immagini (compresse automaticamente) o PDF fino a 2,5 MB.</p>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <label class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition">
-                📤 Carica Planimetria
-                <input type="file" id="planimetria-input" accept="image/*,.pdf" class="hidden" onchange="handlePlanimetriaUpload(event)">
+            <div class="flex items-center gap-2">
+              <label class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                Carica Planimetria
+                <input id="prof-plan-file" type="file" accept="image/*,.pdf,application/pdf" onchange="handlePlanUpload(event)" class="hidden" />
               </label>
-              <button type="button" onclick="removePlanimetria()" class="px-3 py-2 rounded-xl bg-red-950/60 hover:bg-red-700 text-red-300 hover:text-white border border-red-800/60 text-xs transition">Rimuovi</button>
+              <button type="button" onclick="removePlanFile()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Rimuovi</button>
             </div>
           </div>
-          <div id="planimetria-viewer" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 min-h-[200px] flex items-center justify-center text-slate-500 text-sm">
-            Nessuna planimetria caricata per questo centro cottura.
+          <div id="planimetria-viewer" class="rounded-xl border border-dashed border-blue-200 bg-white min-h-[160px] flex items-center justify-center p-3 overflow-hidden">
+            <p class="text-xs text-slate-400">Nessuna planimetria caricata.</p>
           </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="saveCurrentProfile()" class="btn-success px-5 py-2 rounded-xl text-sm font-bold">Salva Profilo Centro</button>
         </div>
       </div>
     </section>
 
-    <!-- IMPOSTAZIONI -->
-    <section id="view-settings" class="hidden space-y-5">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-        <div>
-          <h2 class="font-bold text-xl">Impostazioni Applicazione</h2>
-          <p class="text-sm text-slate-400">Configura il riconoscimento automatico da foto, l'esportazione dati, la cache e il ripristino demo.</p>
-        </div>
+    <!-- VIEW: ALERT -->
+    <section id="view-alerts" class="hidden space-y-4">
+      <div class="card rounded-2xl p-4">
+        <h2 class="text-lg font-bold text-slate-900">Alert Critici e Scadenze Imminenti</h2>
+        <p class="text-xs text-slate-500">Attrezzature che richiedono intervento immediato o programmato.</p>
+      </div>
+      <div id="alerts-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
 
-        <div class="space-y-3 bg-slate-950 border border-slate-800 rounded-2xl p-4">
-          <div class="font-semibold text-sm">Riconoscimento visivo interno (Zero passaggi esterni — consigliato)</div>
-          <p class="text-xs text-slate-400">Inserisci l'URL del tuo <strong>endpoint proxy protetto</strong> (es. Cloudflare Worker / Vercel / Netlify Function) che tiene al sicuro la chiave Gemini sul server. In alternativa puoi usare una chiave Gemini diretta solo per test locali.</p>
+    <!-- VIEW: IMPOSTAZIONI -->
+    <section id="view-settings" class="hidden space-y-4">
+      <div class="card rounded-2xl p-5 space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">Impostazioni &amp; Manutenzione Dati</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Endpoint Proxy Protetto (HTTPS)</label>
-            <input type="url" id="setting-proxy-url" placeholder="https://tuo-proxy.workers.dev/api/vision" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chiave API Gemini (opzionale)</label>
+            <input id="setting-gemini-key" type="password" placeholder="AIza..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
           <div>
-            <label class="text-xs text-slate-400 block mb-1">Token / Header opzionale per il proxy (es. Bearer o X-App-Key)</label>
-            <input type="password" id="setting-proxy-token" placeholder="Opzionale" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Modello AI preferito</label>
+            <input id="setting-gemini-model" type="text" value="gemini-2.5-flash" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
           </div>
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Chiave Gemini diretta (solo test locale, opzionale)</label>
-            <input type="password" id="setting-gemini-key" placeholder="AIza..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Modello Gemini (opzionale — fallback automatico su 404)</label>
-            <input type="text" id="setting-gemini-model" placeholder="gemini-2.5-flash" list="gemini-model-presets" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-            <datalist id="gemini-model-presets">
-              <option value="gemini-2.5-flash"></option>
-              <option value="gemini-2.0-flash"></option>
-              <option value="gemini-1.5-flash-latest"></option>
-              <option value="gemini-1.5-flash"></option>
-            </datalist>
-            <p class="text-[11px] text-slate-500 mt-1">Se il modello scelto restituisce HTTP 404, l'app prova automaticamente gli altri modelli della lista.</p>
-          </div>
-          <button onclick="saveSettings()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva Impostazioni</button>
-          <span id="settings-feedback" class="text-sm text-emerald-400 ml-2"></span>
         </div>
-
-        <div class="flex flex-wrap gap-3">
-          <button onclick="exportBackup()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm">Esporta JSON</button>
-          <button onclick="clearAppCache()" class="px-4 py-2 bg-amber-950/60 hover:bg-amber-900/60 border border-amber-700 text-amber-200 rounded-xl text-sm">Svuota cache e ricarica</button>
-          <button onclick="resetDemoData()" class="px-4 py-2 bg-red-950/60 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-xl text-sm">Ripristina dati demo SCAMAR</button>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button onclick="saveSettings()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Salva Impostazioni</button>
+          <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100">Ripristina dati demo SCAMAR</button>
+          <button onclick="clearCacheAndReload()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200">Svuota cache e ricarica</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL DETTAGLIO -->
-  <div id="detail-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-start">
-        <div>
-          <h3 id="modal-title" class="font-bold text-xl"></h3>
-          <p id="modal-sub" class="text-xs text-slate-400"></p>
+  <!-- MODAL: DETTAGLIO SCHEDA ATTREZZATURA -->
+  <div id="detail-modal" class="hidden fixed inset-0 bg-slate-900/55 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="detail-photo-box" class="w-24 h-24 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
+            <span class="text-[10px] text-slate-400 text-center px-1">Nessuna foto</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="detail-id" class="text-xs font-mono text-slate-500"></span>
+              <span id="detail-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+            </div>
+            <h3 id="detail-title" class="text-lg font-extrabold text-slate-900 mt-1"></h3>
+            <p id="detail-meta" class="text-xs text-slate-500"></p>
+            <div class="flex flex-wrap items-center gap-2 mt-2">
+              <label class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-50 text-blue-800 border border-blue-200 cursor-pointer hover:bg-blue-100">
+                Carica / Cambia foto
+                <input type="file" accept="image/*" onchange="handleEquipmentPhotoUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="removeEquipmentPhoto()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-red-600 hover:bg-red-50">Rimuovi foto</button>
+            </div>
+          </div>
         </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+        <button onclick="closeModal('detail-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
       </div>
-      <div id="modal-meta" class="grid grid-cols-2 gap-2 text-sm bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
-      <div id="modal-links" class="space-y-1.5"></div>
+
+      <div class="border-t border-slate-200 pt-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h4 class="text-sm font-bold text-slate-900">Piano di Manutenzione Tecnica HACCP</h4>
+          <button onclick="regenerateCurrentPlan()" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Rigenera piano preciso</button>
+        </div>
+        <div id="detail-checklist" class="space-y-2"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+        <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORTAZIONE EXCEL / CSV -->
+  <div id="import-modal" class="hidden fixed inset-0 bg-slate-900/55 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Importazione Massiva Excel / CSV</h3>
+        <button onclick="closeModal('import-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Centro cottura di destinazione</label>
+          <select id="import-centro" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">File Excel (.xlsx, .xls) o CSV</label>
+          <input id="import-file" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="handleImportFile(event)" class="w-full text-xs mt-1" />
+        </div>
+      </div>
       <div>
-        <h4 class="font-semibold text-sm mb-2">Piano di Manutenzione (spunta per completare)</h4>
-        <div id="modal-checklist" class="space-y-2"></div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Anteprima / Elenco (una attrezzatura per riga)</label>
+        <textarea id="import-textarea" rows="7" placeholder="Es: Forno Combi Rational iCombi Pro 10 teglie; MATR-001; 2027-06-30"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono"></textarea>
       </div>
-      <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-800">
-        <div class="flex flex-wrap gap-2">
-          <button onclick="openEditModal(activeItemId)" class="px-4 py-2 bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 rounded-xl text-sm font-medium transition">Modifica dati</button>
-          <button onclick="deleteEquipment(activeItemId)" class="px-4 py-2 bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 rounded-xl text-sm font-medium transition">Elimina</button>
-        </div>
-        <button onclick="closeModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Chiudi</button>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('import-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300">Annulla</button>
+        <button onclick="processImportList()" class="btn-success px-4 py-2 rounded-xl text-xs font-bold">Carica e genera piani</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL MODIFICA ATTREZZATURA -->
-  <div id="edit-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-start">
-        <div>
-          <h3 class="font-bold text-xl">Modifica Attrezzatura</h3>
-          <p id="edit-id-label" class="text-xs text-slate-400"></p>
-        </div>
-        <button onclick="closeEditModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+  <!-- MODAL: NUOVO CENTRO -->
+  <div id="new-center-modal" class="hidden fixed inset-0 bg-slate-900/55 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Nuovo Centro Cottura</h3>
+        <button onclick="closeModal('new-center-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
-      <div class="space-y-3 text-sm">
+      <div class="space-y-3">
         <div>
-          <label class="text-xs text-slate-400 block mb-1">Nome / Modello</label>
-          <input type="text" id="edit-nome" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Categoria</label>
-            <select id="edit-categoria" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
-              <option value="Cottura">Cottura</option>
-              <option value="Refrigerazione">Refrigerazione</option>
-              <option value="Lavaggio">Lavaggio</option>
-              <option value="Aspirazione">Aspirazione</option>
-              <option value="Preparazione">Preparazione</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Centro Cottura</label>
-            <select id="edit-centro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2"></select>
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Matricola</label>
-            <input type="text" id="edit-matricola" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
-          </div>
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Prossima scadenza</label>
-            <input type="date" id="edit-prossima" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
-          </div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Macro-Area</label>
+          <select id="new-center-macro" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
         </div>
         <div>
-          <label class="text-xs text-slate-400 block mb-1">Stato</label>
-          <select id="edit-stato" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2">
-            <option value="ok">Regolare</option>
-            <option value="scadenza">In scadenza</option>
-            <option value="critico">Scaduto / Alert</option>
-          </select>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nome Centro Cottura</label>
+          <input id="new-center-name" type="text" placeholder="Es. Bologna, Napoli, Bari..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Indirizzo (opzionale)</label>
+          <input id="new-center-address" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
         </div>
       </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
-        <button onclick="closeEditModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
-        <button onclick="saveEditedEquipment()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva modifiche</button>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('new-center-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300">Annulla</button>
+        <button onclick="createNewCenter()" class="btn-success px-4 py-2 rounded-xl text-xs font-bold">Crea centro</button>
       </div>
     </div>
   </div>
 
-    <!-- MODAL IMPORTAZIONE ELENCO ATTREZZATURE -->
-  <div id="import-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-start">
-        <div>
-          <h3 class="font-bold text-xl">Importa Elenco Attrezzature</h3>
-          <p class="text-xs text-slate-400">Carica un file <strong>Excel (.xlsx / .xls)</strong>, un <strong>CSV</strong> oppure incolla l'elenco. L'app legge le righe e genera automaticamente il piano di manutenzione.</p>
-        </div>
-        <button onclick="closeImportModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+  <!-- MODAL: ELIMINA CENTRI -->
+  <div id="delete-centers-modal" class="hidden fixed inset-0 bg-slate-900/55 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 space-y-4 border border-slate-200 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Elimina Centri Cottura</h3>
+        <button onclick="closeModal('delete-centers-modal')" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
       </div>
-
-      <div class="grid sm:grid-cols-2 gap-3 text-sm">
-        <div>
-          <label class="text-xs text-slate-400 block mb-1">Centro cottura di destinazione</label>
-          <select id="import-centro" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2"></select>
-        </div>
-        <div class="flex items-end">
-          <label class="w-full text-center px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-600 text-xs font-semibold cursor-pointer transition">
-            📊 Carica file Excel (.xlsx/.xls) o CSV
-            <input type="file" id="import-file-input" accept=".xlsx,.xls,.csv,.txt" class="hidden" onchange="handleImportFile(event)">
-          </label>
-        </div>
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
-          <label class="text-xs text-slate-400">Elenco (formato: <code>Nome;Categoria;Matricola;Scadenza</code> oppure solo <code>Nome</code>)</label>
-          <button type="button" onclick="loadSampleImport()" class="text-[11px] text-blue-400 hover:underline">Inserisci esempio</button>
-        </div>
-        <textarea id="import-textarea" rows="7" placeholder="Forno Combi Zanussi 10 teglie;Cottura;ZAN-001;2027-02-15&#10;Abbattitore Angelo Po 5 teglie;Refrigerazione;ANG-002;2027-01-30&#10;Armadio acciaio inox 2 ante&#10;Lavastoviglie a capotta" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono leading-relaxed"></textarea>
-      </div>
-
-      <div id="import-feedback" class="text-xs text-emerald-400"></div>
-
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
-        <button onclick="closeImportModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
-        <button onclick="processImportList()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Importa e genera piani</button>
+      <label class="flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+        <input id="select-all-centers" type="checkbox" onchange="toggleSelectAllCenters(this.checked)" class="w-4 h-4 accent-red-600" />
+        Seleziona tutti i centri
+      </label>
+      <div id="delete-centers-list" class="max-h-60 overflow-y-auto space-y-2"></div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('delete-centers-modal')" class="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-300">Annulla</button>
+        <button onclick="confirmDeleteCenters()" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white hover:bg-red-700">Elimina selezionati</button>
       </div>
     </div>
   </div>
-
-    <!-- MODAL ELIMINA CENTRI -->
-  <div id="delete-centers-modal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
-      <div class="flex justify-between items-start">
-        <div>
-          <h3 class="font-bold text-xl">Elimina Centri Cottura</h3>
-          <p class="text-xs text-slate-400">Seleziona i centri da eliminare (oppure selezionali tutti). Verranno rimosse anche le attrezzature associate.</p>
-        </div>
-        <button onclick="closeDeleteCentersModal()" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-
-      <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs">
-        <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-200">
-          <input type="checkbox" id="select-all-centers-cb" onchange="toggleSelectAllCenters(this.checked)" class="w-4 h-4 accent-red-600 rounded">
-          Seleziona tutti i centri
-        </label>
-        <span id="selected-centers-count" class="text-slate-400">0 selezionati</span>
-      </div>
-
-      <div id="delete-centers-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
-
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
-        <button onclick="closeDeleteCentersModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-sm">Annulla</button>
-        <button onclick="confirmDeleteSelectedCenters()" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-sm font-semibold">Elimina selezionati</button>
-      </div>
-    </div>
-  </div>
-
-  <button id="btn-installa" style="display:none; position:fixed; bottom:20px; right:20px; z-index:9999; padding:12px 18px; background:#2563eb; color:#fff; border:none; border-radius:12px; font-weight:600; box-shadow:0 4px 14px rgba(0,0,0,0.4); cursor:pointer;">
-    Installa App
-  </button>
 
   <script>
-    const EQUIPMENT_SITES = [
-      { id: 'zanussi', label: 'Zanussi', domain: 'zanussi-professional.com', enabled: true },
-      { id: 'angelopo', label: 'Angelo Po', domain: 'angelopo.com', enabled: true },
-      { id: 'chefline', label: 'Chefline', domain: 'chefline.it', enabled: true },
-      { id: 'ristoattrezzature', label: 'Ristoattrezzature', domain: 'ristoattrezzature.it', enabled: true }
+    const MACRO_AREAS = ['Nord Italia', 'Centro Italia', 'Sud Italia', 'Calabria'];
+    const STORAGE_KEY = 'cucinamaint_v18_0_scamar';
+
+    const DEFAULT_CENTERS = [
+      { id: 'c-milano', name: 'Milano', macro: 'Nord Italia', address: 'Via Industriale 12, Milano (MI)', manager: 'Resp. Area Nord', sciaPresent: true, sciaFile: '', sciaFileName: '', sciaReason: '', planData: '', planName: '', planType: '' },
+      { id: 'c-roma', name: 'Roma', macro: 'Centro Italia', address: 'Via Tiburtina 210, Roma (RM)', manager: 'Resp. Area Centro', sciaPresent: true, sciaFile: '', sciaFileName: '', sciaReason: '', planData: '', planName: '', planType: '' },
+      { id: 'c-palermo', name: 'Palermo', macro: 'Sud Italia', address: 'Via Ugo La Malfa 45, Palermo (PA)', manager: 'Resp. Area Sud', sciaPresent: false, sciaFile: '', sciaFileName: '', sciaReason: 'Rinnovo SCIA in istruttoria SUAP', planData: '', planName: '', planType: '' },
+      { id: 'c-catanzaro', name: 'Catanzaro', macro: 'Calabria', address: 'Loc. Germaneto, Catanzaro (CZ)', manager: 'Resp. Area Calabria', sciaPresent: true, sciaFile: '', sciaFileName: '', sciaReason: '', planData: '', planName: '', planType: '' }
     ];
 
-    const DEFAULT_PLANS = {
-      Cottura: ['Pulizia camera e guarnizioni', 'Decalcificazione / controllo bruciatori', 'Verifica taratura termostato'],
-      Refrigerazione: ['Pulizia condensatore ad aria', 'Controllo guarnizioni magnetiche', 'Verifica sonde temperatura'],
-      Lavaggio: ['Pulizia filtri e bracci rotanti', 'Controllo dosatori e decalcificazione', 'Ispezione elettrovalvole'],
-      Aspirazione: ['Sgrassaggio filtri labirinto', 'Controllo motore e cinghie', 'Verifica scarico condensa'],
-      Preparazione: ['Sanificazione parti a contatto', 'Controllo organi di taglio e sicurezze', 'Lubrificazione guide'],
-      ArmadioInox: ['Sanificazione superfici e ripiani in acciaio inox', 'Verifica cerniere, chiusure e guarnizioni ante', 'Controllo livellamento piedini e assenza ossidazioni']
-    };
-
-    const DEFAULT_PROFILES = [
-      { id: 'ND-01', name: 'Nord Italia', manager: 'M. Rossi', address: 'Milano / Area Nord', contact: 'nord@scamar.it', color: 'from-slate-700 to-blue-900', abbr: 'NI' },
-      { id: 'CT-02', name: 'Centro Italia', manager: 'F. Bianchi', address: 'Roma / Area Centro', contact: 'centro@scamar.it', color: 'from-slate-700 to-emerald-900', abbr: 'CI' },
-      { id: 'SD-03', name: 'Sud Italia', manager: 'G. Esposito', address: 'Napoli / Area Sud', contact: 'sud@scamar.it', color: 'from-slate-700 to-amber-900', abbr: 'SI' },
-      { id: 'CL-04', name: 'Calabria', manager: 'A. Greco', address: 'Catanzaro / Area Calabria', contact: 'calabria@scamar.it', color: 'from-slate-700 to-cyan-900', abbr: 'CL' }
-    ];
-
-    const DEFAULT_DATA = [
-      { id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10-1/1', categoria: 'Cottura', centro: 'Nord Italia', matricola: 'RAT-2024-8812', stato: 'critico', prossima: '2026-12-10', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia pastiglie detergenti', done: true }, { task: 'Decalcificazione vapore', done: false }] },
-      { id: 'EQ-102', nome: 'Abbattitore Irinox MultiFresh Next', categoria: 'Refrigerazione', centro: 'Centro Italia', matricola: 'IRI-2023-4410', stato: 'scadenza', prossima: '2026-12-28', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia condensatore', done: true }, { task: 'Verifica sonda al cuore', done: false }] },
-      { id: 'EQ-103', nome: 'Lavastoviglie a capotta Hobart AMX', categoria: 'Lavaggio', centro: 'Nord Italia', matricola: 'HOB-2022-9921', stato: 'ok', prossima: '2027-01-20', fonte: 'Preset SCAMAR', checklist: [{ task: 'Pulizia filtri vasca', done: true }] },
-      { id: 'EQ-104', nome: 'Frigorifero Armadio 700L Liebherr', categoria: 'Refrigerazione', centro: 'Sud Italia', matricola: 'LIE-2024-1102', stato: 'ok', prossima: '2027-02-05', fonte: 'Preset SCAMAR', checklist: [{ task: 'Controllo guarnizioni', done: true }] },
-      { id: 'EQ-105', nome: 'Cappa Asp. Inox con filtri labirinto', categoria: 'Aspirazione', centro: 'Calabria', matricola: 'CAP-2021-3349', stato: 'critico', prossima: '2026-12-01', fonte: 'Preset SCAMAR', checklist: [{ task: 'Sgrassaggio filtri inox', done: false }] }
-    ];
-
-    function safeLoad(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return parsed === null || parsed === undefined ? fallback : parsed;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    let profiles = safeLoad('cucinamaint_profiles_v8', DEFAULT_PROFILES);
-    if (!Array.isArray(profiles) || !profiles.length) profiles = DEFAULT_PROFILES.slice();
-
-    let activeProfileName = localStorage.getItem('cucinamaint_active_profile_v8') || profiles[0].name;
-    if (!profiles.some(p => p.name === activeProfileName)) activeProfileName = profiles[0].name;
-
-    let items = safeLoad('cucinamaint_data_v8', DEFAULT_DATA);
-    if (!Array.isArray(items)) items = DEFAULT_DATA.slice();
-
-    let settings = safeLoad('cucinamaint_settings_v8', {});
-    let siteSelection = safeLoad('cucinamaint_sites_v8', Object.fromEntries(EQUIPMENT_SITES.map(s => [s.id, s.enabled])));
-
-    let activeItemId = null;
-    let editingItemId = null;
-    let uploadedPhotoBase64 = null;
-    let uploadedPhotoMime = 'image/jpeg';
-    let lastCandidate = null;
-    let currentHypotheses = [];
-
-    function saveAll() {
-      try {
-        localStorage.setItem('cucinamaint_profiles_v8', JSON.stringify(profiles));
-        localStorage.setItem('cucinamaint_active_profile_v8', activeProfileName);
-        localStorage.setItem('cucinamaint_data_v8', JSON.stringify(items));
-        localStorage.setItem('cucinamaint_settings_v8', JSON.stringify(settings));
-        localStorage.setItem('cucinamaint_sites_v8', JSON.stringify(siteSelection));
-      } catch (err) {
-        console.warn('Errore salvataggio localStorage:', err);
-        alert('Attenzione: spazio browser esaurito (probabilmente per planimetria o SCIA pesanti). I dati restano visibili nella sessione, ma per salvarli rimuovi i file più grandi.');
-      }
+    function inferCategory(text) {
+      const t = (text || '').toLowerCase();
+      if (/forno|combi|rational|unox|conv/.test(t)) return 'Forno Combi';
+      if (/abbatt/.test(t)) return 'Abbattitore';
+      if (/frigo|cella|congel|freezer|armadio ref/.test(t)) return 'Refrigerazione';
+      if (/lavastov|lavapiatti|lavabicch/.test(t)) return 'Lavaggio';
+      if (/cappa|aspiraz|estratt/.test(t)) return 'Cappa';
+      if (/affettat/.test(t)) return 'Affettatrice';
+      if (/frigg/.test(t)) return 'Friggitrice';
+      if (/cuocipasta|brasier|pentol/.test(t)) return 'Cottura Acqua';
+      if (/gas|fuoch|fry|piastra|induz/.test(t)) return 'Cottura Diretta';
+      if (/impast|planetar|cutter|sottovuoto/.test(t)) return 'Preparazione';
+      return 'Attrezzatura Inox';
     }
 
     function catIcon(cat) {
-      if (cat === 'Cottura') return '🔥';
-      if (cat === 'Refrigerazione') return '❄️';
-      if (cat === 'Lavaggio') return '💧';
-      if (cat === 'Aspirazione') return '🌀';
-      return '⚙️';
+      const map = {
+        'Forno Combi': '🔥', 'Abbattitore': '❄️', 'Refrigerazione': '🧊',
+        'Lavaggio': '💧', 'Cappa': '💨', 'Affettatrice': '🔪',
+        'Friggitrice': '🍟', 'Cottura Acqua': '🍲', 'Cottura Diretta': '🍳',
+        'Preparazione': '🥣', 'Attrezzatura Inox': '⚙️'
+      };
+      return map[cat] || '⚙️';
     }
 
-    function badge(stato) {
-      if (stato === 'critico') return '<span class="px-2 py-0.5 text-xs rounded-full bg-red-500/20 text-red-400 border border-red-500/30">Scaduto / Alert</span>';
-      if (stato === 'scadenza') return '<span class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">In scadenza</span>';
-      return '<span class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Regolare</span>';
+    function getSmartMaintenancePlan(name, cat) {
+      const c = cat || inferCategory(name);
+      const plans = {
+        'Forno Combi': [
+          { freq: 'Giornaliera', task: 'Ciclo lavaggio automatico camera, pulizia guarnizione porta e vetro interno.' },
+          { freq: 'Settimanale', task: 'Controllo e pulizia filtro scarico grassi e sonda al cuore.' },
+          { freq: 'Mensile', task: 'Verifica tenuta guarnizioni, ugello doccetta e pressione acqua in ingresso.' },
+          { freq: 'Trimestrale', task: 'Decalcificazione generatore di vapore / controllo addolcitore e resine.' },
+          { freq: 'Annuale', task: 'Taratura sonde temperatura, verifica sicurezza elettrica e bruciatori (se gas).' }
+        ],
+        'Abbattitore': [
+          { freq: 'Giornaliera', task: 'Sanificazione cella interna, griglie e sonda al cuore con detergente idoneo HACCP.' },
+          { freq: 'Settimanale', task: 'Controllo chiusura magnetica guarnizione porta e scarico condensa.' },
+          { freq: 'Mensile', task: 'Pulizia alette condensatore con aria compressa / spazzola morbida.' },
+          { freq: 'Semestrale', task: 'Verifica gas refrigerante, cicli di sbrinamento e taratura sonda NTC.' }
+        ],
+        'Refrigerazione': [
+          { freq: 'Giornaliera', task: 'Registrazione temperature di esercizio HACCP (+2/+4 °C o -18 °C).' },
+          { freq: 'Settimanale', task: 'Pulizia guarnizioni magnetiche e controllo assenza ghiaccio anomalo.' },
+          { freq: 'Mensile', task: 'Pulizia condensatore e verifica libero deflusso acqua condensa.' },
+          { freq: 'Semestrale', task: 'Verifica termostato, allarmi temperatura e tenuta circuito frigorifero.' }
+        ],
+        'Lavaggio': [
+          { freq: 'Giornaliera', task: 'Svuotamento vasca, pulizia filtri fondo e controllo ugelli bracci rotanti.' },
+          { freq: 'Settimanale', task: 'Verifica livelli brillantante/detergente e controllo temperature lavaggio (60 °C) / risciacquo (82 °C).' },
+          { freq: 'Mensile', task: 'Decalcificazione interna vasca e bracci di risciacquo.' },
+          { freq: 'Semestrale', task: 'Taratura dosatori chimici, controllo resistenze e rigenerazione addolcitore.' }
+        ],
+        'Cappa': [
+          { freq: 'Giornaliera', task: 'Pulizia esterna in acciaio inox e verifica assenza gocciolamenti.' },
+          { freq: 'Settimanale', task: 'Lavaggio filtri a labirinto antigrasso in lavastoviglie.' },
+          { freq: 'Trimestrale', task: 'Sgrassatura plenum interno e verifica cinghie/girante motore.' },
+          { freq: 'Annuale', task: 'Pulizia certificata condotti di estrazione grassi e verifica tiraggio.' }
+        ],
+        'Affettatrice': [
+          { freq: 'Giornaliera', task: 'Smontaggio coprilama/piatto merce, lavaggio e sanificazione HACCP a fine turno.' },
+          { freq: 'Settimanale', task: 'Lubrificazione barra scorrimento carro con olio alimentare certificato.' },
+          { freq: 'Mensile', task: 'Verifica affilatura lama, affilatoio integrato e integrità protezioni mani.' }
+        ],
+        'Friggitrice': [
+          { freq: 'Giornaliera', task: 'Filtraggio olio di frittura e pulizia cestelli e bordo vasca.' },
+          { freq: 'Settimanale', task: 'Sostituzione olio e lavaggio completo vasca (verifica TPC se applicabile).' },
+          { freq: 'Semestrale', task: 'Controllo termostato di sicurezza a riarmo manuale e bruciatori/resistenze.' }
+        ]
+      };
+      return (plans[c] || [
+        { freq: 'Giornaliera', task: 'Pulizia e sanificazione superfici a contatto alimentare secondo piano HACCP.' },
+        { freq: 'Mensile', task: 'Ispezione visiva integrità strutturale, piedini, guarnizioni e cavi elettrici.' },
+        { freq: 'Annuale', task: 'Verifica periodica sicurezza elettrica e funzionalità generale.' }
+      ]).map(x => ({ freq: x.freq, task: x.task, done: false }));
     }
 
-    function recalcStatus(item) {
-      const list = Array.isArray(item.checklist) ? item.checklist : [];
-      if (list.length && list.every(c => c.done)) item.stato = 'ok';
-      else if (item.stato === 'ok') item.stato = 'scadenza';
+    function freqClass(f) {
+      const k = (f || '').toLowerCase();
+      if (k.startsWith('giorn')) return 'freq-g';
+      if (k.startsWith('sett')) return 'freq-s';
+      if (k.startsWith('mens')) return 'freq-m';
+      if (k.startsWith('trim')) return 'freq-t';
+      if (k.startsWith('sem')) return 'freq-sem';
+      return 'freq-a';
     }
 
-    function toggleMenu() {
-      const el = document.getElementById('dropdown-menu');
-      if (el) el.classList.toggle('hidden');
+    const DEFAULT_ITEMS = [
+      { id: 'EQ-101', nome: 'Forno Combi Rational iCombi Pro 10 GN', categoria: 'Forno Combi', centro: 'Milano', matricola: 'RAT-2401', stato: 'ok', prossima: '2027-06-15', photo: '', checklist: getSmartMaintenancePlan('Forno Combi', 'Forno Combi') },
+      { id: 'EQ-102', nome: 'Abbattitore Irinox MF 45.1', categoria: 'Abbattitore', centro: 'Milano', matricola: 'IRX-8821', stato: 'scadenza', prossima: '2027-01-20', photo: '', checklist: getSmartMaintenancePlan('Abbattitore', 'Abbattitore') },
+      { id: 'EQ-103', nome: 'Cella Frigorifera BT 2500L', categoria: 'Refrigerazione', centro: 'Roma', matricola: 'CEL-3310', stato: 'critico', prossima: '2026-12-20', photo: '', checklist: getSmartMaintenancePlan('Cella', 'Refrigerazione') },
+      { id: 'EQ-104', nome: 'Lavastoviglie a Capottina Winterhalter', categoria: 'Lavaggio', centro: 'Palermo', matricola: 'WH-5520', stato: 'ok', prossima: '2027-05-10', photo: '', checklist: getSmartMaintenancePlan('Lavastoviglie', 'Lavaggio') },
+      { id: 'EQ-105', nome: 'Cappa Aspirante Inox 3m con Filtri', categoria: 'Cappa', centro: 'Catanzaro', matricola: 'CAP-9012', stato: 'critico', prossima: '2026-12-15', photo: '', checklist: getSmartMaintenancePlan('Cappa', 'Cappa') }
+    ];
+
+    let state = {
+      centers: [],
+      items: [],
+      activeCenterName: 'Milano',
+      expandedMacros: { 'Nord Italia': true, 'Centro Italia': true, 'Sud Italia': true, 'Calabria': true },
+      settings: { geminiKey: '', geminiModel: 'gemini-2.5-flash' },
+      currentDetailId: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.centers = Array.isArray(parsed.centers) && parsed.centers.length ? parsed.centers : structuredClone(DEFAULT_CENTERS);
+          state.items = Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_ITEMS);
+          state.activeCenterName = parsed.activeCenterName || state.centers[0].name;
+          state.expandedMacros = parsed.expandedMacros || state.expandedMacros;
+          state.settings = parsed.settings || state.settings;
+        } else {
+          state.centers = structuredClone(DEFAULT_CENTERS);
+          state.items = structuredClone(DEFAULT_ITEMS);
+        }
+      } catch (e) {
+        state.centers = structuredClone(DEFAULT_CENTERS);
+        state.items = structuredClone(DEFAULT_ITEMS);
+      }
     }
-    function closeMenu() {
-      const el = document.getElementById('dropdown-menu');
-      if (el) el.classList.add('hidden');
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          centers: state.centers,
+          items: state.items,
+          activeCenterName: state.activeCenterName,
+          expandedMacros: state.expandedMacros,
+          settings: state.settings
+        }));
+      } catch (err) {
+        alert('Spazio browser quasi esaurito (probabilmente per foto/planimetrie pesanti). Riduci o rimuovi i file più grandi.');
+      }
     }
-    document.addEventListener('click', (e) => {
-      const wrap = document.getElementById('menu-wrapper');
-      if (wrap && !wrap.contains(e.target)) closeMenu();
-    });
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function statusBadge(stato) {
+      if (stato === 'ok') return '<span class="pill-ok text-[11px] font-bold px-2 py-0.5 rounded-full">Regolare</span>';
+      if (stato === 'scadenza') return '<span class="pill-scad text-[11px] font-bold px-2 py-0.5 rounded-full">In scadenza</span>';
+      return '<span class="pill-crit text-[11px] font-bold px-2 py-0.5 rounded-full">Critico</span>';
+    }
 
     function showTab(tab) {
-      ['dashboard', 'scanner', 'database', 'alerts', 'profile', 'settings'].forEach(t => {
-        const view = document.getElementById('view-' + t);
-        if (view) view.classList.toggle('hidden', t !== tab);
+      ['dashboard', 'database', 'profile', 'alerts', 'settings'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tab-' + t);
-        if (btn) btn.className = t === tab ? 'tab-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-medium' : 'tab-btn px-3 py-1.5 rounded-lg text-slate-300 hover:text-white';
+        if (btn) btn.classList.toggle('tab-active', t === tab);
       });
-      if (tab === 'scanner') renderSiteCheckboxes();
       if (tab === 'profile') loadProfileForm();
       if (tab === 'settings') {
-        const proxyInput = document.getElementById('setting-proxy-url');
-        const tokenInput = document.getElementById('setting-proxy-token');
-        const keyInput = document.getElementById('setting-gemini-key');
-        const modelInput = document.getElementById('setting-gemini-model');
-        if (proxyInput) proxyInput.value = settings.proxyUrl || '';
-        if (tokenInput) tokenInput.value = settings.proxyToken || '';
-        if (keyInput) keyInput.value = settings.geminiKey || '';
-        if (modelInput) modelInput.value = settings.geminiModel || 'gemini-2.5-flash';
+        document.getElementById('setting-gemini-key').value = state.settings.geminiKey || '';
+        document.getElementById('setting-gemini-model').value = state.settings.geminiModel || 'gemini-2.5-flash';
       }
       renderAll();
     }
 
-    function renderSiteCheckboxes() {
-      const box = document.getElementById('site-checkboxes');
-      if (!box) return;
-      box.innerHTML = EQUIPMENT_SITES.map(s => `
-        <label class="flex items-center gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 cursor-pointer">
-          <input type="checkbox" ${siteSelection[s.id] ? 'checked' : ''} onchange="toggleSite('${s.id}', this.checked)" class="accent-blue-600 rounded">
-          <span class="truncate">${s.label}</span>
-        </label>
-      `).join('');
+    function getMacroOfCenter(centerName) {
+      const c = state.centers.find(x => x.name === centerName);
+      return c ? c.macro : 'Nord Italia';
     }
 
-    function toggleSite(id, checked) { siteSelection[id] = checked; saveAll(); }
-    function setAllSites(val) { EQUIPMENT_SITES.forEach(s => { siteSelection[s.id] = val; }); saveAll(); renderSiteCheckboxes(); }
-
-    function buildSiteLinks(query) {
-      const activeSites = EQUIPMENT_SITES.filter(s => siteSelection[s.id]);
-      const targets = activeSites.length ? activeSites : EQUIPMENT_SITES;
-      return targets.map(s => ({
-        label: s.label,
-        domain: s.domain,
-        googleUrl: `https://www.google.com/search?q=${encodeURIComponent(`site:${s.domain} ${query}`)}`
-      }));
-    }
-
-    function renderAll() {
-      try {
-        const pill = document.getElementById('active-profile-pill');
-        if (pill) pill.textContent = activeProfileName;
-        const menuName = document.getElementById('menu-centro-name');
-        if (menuName) menuName.textContent = activeProfileName;
-
-        const scopeCheck = document.getElementById('scope-only-active');
-        const onlyActive = scopeCheck ? scopeCheck.checked : false;
-        const scopeLabel = document.getElementById('dashboard-scope-label');
-        if (scopeLabel) scopeLabel.textContent = onlyActive ? `Centro attivo: ${activeProfileName}` : 'Tutti i centri';
-
-        const scoped = onlyActive ? items.filter(i => i.centro === activeProfileName) : items;
-        const total = scoped.length;
-        const critici = scoped.filter(i => i.stato === 'critico').length;
-        const scadenza = scoped.filter(i => i.stato === 'scadenza').length;
-        const ok = scoped.filter(i => i.stato === 'ok').length;
-
-        const alertBadge = document.getElementById('alert-badge');
-        if (alertBadge) alertBadge.textContent = critici + scadenza;
-
-        const kpiGrid = document.getElementById('kpi-grid');
-        if (kpiGrid) {
-          kpiGrid.innerHTML = `
-            <button type="button" onclick="openDatabaseFiltered('')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-slate-800 hover:border-blue-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-slate-400">Totale Attrezzature</div><div class="text-2xl font-bold mt-1">${total}</div><div class="text-[11px] text-blue-400 mt-1">Apri tutte →</div></div><span class="text-slate-400 text-lg">⚙️</span></button>
-            <button type="button" onclick="openDatabaseFiltered('ok')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-emerald-900/50 hover:border-emerald-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-emerald-400">Regolari</div><div class="text-2xl font-bold mt-1 text-emerald-400">${ok}</div><div class="text-[11px] text-emerald-400/80 mt-1">Filtra regolari →</div></div><span class="text-emerald-400 text-lg">✅</span></button>
-            <button type="button" onclick="openDatabaseFiltered('scadenza')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-amber-900/50 hover:border-amber-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-amber-400">In scadenza</div><div class="text-2xl font-bold mt-1 text-amber-400">${scadenza}</div><div class="text-[11px] text-amber-400/80 mt-1">Filtra in scadenza →</div></div><span class="text-amber-400 text-lg">⏱️</span></button>
-            <button type="button" onclick="openDatabaseFiltered('scaduto')" class="text-left bg-slate-900 hover:bg-slate-800/80 border border-red-900/50 hover:border-red-500/60 rounded-2xl p-4 flex items-start justify-between transition cursor-pointer"><div><div class="text-xs text-red-400">Alert Critici</div><div class="text-2xl font-bold mt-1 text-red-400">${critici}</div><div class="text-[11px] text-red-400/80 mt-1">Filtra alert critici →</div></div><span class="text-red-400 text-lg">⚠️</span></button>
-          `;
-        }
-
-        const centriList = document.getElementById('centri-list');
-        if (centriList) {
-          centriList.innerHTML = profiles.map((p, idx) => {
-            const list = items.filter(i => i.centro === p.name);
-            const bad = list.filter(i => i.stato === 'critico').length;
-            const isCurrent = p.name === activeProfileName;
-            return `
-              <div onclick="openCenterProfileByIndex(${idx})" title="Apri profilo ${p.name}" class="flex items-center justify-between p-3 bg-slate-950 hover:bg-slate-900 rounded-xl border ${isCurrent ? 'border-blue-500/60' : 'border-slate-800 hover:border-blue-500/50'} gap-3 cursor-pointer transition">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${p.color || 'from-slate-700 to-blue-900'} border border-slate-700 flex items-center justify-center font-bold text-xs text-white shrink-0">${p.abbr || p.name.slice(0,2).toUpperCase()}</div>
-                  <div class="min-w-0">
-                    <div class="font-medium text-sm flex items-center gap-2 truncate">${p.name} ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30">Attivo</span>' : ''}</div>
-                    <div class="text-xs text-slate-400 truncate">Referente: ${p.manager} • ${list.length} attrezzature</div>
-                    ${p.planimetria ? `<div class="text-[11px] text-emerald-400 mt-0.5">🗺️ Planimetria caricata</div>` : ''}
-                  </div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  ${p.planimetria && p.planimetriaType !== 'application/pdf' ? `<img src="${p.planimetria}" alt="Planimetria ${p.name}" onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri planimetria" class="w-10 h-10 rounded-lg object-cover border border-slate-600 cursor-pointer hover:border-blue-400 hidden sm:block">` : ''}
-                  ${p.planimetria && p.planimetriaType === 'application/pdf' ? `<button onclick="switchProfileByIndex(${idx}); showTab('profile');" title="Apri PDF planimetria" class="text-[11px] px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hidden sm:inline">PDF</button>` : ''}
-                  ${bad > 0 ? `<span class="hidden sm:inline text-xs px-2 py-1 rounded-lg bg-red-500/20 text-red-400">${bad} urgenti</span>` : ''}
-                  <button onclick="event.stopPropagation(); openCenterProfileByIndex(${idx})" class="text-xs px-3 py-1.5 rounded-lg ${isCurrent ? 'bg-slate-800/50 text-slate-300' : 'bg-slate-800 hover:bg-blue-600'} border border-slate-700">Seleziona</button>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-
-        const urgent = scoped.filter(i => i.stato !== 'ok').sort((a, b) => a.stato === 'critico' ? -1 : 1);
-        const alertHtml = urgent.length ? urgent.map(i => `
-          <div class="flex items-center justify-between p-3 bg-slate-950 rounded-xl border border-slate-800 gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-xl shrink-0">${catIcon(i.categoria)}</div>
-              <div class="min-w-0">
-                <div class="font-medium text-sm truncate">${i.nome}</div>
-                <div class="text-xs text-slate-400 truncate">${i.centro} • Scad. ${i.prossima}</div>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              ${badge(i.stato)}
-              <button onclick="openDetail('${i.id}')" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded-lg text-xs">Apri</button>
-            </div>
-          </div>
-        `).join('') : '<p class="text-sm text-slate-400">Nessun alert attivo.</p>';
-
-        const dashAlerts = document.getElementById('dashboard-alerts');
-        if (dashAlerts) dashAlerts.innerHTML = alertHtml;
-        const fullAlerts = document.getElementById('alerts-full');
-        if (fullAlerts) fullAlerts.innerHTML = alertHtml;
-
-        const selectCentro = document.getElementById('filter-centro');
-        if (selectCentro) {
-          const currentVal = selectCentro.value;
-          selectCentro.innerHTML = '<option value="">Tutti i centri</option>' + profiles.map(p => `<option value="${p.name}">${p.name}</option>`).join('');
-          selectCentro.value = currentVal;
-        }
-        renderDatabase();
-      } catch (err) {
-        console.error('Errore renderAll:', err);
+    function syncSelects() {
+      const fMacro = document.getElementById('filter-macro');
+      if (fMacro) {
+        const cur = fMacro.value;
+        fMacro.innerHTML = '<option value="">Tutte le Macro-Aree</option>' +
+          MACRO_AREAS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+        fMacro.value = cur;
+      }
+      const fCentro = document.getElementById('filter-centro');
+      if (fCentro) {
+        const cur = fCentro.value;
+        const macro = fMacro ? fMacro.value : '';
+        const list = macro ? state.centers.filter(c => c.macro === macro) : state.centers;
+        fCentro.innerHTML = '<option value="">Tutti i centri</option>' +
+          list.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${escapeHtml(c.macro)})</option>`).join('');
+        fCentro.value = list.some(c => c.name === cur) ? cur : '';
+      }
+      const profSel = document.getElementById('profile-selector');
+      if (profSel) {
+        profSel.innerHTML = state.centers.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} — ${escapeHtml(c.macro)}</option>`).join('');
+        profSel.value = state.activeCenterName;
+      }
+      const profMacro = document.getElementById('prof-macro');
+      if (profMacro) profMacro.innerHTML = MACRO_AREAS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      const newMacro = document.getElementById('new-center-macro');
+      if (newMacro) newMacro.innerHTML = MACRO_AREAS.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      const impCentro = document.getElementById('import-centro');
+      if (impCentro) {
+        impCentro.innerHTML = state.centers.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${escapeHtml(c.macro)})</option>`).join('');
+        impCentro.value = state.activeCenterName;
       }
     }
 
-    function getFilteredDatabaseItems() {
+    function computeStats(list) {
+      return {
+        tot: list.length,
+        ok: list.filter(i => i.stato === 'ok').length,
+        scad: list.filter(i => i.stato === 'scadenza').length,
+        crit: list.filter(i => i.stato === 'critico').length
+      };
+    }
+
+    function toggleMacroArea(macro) {
+      state.expandedMacros[macro] = !state.expandedMacros[macro];
+      saveState();
+      renderDashboard();
+    }
+
+    function toggleAllMacroAreas(open) {
+      MACRO_AREAS.forEach(m => state.expandedMacros[m] = open);
+      saveState();
+      renderDashboard();
+    }
+
+    function openDbWithFilter(macro, centro, stato) {
+      document.getElementById('filter-macro').value = macro || '';
+      syncSelects();
+      document.getElementById('filter-centro').value = centro || '';
+      document.getElementById('filter-stato').value = stato || '';
+      document.getElementById('filter-search').value = '';
+      showTab('database');
+    }
+
+    function renderDashboard() {
+      const container = document.getElementById('macro-areas-container');
+      if (!container) return;
+
+      container.innerHTML = MACRO_AREAS.map(macro => {
+        const centers = state.centers.filter(c => c.macro === macro);
+        const macroItems = state.items.filter(i => centers.some(c => c.name === i.centro));
+        const ms = computeStats(macroItems);
+        const isOpen = state.expandedMacros[macro] !== false;
+
+        const centersHtml = centers.map(c => {
+          const ci = state.items.filter(i => i.centro === c.name);
+          const cs = computeStats(ci);
+          const isActive = c.name === state.activeCenterName;
+          const sciaPill = c.sciaPresent
+            ? '<span class="pill-ok text-[10px] font-bold px-1.5 py-0.5 rounded-full">SCIA OK</span>'
+            : '<span class="pill-crit text-[10px] font-bold px-1.5 py-0.5 rounded-full">SCIA Assente</span>';
+          const planThumb = c.planData && c.planType !== 'pdf'
+            ? `<img src="${c.planData}" alt="Planimetria" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0" />`
+            : (c.planData ? '<div class="w-10 h-10 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-[10px] font-bold text-blue-800 shrink-0">PDF</div>' : '');
+
+          return `
+            <div onclick="switchActiveCenter('${escapeHtml(c.name)}'); showTab('profile');"
+                 class="rounded-xl border ${isActive ? 'border-blue-500 ring-1 ring-blue-200' : 'border-slate-200'} bg-white p-3.5 hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h4 class="font-bold text-sm text-slate-900">${escapeHtml(c.name)}</h4>
+                    ${sciaPill}
+                  </div>
+                  <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(c.address || 'Indirizzo non inserito')}</p>
+                </div>
+                ${planThumb}
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="event.stopPropagation(); openDbWithFilter('${escapeHtml(macro)}','${escapeHtml(c.name)}','')" class="text-center rounded-lg py-1.5 bg-slate-50 hover:bg-blue-50 border border-slate-200">
+                  <div class="text-[10px] text-slate-500">Tot</div><div class="text-xs font-extrabold text-slate-900">${cs.tot}</div>
+                </button>
+                <button onclick="event.stopPropagation(); openDbWithFilter('${escapeHtml(macro)}','${escapeHtml(c.name)}','ok')" class="text-center rounded-lg py-1.5 bg-emerald-50/70 hover:bg-emerald-100 border border-emerald-200">
+                  <div class="text-[10px] text-emerald-700">Reg</div><div class="text-xs font-extrabold text-emerald-800">${cs.ok}</div>
+                </button>
+                <button onclick="event.stopPropagation(); openDbWithFilter('${escapeHtml(macro)}','${escapeHtml(c.name)}','scadenza')" class="text-center rounded-lg py-1.5 bg-amber-50/70 hover:bg-amber-100 border border-amber-200">
+                  <div class="text-[10px] text-amber-700">Scad</div><div class="text-xs font-extrabold text-amber-800">${cs.scad}</div>
+                </button>
+                <button onclick="event.stopPropagation(); openDbWithFilter('${escapeHtml(macro)}','${escapeHtml(c.name)}','critico')" class="text-center rounded-lg py-1.5 bg-red-50/70 hover:bg-red-100 border border-red-200">
+                  <div class="text-[10px] text-red-700">Crit</div><div class="text-xs font-extrabold text-red-800">${cs.crit}</div>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('') || '<p class="text-xs text-slate-400 col-span-full">Nessun centro cottura in questa macro-area.</p>';
+
+        return `
+          <div class="card rounded-2xl overflow-hidden">
+            <div onclick="toggleMacroArea('${escapeHtml(macro)}')" class="px-4 py-3 bg-gradient-to-r from-blue-50 via-white to-emerald-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-blue-900">${isOpen ? '▾' : '▸'}</span>
+                <h3 class="font-extrabold text-base text-slate-900">${escapeHtml(macro)}</h3>
+                <span class="text-[11px] text-slate-500 font-semibold">${centers.length} centri</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" onclick="event.stopPropagation()">
+                <button onclick="openDbWithFilter('${escapeHtml(macro)}','','')" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-slate-300 text-slate-800 hover:bg-blue-50">Tot: ${ms.tot}</button>
+                <button onclick="openDbWithFilter('${escapeHtml(macro)}','','ok')" class="px-2 py-0.5 rounded-md text-[11px] font-bold pill-ok">Reg: ${ms.ok}</button>
+                <button onclick="openDbWithFilter('${escapeHtml(macro)}','','scadenza')" class="px-2 py-0.5 rounded-md text-[11px] font-bold pill-scad">Scad: ${ms.scad}</button>
+                <button onclick="openDbWithFilter('${escapeHtml(macro)}','','critico')" class="px-2 py-0.5 rounded-md text-[11px] font-bold pill-crit">Crit: ${ms.crit}</button>
+              </div>
+            </div>
+            <div class="${isOpen ? 'grid' : 'hidden'} p-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${centersHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onFilterMacroChange() {
+      syncSelects();
+      renderDatabase();
+    }
+
+    function resetDatabaseFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-macro').value = '';
+      syncSelects();
+      document.getElementById('filter-centro').value = '';
+      document.getElementById('filter-stato').value = '';
+      renderDatabase();
+    }
+
+    function getFilteredItems() {
       const q = (document.getElementById('filter-search')?.value || '').toLowerCase();
+      const m = document.getElementById('filter-macro')?.value || '';
       const c = document.getElementById('filter-centro')?.value || '';
       const s = document.getElementById('filter-stato')?.value || '';
-      return items.filter(i => {
+      return state.items.filter(i => {
+        if (m && getMacroOfCenter(i.centro) !== m) return false;
         if (c && i.centro !== c) return false;
         if (s && i.stato !== s) return false;
-        if (q && !(String(i.nome) + String(i.matricola) + String(i.categoria) + String(i.centro)).toLowerCase().includes(q)) return false;
+        if (q && !(i.nome + ' ' + i.matricola + ' ' + i.id + ' ' + i.centro + ' ' + i.categoria).toLowerCase().includes(q)) return false;
         return true;
       });
     }
 
     function renderDatabase() {
-      const grid = document.getElementById('db-grid');
-      if (!grid) return;
-      const filtered = getFilteredDatabaseItems();
-      grid.innerHTML = filtered.map(i => `
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex justify-between items-start gap-2 mb-2">
-              <span class="text-xs text-slate-400">${catIcon(i.categoria)} ${i.id} • ${i.categoria}</span>
-              ${badge(i.stato)}
-            </div>
-            <h3 class="font-semibold text-sm leading-snug">${i.nome}</h3>
-            <p class="text-xs text-slate-400 mt-1">${i.centro} • Matr. ${i.matricola}</p>
-          </div>
-          <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-800">
-            <span class="text-xs text-slate-400">Scad: ${i.prossima}</span>
-            <div class="flex items-center gap-1.5">
-              <button onclick="openDetail('${i.id}')" class="px-2.5 py-1 bg-slate-800 hover:bg-blue-600 rounded-lg text-xs transition">Scheda</button>
-              <button onclick="openEditModal('${i.id}')" class="px-2.5 py-1 bg-slate-800 hover:bg-amber-600 text-amber-200 hover:text-white border border-slate-700 rounded-lg text-xs transition">Modifica</button>
-              <button onclick="deleteEquipment('${i.id}')" class="px-2.5 py-1 bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-800/60 rounded-lg text-xs transition">Elimina</button>
-            </div>
-          </div>
-        </div>
-      `).join('') || '<p class="text-sm text-slate-400 col-span-full">Nessuna attrezzatura trovata.</p>';
-    }
+      const filtered = getFilteredItems();
+      const countBar = document.getElementById('db-count-bar');
+      if (countBar) countBar.textContent = `Visualizzate ${filtered.length} attrezzature su ${state.items.length} totali.`;
 
-    function openDetail(id) {
-      activeItemId = id;
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      document.getElementById('modal-title').textContent = item.nome;
-      document.getElementById('modal-sub').textContent = `${item.id} • ${item.centro} • Matr. ${item.matricola}`;
-      document.getElementById('modal-meta').innerHTML = `
-        <div><span class="text-slate-400 text-xs block">Categoria</span>${catIcon(item.categoria)} ${item.categoria}</div>
-        <div><span class="text-slate-400 text-xs block">Stato</span>${badge(item.stato)}</div>
-        <div><span class="text-slate-400 text-xs block">Prossima scadenza</span>${item.prossima}</div>
-        <div><span class="text-slate-400 text-xs block">Fonte</span>${item.fonte || 'Manuale'}</div>
-      `;
-      document.getElementById('modal-links').innerHTML = `
-        <a href="https://www.google.com/search?q=${encodeURIComponent('piano manutenzione ' + item.nome + ' attrezzatura cucina professionale')}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-500/40 transition">
-          🌐 Cerca piano manutenzione in rete per questa attrezzatura ↗
-        </a>
-      `;
-      const checklist = Array.isArray(item.checklist) ? item.checklist : [];
-      document.getElementById('modal-checklist').innerHTML = checklist.map((c, idx) => `
-        <label class="flex items-center gap-3 p-2.5 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer text-sm">
-          <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleCheck(${idx})" class="w-4 h-4 accent-blue-600">
-          <span class="${c.done ? 'line-through text-slate-500' : ''}">${c.task}</span>
-        </label>
-      `).join('');
-      document.getElementById('detail-modal').classList.remove('hidden');
-    }
-
-    function toggleCheck(idx) {
-      const item = items.find(i => i.id === activeItemId);
-      if (!item || !Array.isArray(item.checklist) || !item.checklist[idx]) return;
-      item.checklist[idx].done = !item.checklist[idx].done;
-      recalcStatus(item);
-      saveAll();
-      openDetail(activeItemId);
-      renderAll();
-    }
-
-    function closeModal() {
-      const el = document.getElementById('detail-modal');
-      if (el) el.classList.add('hidden');
-    }
-
-    function deleteEquipment(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      if (!confirm(`Vuoi eliminare definitivamente "${item.nome}" (${item.centro}) dal database?`)) return;
-      items = items.filter(i => i.id !== id);
-      if (activeItemId === id) {
-        activeItemId = null;
-        closeModal();
+      const tbody = document.getElementById('db-table-body');
+      if (tbody) {
+        tbody.innerHTML = filtered.map(i => {
+          const done = (i.checklist || []).filter(t => t.done).length;
+          const total = (i.checklist || []).length || 1;
+          const pct = Math.round((done / total) * 100);
+          return `
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                    ${i.photo ? `<img src="${i.photo}" class="w-full h-full object-contain" />` : `<span class="text-base">${catIcon(i.categoria)}</span>`}
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-900 text-sm">${escapeHtml(i.nome)}</div>
+                    <div class="text-[11px] text-slate-500">${escapeHtml(i.id)} • ${escapeHtml(i.categoria)} • Matr. ${escapeHtml(i.matricola)}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3 text-xs">
+                <div class="font-semibold text-slate-800">${escapeHtml(i.centro)}</div>
+                <div class="text-slate-500">${escapeHtml(getMacroOfCenter(i.centro))}</div>
+              </td>
+              <td class="py-3 px-3">${statusBadge(i.stato)}</td>
+              <td class="py-3 px-3 text-xs font-medium text-slate-700">${escapeHtml(i.prossima)}</td>
+              <td class="py-3 px-3 w-36">
+                <div class="flex justify-between text-[10px] text-slate-500 mb-1"><span>${done}/${total}</span><span>${pct}%</span></div>
+                <div class="w-full bg-slate-200 rounded-full h-1.5"><div class="bg-emerald-600 h-1.5 rounded-full" style="width:${pct}%"></div></div>
+              </td>
+              <td class="py-3 px-4 text-right whitespace-nowrap no-print">
+                <button onclick="openDetail('${escapeHtml(i.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 mr-1">Scheda</button>
+                <button onclick="deleteItem('${escapeHtml(i.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50">Elimina</button>
+              </td>
+            </tr>`;
+        }).join('') || '<tr><td colspan="6" class="py-8 text-center text-sm text-slate-400">Nessuna attrezzatura trovata con i filtri attuali.</td></tr>';
       }
-      saveAll();
+
+      const cards = document.getElementById('db-cards-mobile');
+      if (cards) {
+        cards.innerHTML = filtered.map(i => `
+          <div class="card rounded-2xl p-3.5 space-y-2">
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-[11px] text-slate-500 font-semibold">${catIcon(i.categoria)} ${escapeHtml(i.id)} • ${escapeHtml(i.centro)}</span>
+              ${statusBadge(i.stato)}
+            </div>
+            <div class="font-bold text-sm text-slate-900">${escapeHtml(i.nome)}</div>
+            <div class="text-xs text-slate-500">Matr. ${escapeHtml(i.matricola)} • Scad: ${escapeHtml(i.prossima)}</div>
+            <div class="flex justify-end gap-2 pt-1 border-t border-slate-100">
+              <button onclick="openDetail('${escapeHtml(i.id)}')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200">Scheda</button>
+              <button onclick="deleteItem('${escapeHtml(i.id)}')" class="px-3 py-1 rounded-lg text-xs font-semibold text-red-600">Elimina</button>
+            </div>
+          </div>`).join('') || '<p class="text-sm text-slate-400 text-center py-6">Nessuna attrezzatura trovata.</p>';
+      }
+    }
+
+    function renderAlerts() {
+      const alerts = state.items.filter(i => i.stato === 'critico' || i.stato === 'scadenza');
+      document.getElementById('alert-badge').textContent = alerts.length;
+      const box = document.getElementById('alerts-list');
+      if (!box) return;
+      box.innerHTML = alerts.map(i => `
+        <div class="card rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">${statusBadge(i.stato)} <span class="text-xs text-slate-500">${escapeHtml(i.centro)}</span></div>
+            <div class="font-bold text-sm text-slate-900">${escapeHtml(i.nome)}</div>
+            <div class="text-xs text-slate-500">Scadenza: ${escapeHtml(i.prossima)} • Matr. ${escapeHtml(i.matricola)}</div>
+          </div>
+          <button onclick="openDetail('${escapeHtml(i.id)}')" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">Apri</button>
+        </div>`).join('') || '<p class="text-sm text-slate-500 col-span-full">Nessun alert attivo.</p>';
+    }
+
+    function renderAll() {
+      const badge = document.getElementById('active-center-badge');
+      if (badge) badge.textContent = state.activeCenterName;
+      syncSelects();
+      renderDashboard();
+      renderDatabase();
+      renderAlerts();
+    }
+
+    function switchActiveCenter(name) {
+      if (!state.centers.some(c => c.name === name)) return;
+      state.activeCenterName = name;
+      saveState();
       renderAll();
+      loadProfileForm();
     }
-
-    function openEditModal(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      editingItemId = id;
-      document.getElementById('edit-id-label').textContent = `ID: ${item.id}`;
-      document.getElementById('edit-nome').value = item.nome;
-      document.getElementById('edit-categoria').value = item.categoria || 'Cottura';
-      document.getElementById('edit-centro').innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === item.centro ? 'selected' : ''}>${p.name}</option>`).join('');
-      document.getElementById('edit-matricola').value = item.matricola || '';
-      document.getElementById('edit-prossima').value = item.prossima || '';
-      document.getElementById('edit-stato').value = item.stato || 'ok';
-      closeModal();
-      document.getElementById('edit-modal').classList.remove('hidden');
-    }
-
-    function closeEditModal() {
-      editingItemId = null;
-      const el = document.getElementById('edit-modal');
-      if (el) el.classList.add('hidden');
-    }
-
-    function saveEditedEquipment() {
-      if (!editingItemId) return;
-      const idx = items.findIndex(i => i.id === editingItemId);
-      if (idx === -1) return;
-      const nome = document.getElementById('edit-nome').value.trim();
-      if (!nome) return alert('Inserisci il nome dell\'attrezzatura.');
-      items[idx] = {
-        ...items[idx],
-        nome,
-        categoria: document.getElementById('edit-categoria').value,
-        centro: document.getElementById('edit-centro').value,
-        matricola: document.getElementById('edit-matricola').value.trim() || items[idx].matricola,
-        prossima: document.getElementById('edit-prossima').value || items[idx].prossima,
-        stato: document.getElementById('edit-stato').value
-      };
-      saveAll();
-      closeEditModal();
-      renderAll();
-    }
-
-    function exportDatabaseCSV() {
-      const rows = getFilteredDatabaseItems();
-      const header = ['ID', 'Nome', 'Categoria', 'Centro', 'Matricola', 'Stato', 'Prossima Scadenza', 'Checklist Completate'];
-      const lines = [header.join(';')];
-      rows.forEach(i => {
-        const cl = Array.isArray(i.checklist) ? i.checklist : [];
-        const doneCount = cl.filter(t => t.done).length;
-        const vals = [i.id, i.nome, i.categoria, i.centro, i.matricola, i.stato, i.prossima, `${doneCount}/${cl.length}`]
-          .map(v => `"${String(v || '').replace(/"/g, '""')}"`);
-        lines.push(vals.join(';'));
-      });
-      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'cucinamaint-scamar-database.csv';
-      a.click();
-    }
-
-    function printDatabaseReport() {
-      const rows = getFilteredDatabaseItems();
-      const centroFiltro = document.getElementById('filter-centro')?.value || 'Tutti i centri';
-      const w = window.open('', '_blank');
-      if (!w) return alert('Consenti i popup per aprire il report stampabile/PDF.');
-      const html = `
-        <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><title>Report SCAMAR</title>
-        <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}h1{margin:0 0 6px}p{color:#475569;margin:0 0 18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9}</style>
-        </head><body>
-        <h1>CucinaMaint AI — Report Manutenzione SCAMAR</h1>
-        <p>Filtro centro: <strong>${centroFiltro}</strong> • Totale voci: <strong>${rows.length}</strong></p>
-        <table><thead><tr><th>ID</th><th>Attrezzatura</th><th>Centro</th><th>Matricola</th><th>Stato</th><th>Scadenza</th></tr></thead><tbody>
-        ${rows.map(i => `<tr><td>${i.id}</td><td>${i.nome}</td><td>${i.centro}</td><td>${i.matricola}</td><td>${i.stato}</td><td>${i.prossima}</td></tr>`).join('')}
-        </tbody></table><script>window.onload=()=>window.print();<\/script></body></html>`;
-      w.document.write(html);
-      w.document.close();
-    }
-
-    function switchProfileByIndex(idx) { if (profiles[idx]) switchProfile(profiles[idx].name); }
 
     function loadProfileForm() {
-      const sel = document.getElementById('profile-selector');
-      if (!sel) return;
-      sel.innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('');
-      const p = profiles.find(x => x.name === activeProfileName) || profiles[0];
-      document.getElementById('prof-name').value = p.name;
-      document.getElementById('prof-manager').value = p.manager || '';
-      document.getElementById('prof-address').value = p.address || '';
-      document.getElementById('prof-contact').value = p.contact || '';
-      document.getElementById('profile-feedback').textContent = '';
-      const sciaCb = document.getElementById('prof-scia-presente');
-      if (sciaCb) sciaCb.checked = p.sciaPresente !== false;
-      const sciaNote = document.getElementById('prof-scia-note');
-      if (sciaNote) sciaNote.value = p.sciaNote || '';
-      toggleSciaUI();
-      renderScia();
-      renderPlanimetria();
+      const c = state.centers.find(x => x.name === state.activeCenterName) || state.centers[0];
+      if (!c) return;
+      document.getElementById('profile-selector').value = c.name;
+      document.getElementById('prof-name').value = c.name;
+      document.getElementById('prof-macro').value = c.macro;
+      document.getElementById('prof-address').value = c.address || '';
+      document.getElementById('prof-manager').value = c.manager || '';
+      document.getElementById('prof-scia-present').checked = !!c.sciaPresent;
+      document.getElementById('prof-scia-reason').value = c.sciaReason || '';
+      document.getElementById('prof-scia-filename').textContent = c.sciaFileName || 'Nessun file allegato';
+      toggleSciaFields();
+      renderPlanPreview(c);
     }
 
-    function switchProfile(name) { activeProfileName = name; saveAll(); loadProfileForm(); renderAll(); }
+    function toggleSciaFields() {
+      const ok = document.getElementById('prof-scia-present').checked;
+      document.getElementById('scia-present-box').classList.toggle('hidden', !ok);
+      document.getElementById('scia-missing-box').classList.toggle('hidden', ok);
+      const st = document.getElementById('prof-scia-status');
+      st.textContent = ok ? 'SCIA Presente' : 'SCIA Assente';
+      st.className = 'text-xs font-bold px-2 py-0.5 rounded-full ' + (ok ? 'pill-ok' : 'pill-crit');
+    }
 
-    function saveProfile() {
-      const idx = profiles.findIndex(x => x.name === activeProfileName);
-      if (idx === -1) return;
-      const oldName = profiles[idx].name;
-      const newName = document.getElementById('prof-name').value.trim() || oldName;
-      const sciaPresente = document.getElementById('prof-scia-presente')?.checked !== false;
-      const sciaNote = (document.getElementById('prof-scia-note')?.value || '').trim();
-      if (!sciaPresente && !sciaNote) {
-        alert('Hai indicato che la SCIA non è presente: inserisci la motivazione nelle note SCIA prima di salvare.');
-        document.getElementById('prof-scia-note')?.focus();
-        return;
+    function saveCurrentProfile() {
+      const c = state.centers.find(x => x.name === state.activeCenterName);
+      if (!c) return;
+      const newName = document.getElementById('prof-name').value.trim();
+      if (!newName) return alert('Inserisci un nome valido per il centro.');
+      const sciaOk = document.getElementById('prof-scia-present').checked;
+      const reason = document.getElementById('prof-scia-reason').value.trim();
+      if (!sciaOk && !reason) return alert('Inserisci la motivazione obbligatoria per assenza SCIA.');
+
+      if (newName !== c.name) {
+        state.items.forEach(i => { if (i.centro === c.name) i.centro = newName; });
+        c.name = newName;
+        state.activeCenterName = newName;
       }
-      profiles[idx] = {
-        ...profiles[idx],
-        name: newName,
-        manager: document.getElementById('prof-manager').value.trim(),
-        address: document.getElementById('prof-address').value.trim(),
-        contact: document.getElementById('prof-contact').value.trim(),
-        sciaPresente,
-        sciaNote
-      };
-      if (newName !== oldName) {
-        items.forEach(i => { if (i.centro === oldName) i.centro = newName; });
-        activeProfileName = newName;
-      }
-      saveAll();
-      loadProfileForm();
+      c.macro = document.getElementById('prof-macro').value;
+      c.address = document.getElementById('prof-address').value.trim();
+      c.manager = document.getElementById('prof-manager').value.trim();
+      c.sciaPresent = sciaOk;
+      c.sciaReason = sciaOk ? '' : reason;
+
+      saveState();
       renderAll();
-      document.getElementById('profile-feedback').textContent = 'Profilo salvato.';
+      alert('Profilo centro salvato.');
     }
 
-    function addNewProfile() {
-      const name = prompt('Nome del nuovo centro cottura:');
-      if (!name || !name.trim()) return;
-      const clean = name.trim();
-      if (profiles.some(p => p.name.toLowerCase() === clean.toLowerCase())) return alert('Centro già esistente.');
-      profiles.push({ id: 'CC-' + (profiles.length + 1), name: clean, manager: 'Da assegnare', address: '', contact: '', color: 'from-slate-700 to-indigo-900', abbr: clean.slice(0,2).toUpperCase() });
-      activeProfileName = clean;
-      saveAll();
-      loadProfileForm();
-      renderAll();
-    }
-
-    function saveSettings() {
-      settings.proxyUrl = (document.getElementById('setting-proxy-url')?.value || '').trim();
-      settings.proxyToken = (document.getElementById('setting-proxy-token')?.value || '').trim();
-      settings.geminiKey = (document.getElementById('setting-gemini-key')?.value || '').trim();
-      settings.geminiModel = (document.getElementById('setting-gemini-model')?.value || '').trim() || 'gemini-2.5-flash';
-      saveAll();
-      const fb = document.getElementById('settings-feedback');
-      if (fb) fb.textContent = 'Salvato!';
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ profiles, activeProfileName, items }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'cucinamaint-scamar-backup.json';
-      a.click();
-    }
-
-    async function clearAppCache() {
-      try {
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(r => r.unregister()));
-        }
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-      } catch (_) {}
-      location.reload();
-    }
-
-    function resetDemoData() {
-      if (!confirm('Ripristinare profili e attrezzature demo SCAMAR?')) return;
-      profiles = DEFAULT_PROFILES.slice();
-      activeProfileName = DEFAULT_PROFILES[0].name;
-      items = DEFAULT_DATA.slice();
-      saveAll();
-      renderAll();
-    }
-
-    function compressImage(file, maxW = 1024, quality = 0.78) {
-      return new Promise((resolve) => {
+    function compressImage(file, maxW, quality) {
+      return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = (ev) => {
+        reader.onload = e => {
           const img = new Image();
           img.onload = () => {
             const scale = Math.min(1, maxW / img.width);
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
           };
-          img.src = ev.target.result;
+          img.onerror = reject;
+          img.src = e.target.result;
         };
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function handlePhotoUpload(e) {
-      const file = e.target.files && e.target.files[0];
+    async function handlePlanUpload(ev) {
+      const file = ev.target.files?.[0];
       if (!file) return;
-      const { dataUrl, base64 } = await compressImage(file);
-      uploadedPhotoBase64 = base64;
-      uploadedPhotoMime = 'image/jpeg';
-
-      document.getElementById('photo-preview-wrap').innerHTML = `
-        <img src="${dataUrl}" class="max-h-40 mx-auto rounded-xl object-contain border border-slate-700">
-        <div class="text-xs text-emerald-400">Foto pronta (ottimizzata)</div>
-      `;
-
-      if (settings.proxyUrl || settings.geminiKey) analyzePhotoInternally();
-      else showFallbackHypotheses('Foto caricata (nessun endpoint AI configurato) — scegli un\'ipotesi o apri Google Lens');
-    }
-
-    function showFallbackHypotheses(headerText) {
-      const suggestions = [
-        { nome: 'Armadio acciaio inox', categoria: 'Preparazione', confidenza: 'Riferimento cataloghi', checklist: DEFAULT_PLANS.ArmadioInox },
-        { nome: 'Forno Combi Professionale', categoria: 'Cottura', confidenza: 'Alternativa', checklist: DEFAULT_PLANS.Cottura },
-        { nome: 'Abbattitore di Temperatura', categoria: 'Refrigerazione', confidenza: 'Alternativa', checklist: DEFAULT_PLANS.Refrigerazione }
-      ];
-      renderHypotheses(suggestions, headerText);
-    }
-
-    function extractHypothesesFromPayload(data) {
-      if (Array.isArray(data?.ipotesi) && data.ipotesi.length) return data.ipotesi;
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const match = text.match(/\{[\s\S]*\}/);
-      if (!match) throw new Error('Risposta AI non leggibile');
-      const parsed = JSON.parse(match[0]);
-      const list = Array.isArray(parsed.ipotesi) ? parsed.ipotesi : [];
-      if (!list.length) throw new Error('Nessuna ipotesi restituita');
-      return list;
-    }
-
-    async function fetchWithTimeout(url, options, timeoutMs = 15000) {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const c = state.centers.find(x => x.name === state.activeCenterName);
+      if (!c) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
       try {
-        return await fetch(url, { ...options, signal: ctrl.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
-
-    async function analyzePhotoInternally() {
-      const box = document.getElementById('scan-result');
-      const usingProxy = Boolean(settings.proxyUrl);
-      box.innerHTML = `<div class="text-center space-y-2"><div class="text-3xl animate-pulse">🤖</div><div class="text-blue-400 text-sm">${usingProxy ? 'Ricerca e riconoscimento tramite proxy...' : 'Ricerca e riconoscimento con Gemini Vision...'}</div><div class="text-xs text-slate-500">Timeout automatico 15s</div></div>`;
-      const prompt = 'Identifica questa attrezzatura da cucina professionale (es. armadio acciaio inox, forno combi, abbattitore, lavastoviglie, frigo, cappa) facendo riferimento internamente ai cataloghi professionali Zanussi, Angelo Po, Chefline e Ristoattrezzature per determinare tipologia e piano di manutenzione appropriato. Non restituire URL o nomi di siti esterni. Restituisci SOLO JSON valido: {"ipotesi":[{"nome":"","categoria":"Cottura|Refrigerazione|Lavaggio|Aspirazione|Preparazione","matricola":"","confidenza":"Alta|Media|Bassa","checklist":["task1","task2","task3"]}]}';
-      try {
-        let data;
-        if (usingProxy) {
-          const headers = { 'Content-Type': 'application/json' };
-          if (settings.proxyToken) headers['Authorization'] = settings.proxyToken.startsWith('Bearer ') ? settings.proxyToken : `Bearer ${settings.proxyToken}`;
-          const res = await fetchWithTimeout(settings.proxyUrl, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              mimeType: uploadedPhotoMime,
-              imageBase64: uploadedPhotoBase64,
-              prompt,
-              model: settings.geminiModel || 'gemini-2.5-flash'
-            })
+        if (isPdf) {
+          if (file.size > 2.5 * 1024 * 1024) return alert('PDF troppo grande (massimo 2,5 MB).');
+          const dataUrl = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = rej;
+            r.readAsDataURL(file);
           });
-          if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
-          data = await res.json();
+          c.planData = dataUrl;
+          c.planName = file.name;
+          c.planType = 'pdf';
         } else {
-          const preferred = (settings.geminiModel || 'gemini-2.5-flash').trim();
-          const modelCandidates = [...new Set([preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-flash'])];
-          let lastErr = null;
-          let usedModel = preferred;
-          for (const modelName of modelCandidates) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
-            const res = await fetchWithTimeout(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [
-                    { text: prompt },
-                    { inline_data: { mime_type: uploadedPhotoMime, data: uploadedPhotoBase64 } }
-                  ]
-                }]
-              })
-            });
-            if (res.ok) {
-              data = await res.json();
-              usedModel = modelName;
-              lastErr = null;
-              break;
-            }
-            if (res.status === 404) {
-              lastErr = new Error(`Gemini HTTP 404 (${modelName})`);
-              continue;
-            }
-            throw new Error(`Gemini HTTP ${res.status} (${modelName})`);
-          }
-          if (!data) throw lastErr || new Error('Nessun modello Gemini disponibile (404)');
-          const list = extractHypothesesFromPayload(data);
-          renderHypotheses(list, `Ipotesi da Gemini Vision AI (${usedModel})`);
-          return;
+          c.planData = await compressImage(file, 1100, 0.75);
+          c.planName = file.name;
+          c.planType = 'image';
         }
-        const list = extractHypothesesFromPayload(data);
-        renderHypotheses(list, 'Ipotesi da Proxy Gemini Protetto');
-      } catch (err) {
-        const reason = err?.name === 'AbortError' ? 'timeout connessione' : (err?.message || 'errore rete/CORS');
-        showFallbackHypotheses(`Ricerca AI non completata (${reason}) — ipotesi locali pronte`);
+        saveState();
+        renderPlanPreview(c);
+        renderDashboard();
+      } catch (e) {
+        alert('Errore durante il caricamento della planimetria.');
+      } finally {
+        ev.target.value = '';
       }
     }
 
-    function renderHypotheses(list, title) {
-      currentHypotheses = list;
-      const box = document.getElementById('scan-result');
-      box.innerHTML = `
-        <div class="w-full space-y-3 text-left">
-          <div class="text-xs text-blue-400 font-semibold uppercase">${title}</div>
-          <div class="space-y-2">
-            ${list.map((h, idx) => `
-              <button onclick="selectHypothesis(${idx})" class="w-full text-left p-3 rounded-xl bg-slate-900 hover:bg-blue-600/20 border border-slate-700 hover:border-blue-500 transition flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="font-semibold text-sm truncate">${catIcon(h.categoria)} ${h.nome}</div>
-                  <div class="text-xs text-slate-400">${h.categoria}${h.matricola ? ' • Matr. ' + h.matricola : ''}</div>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 shrink-0">${h.confidenza || 'Scegli'}</span>
-              </button>
-            `).join('')}
+    function removePlanFile() {
+      const c = state.centers.find(x => x.name === state.activeCenterName);
+      if (!c) return;
+      c.planData = ''; c.planName = ''; c.planType = '';
+      saveState();
+      renderPlanPreview(c);
+      renderDashboard();
+    }
+
+    function renderPlanPreview(c) {
+      const viewer = document.getElementById('planimetria-viewer');
+      if (!viewer) return;
+      if (!c || !c.planData) {
+        viewer.innerHTML = '<p class="text-xs text-slate-400">Nessuna planimetria caricata.</p>';
+        return;
+      }
+      if (c.planType === 'pdf') {
+        viewer.innerHTML = `<div class="w-full space-y-2"><div class="text-xs font-semibold text-blue-800">PDF: ${escapeHtml(c.planName)}</div><iframe src="${c.planData}" class="w-full h-80 rounded-lg border border-slate-200"></iframe></div>`;
+      } else {
+        viewer.innerHTML = `<img src="${c.planData}" alt="Planimetria" class="max-h-96 w-auto object-contain rounded-lg" />`;
+      }
+    }
+
+    function handleSciaUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) return alert('File SCIA troppo grande (max 2 MB).');
+      const c = state.centers.find(x => x.name === state.activeCenterName);
+      if (!c) return;
+      const r = new FileReader();
+      r.onload = () => {
+        c.sciaFile = r.result;
+        c.sciaFileName = file.name;
+        document.getElementById('prof-scia-filename').textContent = file.name;
+        saveState();
+      };
+      r.readAsDataURL(file);
+    }
+
+    function removeSciaFile() {
+      const c = state.centers.find(x => x.name === state.activeCenterName);
+      if (!c) return;
+      c.sciaFile = ''; c.sciaFileName = '';
+      document.getElementById('prof-scia-filename').textContent = 'Nessun file allegato';
+      saveState();
+    }
+
+    function openDetail(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      state.currentDetailId = id;
+      document.getElementById('detail-id').textContent = item.id + ' • ' + item.categoria;
+      document.getElementById('detail-title').textContent = item.nome;
+      document.getElementById('detail-meta').textContent = `${item.centro} (${getMacroOfCenter(item.centro)}) • Matr. ${item.matricola} • Scad: ${item.prossima}`;
+      const badge = document.getElementById('detail-badge');
+      badge.outerHTML = `<span id="detail-badge">${statusBadge(item.stato)}</span>`;
+      const pbox = document.getElementById('detail-photo-box');
+      pbox.innerHTML = item.photo
+        ? `<img src="${item.photo}" alt="Foto" class="w-full h-full object-contain" />`
+        : '<span class="text-[10px] text-slate-400 text-center px-1">Nessuna foto</span>';
+      renderDetailChecklist(item);
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function renderDetailChecklist(item) {
+      const box = document.getElementById('detail-checklist');
+      box.innerHTML = (item.checklist || []).map((t, idx) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-blue-50/40 cursor-pointer">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleChecklist(${idx})" class="mt-0.5 w-4 h-4 accent-emerald-600" />
+          <div class="text-xs leading-relaxed ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">
+            ${t.freq ? `<span class="freq-badge ${freqClass(t.freq)} mr-1.5">${escapeHtml(t.freq)}</span>` : ''}
+            ${escapeHtml(t.task)}
           </div>
-
-        </div>
-      `;
+        </label>`).join('');
     }
 
-    function selectHypothesis(idx) {
-      const h = currentHypotheses[idx];
-      if (!h) return;
-      renderScanCandidate({
-        nome: h.nome,
-        categoria: h.categoria || 'Cottura',
-        matricola: h.matricola || ('SN-' + Math.floor(1000 + Math.random() * 9000)),
-        summary: 'Ipotesi confermata. Verifica il modello sui 4 siti qui sotto e assegna il centro cottura prima di salvare.',
-        links: buildSiteLinks(h.nome),
-        checklist: h.checklist || DEFAULT_PLANS[h.categoria] || DEFAULT_PLANS.Cottura
-      }, 'Ipotesi selezionata');
+    function toggleChecklist(idx) {
+      const item = state.items.find(i => i.id === state.currentDetailId);
+      if (!item || !item.checklist[idx]) return;
+      item.checklist[idx].done = !item.checklist[idx].done;
+      saveState();
+      renderDetailChecklist(item);
+      renderDatabase();
     }
 
-    function quickCategory(label, cat) {
-      renderScanCandidate({
-        nome: label,
-        categoria: cat,
-        matricola: 'SN-' + Math.floor(1000 + Math.random() * 9000),
-        summary: `Ricerca rapida per "${label}" su Google Lens e sui 4 siti selezionati.`,
-        links: buildSiteLinks(label),
-        checklist: DEFAULT_PLANS[cat] || DEFAULT_PLANS.Cottura
-      }, 'Categoria rapida');
+    function regenerateCurrentPlan() {
+      const item = state.items.find(i => i.id === state.currentDetailId);
+      if (!item) return;
+      item.checklist = getSmartMaintenancePlan(item.nome, item.categoria);
+      saveState();
+      renderDetailChecklist(item);
+      renderDatabase();
     }
 
-    function searchEquipmentOnline() {
-      const query = document.getElementById('web-query').value.trim();
-      const matricola = document.getElementById('scan-matricola').value.trim() || 'SN-' + Math.floor(1000 + Math.random() * 9000);
-      const categoria = document.getElementById('scan-categoria').value;
-      if (!query) return alert('Inserisci un nome, marca o codice.');
-      renderScanCandidate({
-        nome: query,
-        categoria,
-        matricola,
-        summary: `Riscontri mirati pronti sui siti selezionati per "${query}".`,
-        links: buildSiteLinks(query),
-        checklist: DEFAULT_PLANS[categoria] || DEFAULT_PLANS.Cottura
-      }, 'Ricerca mirata sui 4 siti');
+    async function handleEquipmentPhotoUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const item = state.items.find(i => i.id === state.currentDetailId);
+      if (!item) return;
+      try {
+        item.photo = await compressImage(file, 600, 0.75);
+        saveState();
+        openDetail(item.id);
+        renderDatabase();
+      } catch (e) {
+        alert('Errore nel caricamento della foto.');
+      } finally {
+        ev.target.value = '';
+      }
     }
 
-    function renderScanCandidate(cand, fonte) {
-      const links = cand.links && cand.links.length ? cand.links : buildSiteLinks(cand.nome);
-      lastCandidate = { ...cand, links };
-      document.getElementById('scan-result').innerHTML = `
-        <div class="w-full space-y-3 text-left">
-          <div class="text-xs text-emerald-400 font-semibold uppercase">✓ ${fonte}</div>
-          <div class="font-bold text-base">${cand.nome}</div>
-          <div class="text-xs text-slate-400">Categoria: ${cand.categoria} • Matricola: ${cand.matricola}</div>
-          <p class="text-xs text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 leading-relaxed">${cand.summary || ''}</p>
-          <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1.5">
-            <div class="text-xs font-semibold text-slate-300">Piano di manutenzione proposto:</div>
-            <ul class="text-xs text-slate-400 list-disc pl-4 space-y-1">
-              ${(cand.checklist || ['Controllo generale']).map(t => `<li>${t}</li>`).join('')}
-            </ul>
-          </div>
-          <div>
-            <label class="text-xs text-slate-400 block mb-1">Assegna a centro cottura</label>
-            <select id="scan-target-centro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm">
-              ${profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('')}
-            </select>
-          </div>
-          <button onclick="saveScannedCandidate()" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-semibold">Salva nel Database</button>
-        </div>
-      `;
+    function removeEquipmentPhoto() {
+      const item = state.items.find(i => i.id === state.currentDetailId);
+      if (!item) return;
+      item.photo = '';
+      saveState();
+      openDetail(item.id);
+      renderDatabase();
     }
 
-    function saveScannedCandidate() {
-      const cand = lastCandidate;
-      if (!cand) return;
-      const centro = document.getElementById('scan-target-centro').value;
-      const id = 'EQ-' + (101 + items.length);
-      items.unshift({
-        id,
-        nome: cand.nome,
-        categoria: cand.categoria || 'Cottura',
-        centro,
-        matricola: cand.matricola || 'SN-AUTO',
-        stato: 'scadenza',
-        prossima: '2027-01-25',
-        fonte: 'Scanner AI (Cataloghi interni)',
-        checklist: (cand.checklist || ['Controllo generale']).map(t => ({ task: t, done: false }))
-      });
-      saveAll();
-      showTab('database');
-    }
-
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-    let deferredPrompt;
-    const btnInstall = document.getElementById('btn-installa');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (btnInstall) btnInstall.style.display = 'block';
-    });
-    if (btnInstall) {
-      btnInstall.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') btnInstall.style.display = 'none';
-        deferredPrompt = null;
-      });
-    }
-
-
-    function inferCategoryFromName(name) {
-      const n = String(name || '').toLowerCase();
-      if (/forno|combi|cuoci|friggitr|piastra|fornello|cucina|brace|griglia/.test(n)) return 'Cottura';
-      if (/frigo|abbattit|congelat|freezer|cella|tavolo refrig|ghiaccio/.test(n)) return 'Refrigerazione';
-      if (/lavastov|lavabicch|lavapiatti|lavapentole/.test(n)) return 'Lavaggio';
-      if (/cappa|aspiraz|estrattor/.test(n)) return 'Aspirazione';
-      if (/armadio/.test(n) && /inox|acciaio/.test(n)) return 'ArmadioInox';
-      return 'Preparazione';
+    function deleteItem(id) {
+      if (!confirm('Eliminare questa attrezzatura?')) return;
+      state.items = state.items.filter(i => i.id !== id);
+      saveState();
+      renderAll();
     }
 
     function openImportModal() {
-      const sel = document.getElementById('import-centro');
-      if (sel) {
-        sel.innerHTML = profiles.map(p => `<option value="${p.name}" ${p.name === activeProfileName ? 'selected' : ''}>${p.name}</option>`).join('');
-      }
-      const fb = document.getElementById('import-feedback');
-      if (fb) fb.textContent = '';
+      syncSelects();
+      document.getElementById('import-textarea').value = '';
       document.getElementById('import-modal').classList.remove('hidden');
     }
 
-    function closeImportModal() {
-      const el = document.getElementById('import-modal');
-      if (el) el.classList.add('hidden');
-    }
-
-    function loadSampleImport() {
-      document.getElementById('import-textarea').value = [
-        'Forno Combi 10 teglie;Cottura;FOR-101;2027-02-15',
-        'Abbattitore rapido 5 teglie;Refrigerazione;ABB-202;2027-01-30',
-        'Lavastoviglie a capotta;Lavaggio;LAV-303;2027-03-10',
-        'Armadio acciaio inox 2 ante;Preparazione;ARM-404;2027-04-01',
-        'Cappa aspirante con filtri labirinto;Aspirazione;CAP-505;2027-01-20'
-      ].join('\n');
-    }
-
-    function handleImportFile(e) {
-      const file = e.target.files && e.target.files[0];
+    function handleImportFile(ev) {
+      const file = ev.target.files?.[0];
       if (!file) return;
-      const nameLower = file.name.toLowerCase();
-      const isExcel = nameLower.endsWith('.xlsx') || nameLower.endsWith('.xls');
-      const fb = document.getElementById('import-feedback');
-
-      if (isExcel) {
-        if (typeof XLSX === 'undefined') {
-          alert('Libreria Excel non ancora caricata. Ricarica la pagina o usa il formato CSV.');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const data = new Uint8Array(ev.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-            const csvLines = rows
-              .filter(r => Array.isArray(r) && r.some(cell => String(cell).trim() !== ''))
-              .map(r => r.map(cell => String(cell).trim()).join(';'));
-            document.getElementById('import-textarea').value = csvLines.join('\n');
-            if (fb) fb.textContent = `Excel "${file.name}" letto (${csvLines.length} righe dal foglio "${workbook.SheetNames[0]}"). Premi "Importa e genera piani".`;
-          } catch (err) {
-            alert('Errore lettura file Excel: ' + (err?.message || err));
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          if (/\.csv$|\.txt$/i.test(file.name)) {
+            document.getElementById('import-textarea').value = e.target.result;
+          } else {
+            const wb = XLSX.read(e.target.result, { type: 'array' });
+            const sheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+            document.getElementById('import-textarea').value = rows
+              .filter(r => r && r.some(cell => String(cell).trim()))
+              .map(r => r.join(';'))
+              .join('\n');
           }
-        };
-        reader.readAsArrayBuffer(file);
-      } else {
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById('import-textarea').value = String(reader.result || '');
-          if (fb) fb.textContent = `File caricato: ${file.name}. Premi "Importa e genera piani".`;
-        };
-        reader.readAsText(file, 'UTF-8');
-      }
-    }
-
-    function isJustNumberOrCode(str) {
-      const s = String(str || '').trim();
-      return !s || /^\d+([.,]\d+)?$/.test(s) || /^(id|cod|n\.?|nr\.?|pos\.?)$/i.test(s) || s.length < 3;
-    }
-
-    function getSmartMaintenancePlan(fullText, fallbackCat) {
-      const t = String(fullText || '').toLowerCase();
-      if (/affettatric/.test(t)) return ['Pulizia e sanificazione lama e vela', 'Affilatura periodica lama', 'Controllo affilatoio e interruttore di sicurezza', 'Lubrificazione carrello scorrevole'];
-      if (/forno|combi/.test(t)) return ['Lavaggio automatico/manuale camera di cottura', 'Decalcificazione generatore di vapore', 'Pulizia e controllo guarnizione porta', 'Verifica sonde e taratura termostato'];
-      if (/abbattitor/.test(t)) return ['Pulizia condensatore ad aria', 'Sanificazione camera interna e sonda al cuore', 'Controllo guarnizioni magnetiche', 'Verifica cicli di abbattimento positivo/negativo'];
-      if (/frigo|congelat|freezer|cella|tavolo refrig/.test(t)) return ['Pulizia griglia e condensatore', 'Controllo temperatura e taratura sonde', 'Verifica integrità guarnizioni porta', 'Pulizia scarico condensa'];
-      if (/lavastov|lavabicch|lavapiatti|lavapentole/.test(t)) return ['Pulizia filtri vasca e bracci rotanti', 'Controllo dosatori detergente/brillantante', 'Decalcificazione resistenze e ugelli', 'Ispezione valvola di scarico'];
-      if (/cappa|aspiraz|estrattor/.test(t)) return ['Sgrassaggio e lavaggio filtri a labirinto', 'Pulizia canalizzazione e plenum', 'Controllo cinghie e motore aspirazione', 'Verifica scarico condensa grassi'];
-      if (/armadio/.test(t) && /inox|acciaio/.test(t)) return ['Sanificazione ripiani e pareti interne/esterne inox', 'Controllo cerniere, serrature e chiusure ante', 'Verifica livellamento piedini e assenza ossidazioni'];
-      if (/friggitr/.test(t)) return ['Sostituzione e filtraggio olio', 'Pulizia vasche e resistenze/bruciatori', 'Verifica termostato di sicurezza', 'Controllo coperchi e cestelli'];
-      if (/cuocipasta|bollitore|pentola/.test(t)) return ['Decalcificazione vasca e scarico', 'Controllo rubinetto carico/scarico acqua', 'Verifica resistenze o bruciatori gas', 'Pulizia cestelli inox'];
-      if (/impastatric|planetari|mixer|cutter|tritacarne/.test(t)) return ['Smontaggio e sanificazione parti a contatto', 'Controllo microinterruttori di sicurezza', 'Verifica usura lame/fruste/ingranaggi', 'Controllo cavo e pulsantiera'];
-      return DEFAULT_PLANS[fallbackCat] || DEFAULT_PLANS.Preparazione;
+        } catch (err) {
+          alert('Errore lettura file: ' + err.message);
+        }
+      };
+      if (/\.csv$|\.txt$/i.test(file.name)) reader.readAsText(file);
+      else reader.readAsArrayBuffer(file);
     }
 
     function processImportList() {
-      const raw = (document.getElementById('import-textarea')?.value || '').trim();
+      const raw = document.getElementById('import-textarea').value.trim();
       if (!raw) return alert('Inserisci o carica almeno una riga.');
-      const centro = document.getElementById('import-centro')?.value || activeProfileName;
+      const centro = document.getElementById('import-centro').value || state.activeCenterName;
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let added = 0;
 
@@ -1404,346 +1133,132 @@
         const sep = line.includes(';') ? ';' : (line.includes('\t') ? '\t' : ',');
         const parts = line.split(sep).map(p => p.trim().replace(/^"|"$/g, '')).filter(Boolean);
         if (!parts.length) return;
-
-        // Salta righe di intestazione
-        if (idx === 0 && parts.some(p => /^(nome|descrizione|attrezzatura|modello|articolo|voce)$/i.test(p))) return;
-
-        // Rimuove eventuali colonne iniziali che sono solo numeri (es. N°, Qty, Pos.)
-        let meaningfulParts = parts.filter(p => !isJustNumberOrCode(p));
-        if (!meaningfulParts.length) meaningfulParts = parts;
-
-        // Prende TUTTO il testo descrittivo della riga (non solo il numero!)
-        const fullText = meaningfulParts.join(' — ');
-        const nome = fullText;
-
-        const inferred = inferCategoryFromName(fullText);
-        const categoria = inferred === 'ArmadioInox' ? 'Preparazione' : inferred;
-        const planTasks = getSmartMaintenancePlan(fullText, categoria);
-
-        // Se la prima cella era un codice/numero lo usiamo come riferimento matricola/ID
-        const firstPart = parts[0];
-        const matricola = (/^\d+$/.test(firstPart) ? 'POS-' + firstPart : (parts.find(p => /^[A-Z0-9\-]{5,}$/i.test(p) && p !== nome) || ('IMP-' + Math.floor(1000 + Math.random() * 9000))));
+        if (idx === 0 && parts.some(p => /^(nome|descrizione|attrezzatura|modello|articolo)$/i.test(p))) return;
+        const nome = parts.filter(p => !/^\d+$/.test(p)).join(' — ') || parts[0];
+        const cat = inferCategory(nome);
         const dateMatch = line.match(/\b(\d{4}-\d{2}-\d{2})\b/);
-        const prossima = dateMatch ? dateMatch[1] : '2027-02-28';
-
-        items.unshift({
-          id: 'EQ-' + Date.now().toString().slice(-6) + '-' + (added + 1),
+        state.items.unshift({
+          id: 'EQ-' + Date.now().toString().slice(-5) + '-' + (added + 1),
           nome,
-          categoria,
+          categoria: cat,
           centro,
-          matricola,
+          matricola: 'IMP-' + Math.floor(1000 + Math.random() * 9000),
           stato: 'scadenza',
-          prossima,
-          fonte: 'Importazione elenco',
-          checklist: planTasks.map(t => ({ task: t, done: false }))
+          prossima: dateMatch ? dateMatch[1] : '2027-06-30',
+          photo: '',
+          checklist: getSmartMaintenancePlan(nome, cat)
         });
         added++;
       });
 
-      if (!added) return alert('Nessuna attrezzatura valida trovata nelle righe inserite.');
-      saveAll();
-      closeImportModal();
-      showTab('database');
-      const elSearch = document.getElementById('filter-search');
-      const elCentro = document.getElementById('filter-centro');
-      const elStato = document.getElementById('filter-stato');
-      if (elSearch) elSearch.value = '';
-      if (elStato) elStato.value = '';
-      if (elCentro) elCentro.value = centro;
+      if (!added) return alert('Nessuna attrezzatura valida trovata.');
+      saveState();
+      closeModal('import-modal');
+      openDbWithFilter('', centro, '');
+      alert(`Importate ${added} attrezzature in "${centro}" con piani HACCP generati.`);
+    }
+
+    function openNewCenterModal() {
+      syncSelects();
+      document.getElementById('new-center-name').value = '';
+      document.getElementById('new-center-address').value = '';
+      document.getElementById('new-center-modal').classList.remove('hidden');
+    }
+
+    function createNewCenter() {
+      const name = document.getElementById('new-center-name').value.trim();
+      const macro = document.getElementById('new-center-macro').value;
+      const address = document.getElementById('new-center-address').value.trim();
+      if (!name) return alert('Inserisci il nome del centro.');
+      if (state.centers.some(c => c.name.toLowerCase() === name.toLowerCase())) return alert('Esiste già un centro con questo nome.');
+      state.centers.push({ id: 'c-' + Date.now(), name, macro, address, manager: '', sciaPresent: true, sciaFile: '', sciaFileName: '', sciaReason: '', planData: '', planName: '', planType: '' });
+      state.activeCenterName = name;
+      state.expandedMacros[macro] = true;
+      saveState();
+      closeModal('new-center-modal');
       renderAll();
-      alert(`Importate ${added} attrezzature in "${centro}" con piano di manutenzione generato.`);
-    }
-
-    function renderPlanimetria() {
-      const box = document.getElementById('planimetria-viewer');
-      if (!box) return;
-      const p = profiles.find(x => x.name === activeProfileName);
-      if (!p || !p.planimetria) {
-        box.innerHTML = '<div class="text-center text-slate-500 text-xs">Nessuna planimetria caricata per <strong>' + activeProfileName + '</strong>.</div>';
-        return;
-      }
-      if (p.planimetriaType === 'application/pdf') {
-        box.innerHTML = `
-          <div class="w-full space-y-2 text-center">
-            <div class="text-xs text-emerald-400">PDF caricato: ${p.planimetriaName || 'planimetria.pdf'}</div>
-            <iframe src="${p.planimetria}" class="w-full h-96 rounded-xl border border-slate-700 bg-white"></iframe>
-            <a href="${p.planimetria}" download="${p.planimetriaName || 'planimetria.pdf'}" class="inline-block text-xs text-blue-400 hover:underline">Scarica PDF</a>
-          </div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="w-full space-y-2 text-center">
-            <div class="text-xs text-emerald-400">Planimetria attiva: ${p.planimetriaName || 'planimetria.jpg'}</div>
-            <img src="${p.planimetria}" alt="Planimetria ${activeProfileName}" class="max-h-[460px] mx-auto rounded-xl border border-slate-700 object-contain">
-          </div>
-        `;
-      }
-    }
-
-    async function handlePlanimetriaUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const idx = profiles.findIndex(x => x.name === activeProfileName);
-      if (idx === -1) return;
-
-      try {
-        if (file.type === 'application/pdf') {
-          if (file.size > 2.5 * 1024 * 1024) {
-            return alert('Il PDF supera 2,5 MB: per il salvataggio locale nel browser carica una versione più leggera o convertilo in JPG/PNG.');
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            profiles[idx].planimetria = reader.result;
-            profiles[idx].planimetriaType = 'application/pdf';
-            profiles[idx].planimetriaName = file.name;
-            saveAll();
-            renderPlanimetria();
-          };
-          reader.readAsDataURL(file);
-        } else {
-          const { dataUrl } = await compressImage(file, 1400, 0.8);
-          profiles[idx].planimetria = dataUrl;
-          profiles[idx].planimetriaType = 'image/jpeg';
-          profiles[idx].planimetriaName = file.name;
-          saveAll();
-          renderPlanimetria();
-        }
-      } catch (err) {
-        alert('Errore nel caricamento della planimetria: ' + (err?.message || 'spazio browser esaurito'));
-      }
-    }
-
-    function removePlanimetria() {
-      const idx = profiles.findIndex(x => x.name === activeProfileName);
-      if (idx === -1 || !profiles[idx].planimetria) return;
-      if (!confirm(`Rimuovere la planimetria di "${activeProfileName}"?`)) return;
-      delete profiles[idx].planimetria;
-      delete profiles[idx].planimetriaType;
-      delete profiles[idx].planimetriaName;
-      saveAll();
-      renderPlanimetria();
-    }
-
-
-    function openCenterProfileByIndex(idx) {
-      if (!profiles[idx]) return;
-      activeProfileName = profiles[idx].name;
-      saveAll();
-      showTab('profile');
     }
 
     function openDeleteCentersModal() {
-      const listEl = document.getElementById('delete-centers-list');
-      if (!listEl) return;
-      const selectAllCb = document.getElementById('select-all-centers-cb');
-      if (selectAllCb) selectAllCb.checked = false;
-
-      if (!profiles.length) {
-        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Nessun centro disponibile.</p>';
-      } else {
-        listEl.innerHTML = profiles.map((p, idx) => {
-          const count = items.filter(i => i.centro === p.name).length;
-          return `
-            <label class="flex items-center justify-between gap-3 p-3 bg-slate-950 border border-slate-800 rounded-xl cursor-pointer hover:border-red-500/50 text-sm">
-              <div class="flex items-center gap-3 min-w-0">
-                <input type="checkbox" class="del-center-cb w-4 h-4 accent-red-600 rounded" data-index="${idx}" onchange="updateSelectedCentersCount()">
-                <div class="min-w-0">
-                  <div class="font-medium truncate">${p.name}</div>
-                  <div class="text-xs text-slate-400 truncate">${count} attrezzature associate</div>
-                </div>
-              </div>
-              ${p.name === activeProfileName ? '<span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">Attivo</span>' : ''}
-            </label>
-          `;
-        }).join('');
-      }
-      updateSelectedCentersCount();
+      const list = document.getElementById('delete-centers-list');
+      document.getElementById('select-all-centers').checked = false;
+      list.innerHTML = state.centers.map(c => {
+        const cnt = state.items.filter(i => i.centro === c.name).length;
+        return `
+          <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-red-50/40 cursor-pointer">
+            <span class="flex items-center gap-2 text-sm font-semibold text-slate-800">
+              <input type="checkbox" value="${escapeHtml(c.name)}" class="del-center-cb w-4 h-4 accent-red-600" />
+              ${escapeHtml(c.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(c.macro)})</span>
+            </span>
+            <span class="text-xs text-slate-500">${cnt} attr.</span>
+          </label>`;
+      }).join('');
       document.getElementById('delete-centers-modal').classList.remove('hidden');
     }
 
-    function closeDeleteCentersModal() {
-      const el = document.getElementById('delete-centers-modal');
-      if (el) el.classList.add('hidden');
-    }
-
     function toggleSelectAllCenters(checked) {
-      document.querySelectorAll('.del-center-cb').forEach(cb => { cb.checked = checked; });
-      updateSelectedCentersCount();
+      document.querySelectorAll('.del-center-cb').forEach(cb => cb.checked = checked);
     }
 
-    function updateSelectedCentersCount() {
-      const all = document.querySelectorAll('.del-center-cb');
-      const checked = document.querySelectorAll('.del-center-cb:checked');
-      const countEl = document.getElementById('selected-centers-count');
-      if (countEl) countEl.textContent = `${checked.length} selezionati`;
-      const selectAllCb = document.getElementById('select-all-centers-cb');
-      if (selectAllCb) selectAllCb.checked = all.length > 0 && checked.length === all.length;
-    }
-
-    function confirmDeleteSelectedCenters() {
-      const checked = Array.from(document.querySelectorAll('.del-center-cb:checked'));
-      if (!checked.length) return alert('Seleziona almeno un centro cottura da eliminare.');
-      const namesToDelete = checked.map(cb => profiles[Number(cb.dataset.index)]?.name).filter(Boolean);
-      const countEquip = items.filter(i => namesToDelete.includes(i.centro)).length;
-      if (!confirm(`Vuoi eliminare definitivamente ${namesToDelete.length} centro/i (${namesToDelete.join(', ')}) e le relative ${countEquip} attrezzature?`)) return;
-
-      profiles = profiles.filter(p => !namesToDelete.includes(p.name));
-      items = items.filter(i => !namesToDelete.includes(i.centro));
-
-      if (!profiles.length) {
-        profiles = [{ id: 'CC-1', name: 'Centro Principale', manager: 'Da assegnare', address: '', contact: '', color: 'from-slate-700 to-blue-900', abbr: 'CP' }];
-      }
-      if (!profiles.some(p => p.name === activeProfileName)) {
-        activeProfileName = profiles[0].name;
-      }
-
-      saveAll();
-      closeDeleteCentersModal();
-      const elCentro = document.getElementById('filter-centro');
-      if (elCentro && namesToDelete.includes(elCentro.value)) {
-        elCentro.value = '';
-      }
+    function confirmDeleteCenters() {
+      const toDel = [...document.querySelectorAll('.del-center-cb:checked')].map(cb => cb.value);
+      if (!toDel.length) return alert('Seleziona almeno un centro.');
+      if (!confirm(`Eliminare ${toDel.length} centri e le relative attrezzature?`)) return;
+      state.centers = state.centers.filter(c => !toDel.includes(c.name));
+      state.items = state.items.filter(i => !toDel.includes(i.centro));
+      if (!state.centers.length) state.centers = structuredClone(DEFAULT_CENTERS);
+      if (!state.centers.some(c => c.name === state.activeCenterName)) state.activeCenterName = state.centers[0].name;
+      saveState();
+      closeModal('delete-centers-modal');
+      resetDatabaseFilters();
       renderAll();
-      renderDatabase();
     }
 
-
-    function openDatabaseFiltered(statoFilter) {
-      showTab('database');
-      const onlyActive = document.getElementById('scope-only-active')?.checked;
-      const mappedStato = statoFilter === 'scaduto' ? 'critico' : (statoFilter || '');
-      const elCentro = document.getElementById('filter-centro');
-      if (elCentro) elCentro.value = onlyActive ? activeProfileName : '';
-      const elStato = document.getElementById('filter-stato');
-      if (elStato) elStato.value = mappedStato;
-      const elSearch = document.getElementById('filter-search');
-      if (elSearch) elSearch.value = '';
-      renderDatabase();
+    function exportCSV() {
+      const rows = [['ID', 'Macro-Area', 'Centro', 'Nome', 'Categoria', 'Matricola', 'Stato', 'Prossima Scadenza']];
+      getFilteredItems().forEach(i => rows.push([i.id, getMacroOfCenter(i.centro), i.centro, i.nome, i.categoria, i.matricola, i.stato, i.prossima]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'cucinamaint-scamar-v18.0.csv';
+      a.click();
     }
 
-    function addNewProfileAndOpen() {
-      const prev = activeProfileName;
-      addNewProfile();
-      if (activeProfileName !== prev) {
-        showTab('profile');
-      }
+    function saveSettings() {
+      state.settings.geminiKey = document.getElementById('setting-gemini-key').value.trim();
+      state.settings.geminiModel = document.getElementById('setting-gemini-model').value.trim() || 'gemini-2.5-flash';
+      saveState();
+      alert('Impostazioni salvate.');
     }
 
-    function toggleSciaUI() {
-      const cb = document.getElementById('prof-scia-presente');
-      const lbl = document.getElementById('prof-scia-status-label');
-      const uploadBox = document.getElementById('scia-upload-box');
-      const noteEl = document.getElementById('prof-scia-note');
-      const presente = cb ? cb.checked : true;
-      if (lbl) {
-        lbl.textContent = presente ? 'SCIA Presente' : 'SCIA Non presente';
-        lbl.className = presente ? 'text-emerald-400' : 'text-amber-400';
-      }
-      if (uploadBox) {
-        uploadBox.classList.toggle('opacity-50', !presente);
-      }
-      if (noteEl) {
-        noteEl.placeholder = presente
-          ? 'Note opzionali sulla SCIA (es. numero protocollo, data presentazione...)'
-          : 'OBBLIGATORIO: indica la motivazione per cui la SCIA non è presente...';
-      }
+    function resetDemoData() {
+      if (!confirm('Ripristinare i dati demo iniziali SCAMAR?')) return;
+      state.centers = structuredClone(DEFAULT_CENTERS);
+      state.items = structuredClone(DEFAULT_ITEMS);
+      state.activeCenterName = 'Milano';
+      saveState();
+      renderAll();
     }
 
-    function renderScia() {
-      const box = document.getElementById('scia-viewer');
-      if (!box) return;
-      const p = profiles.find(x => x.name === activeProfileName);
-      if (!p || !p.sciaFile) {
-        box.innerHTML = '<div class="text-center text-slate-500 text-xs">Nessun file SCIA caricato per <strong>' + activeProfileName + '</strong>.</div>';
-        return;
+    async function clearCacheAndReload() {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
       }
-      if (p.sciaFileType === 'application/pdf') {
-        box.innerHTML = `
-          <div class="w-full space-y-2 text-center">
-            <div class="text-xs text-emerald-400">SCIA PDF caricata: ${p.sciaFileName || 'scia.pdf'}</div>
-            <iframe src="${p.sciaFile}" class="w-full h-80 rounded-xl border border-slate-700 bg-white"></iframe>
-            <a href="${p.sciaFile}" download="${p.sciaFileName || 'scia.pdf'}" class="inline-block text-xs text-blue-400 hover:underline">Scarica SCIA PDF</a>
-          </div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="w-full space-y-2 text-center">
-            <div class="text-xs text-emerald-400">SCIA caricata: ${p.sciaFileName || 'scia.jpg'}</div>
-            <img src="${p.sciaFile}" alt="SCIA ${activeProfileName}" class="max-h-[380px] mx-auto rounded-xl border border-slate-700 object-contain">
-          </div>
-        `;
-      }
+      location.reload(true);
     }
 
-    async function handleSciaUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const idx = profiles.findIndex(x => x.name === activeProfileName);
-      if (idx === -1) return;
-
-      try {
-        if (file.type === 'application/pdf') {
-          if (file.size > 2.5 * 1024 * 1024) {
-            return alert("Il PDF supera 2,5 MB: carica una versione più leggera o un'immagine JPG/PNG.");
-          }
-          const reader = new FileReader();
-          reader.onload = () => {
-            profiles[idx].sciaFile = reader.result;
-            profiles[idx].sciaFileType = 'application/pdf';
-            profiles[idx].sciaFileName = file.name;
-            profiles[idx].sciaPresente = true;
-            const cb = document.getElementById('prof-scia-presente');
-            if (cb) cb.checked = true;
-            toggleSciaUI();
-            saveAll();
-            renderScia();
-          };
-          reader.readAsDataURL(file);
-        } else {
-          const { dataUrl } = await compressImage(file, 1400, 0.8);
-          profiles[idx].sciaFile = dataUrl;
-          profiles[idx].sciaFileType = 'image/jpeg';
-          profiles[idx].sciaFileName = file.name;
-          profiles[idx].sciaPresente = true;
-          const cb = document.getElementById('prof-scia-presente');
-          if (cb) cb.checked = true;
-          toggleSciaUI();
-          saveAll();
-          renderScia();
-        }
-      } catch (err) {
-        alert('Errore nel caricamento della SCIA: ' + (err?.message || 'spazio browser esaurito'));
-      }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
     }
 
-    function removeSciaFile() {
-      const idx = profiles.findIndex(x => x.name === activeProfileName);
-      if (idx === -1 || !profiles[idx].sciaFile) return;
-      if (!confirm(`Rimuovere il file SCIA di "${activeProfileName}"?`)) return;
-      delete profiles[idx].sciaFile;
-      delete profiles[idx].sciaFileType;
-      delete profiles[idx].sciaFileName;
-      saveAll();
-      renderScia();
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    // Avvio sicuro
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        renderSiteCheckboxes();
-        renderAll();
-      } catch (err) {
-        console.error('Errore avvio CucinaMaint AI v8:', err);
-      }
-    });
-    if (document.readyState !== 'loading') {
-      try {
-        renderSiteCheckboxes();
-        renderAll();
-      } catch (err) {
-        console.error('Errore avvio CucinaMaint AI v8:', err);
-      }
-    }
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>

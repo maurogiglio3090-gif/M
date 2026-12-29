@@ -1,6 +1,9 @@
-CUCINAMAINT AI v17.4 — FIX REFERENCEERROR KPI ALERT CRITICI (SCAMAR)
-=======================================================================
+CUCINAMAINT AI v18.1 — SCAMAR (Mobile Responsive Fix)
+======================================================
 
-Correzione v17.4:
-- Risolto ReferenceError: scaduto is not defined in renderAll() (sostituito ${scaduto} con ${critici} nella card KPI Alert Critici).
-- Service Worker aggiornato a cucinamaint-v17-4-scamar-kpi-fix.
+Novità v18.1:
+- Layout mobile uniforme senza scroll orizzontale (overflow-x hidden, 100dvh, safe-area).
+- Barra di navigazione su smartphone in una sola riga scorrevole e pulita.
+- Font-size 16px sui campi input/select/textarea su mobile (evita lo zoom automatico di iOS/Android).
+- Modali adattati a schermo intero dal basso (bottom-sheet) su smartphone.
+- Service Worker aggiornato a cucinamaint-v18-1-scamar-mobile.

@@ -1,11 +1,15 @@
 {
   "name": "CucinaMaint AI — SCAMAR",
   "short_name": "CucinaMaint",
-  "description": "Gestione manutenzione attrezzature centri cottura SCAMAR",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "orientation": "portrait-primary",
-  "icons": []
+  "background_color": "#ffffff",
+  "theme_color": "#00529B",
+  "icons": [
+    {
+      "src": "scamar-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
