@@ -1,15 +1,39 @@
 {
-  "name": "CucinaMaint AI — SCAMAR",
-  "short_name": "CucinaMaint",
+  "id": "/M/",
+  "name": "Gestionecucinescamar — SCAMAR",
+  "short_name": "Gestionecucinescamar",
+  "description": "Gestionecucinescamar: gestione manutenzione attrezzature e centri cottura SCAMAR con Macro-Aree, piani HACCP, SCIA e planimetrie.",
+  "lang": "it",
+  "dir": "ltr",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#00529B",
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "scamar-logo.png",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

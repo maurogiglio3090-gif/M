@@ -1,9 +1,13 @@
-CUCINAMAINT AI v18.1 — SCAMAR (Mobile Responsive Fix)
-======================================================
+GESTIONECUCINESCAMAR v18.2 — SCAMAR (Pronta per PWABuilder / APK)
+===========================================================
 
-Novità v18.1:
-- Layout mobile uniforme senza scroll orizzontale (overflow-x hidden, 100dvh, safe-area).
-- Barra di navigazione su smartphone in una sola riga scorrevole e pulita.
-- Font-size 16px sui campi input/select/textarea su mobile (evita lo zoom automatico di iOS/Android).
-- Modali adattati a schermo intero dal basso (bottom-sheet) su smartphone.
-- Service Worker aggiornato a cucinamaint-v18-1-scamar-mobile.
+Fix applicati per sbloccare "Pacchetto per negozi" su PWABuilder:
+- Aggiunte icone PNG quadrate reali: icon-192.png e icon-512.png.
+- manifest.json aggiornato con id, description, lang, scope, orientation e icone any/maskable.
+- index.html aggiornato con link favicon e apple-touch-icon.
+- sw.js aggiornato a cucinamaint-v18-2-scamar-pwa.
+
+Come generare l'APK:
+1. Estrai tutti i file e caricali nella root del repository GitHub (maurogiglio3090-gif/M).
+2. Attendi 1-2 minuti che GitHub Pages pubblichi i nuovi file.
+3. Torna su PWABuilder, ripeti il test su maurogiglio3090-gif.github.io/M/ e clicca "Pacchetto per negozi" -> Android.
